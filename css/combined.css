@@ -4236,6 +4236,15 @@ a.lp-contact-item-value:hover {
   margin: 0 0 10px;
 }
 
+.lp-cert-desc {
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 34ch;
+}
+
 .lp-cert-logo {
   width: 90px;
   height: auto;
