@@ -46,10 +46,12 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:PORT/   # smoke test
 - **Sezioni** (ordine): hero → #story (UNICO racconto editoriale in 3 atti:
   manifesto con foto `assets/personal/` + #comparison slider in banda
   `.lp-band` + 5 punti numerati `.lp-story-point`; stili `.lp-story-*` in
-  fondo a combined.css) → #projects → #experience → #certifications →
-  #collaborations (marquee `.lp-collab-marquee` in banda `.lp-band`, set x4
-  per loop -50% seamless) → #contact. Niente #about, niente #tools,
-  niente #services, niente #lets-build, niente #convinced.
+  fondo a combined.css) → #collaborations (marquee `.lp-collab-marquee` in
+  banda `.lp-band`, set x4 per loop -50% seamless) → #projects →
+  #contributions (card contributi open source `.lp-contrib-*`; logo ufficiale
+  `assets/xerj-mark.svg` e badge `assets/xerj-contributor-badge.svg`, usati
+  solo lì) → #experience → #certifications → #contact. Niente #about,
+  niente #tools, niente #services, niente #lets-build, niente #convinced.
 - **Estetica**: le modifiche non devono cambiare l'aspetto visibile senza esplicita
   richiesta dell'utente.
 

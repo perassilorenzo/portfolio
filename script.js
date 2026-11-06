@@ -993,6 +993,16 @@ document.addEventListener("DOMContentLoaded", function () {
         "Percorso formativo su landing page, conversion optimization, copywriting e acquisizione clienti.",
       certFunnelBadge: "In corso",
       certFunnelCta: "Scopri il percorso",
+      contributionsTitle: "Contributi",
+      contributionsSub: "Contributi open source e partecipazione a progetti esterni.",
+      contribCategory: "Open Source",
+      contribXerjName: "XERJ",
+      contribXerjSubtitle: "XERJ Corpus Hub",
+      contribXerjDesc:
+        "Il mio repository GitHub personale, study-archive, \u00e8 stato individuato dal team di XERJ. Sono stati selezionati 19 file contenenti esercizi di programmazione in C e C#, sviluppati durante il mio percorso all'ITIS, per essere inclusi nel XERJ Corpus Hub, una raccolta pubblica di codice pensata per fornire riferimenti utili agli agenti AI.",
+      contribBadgeAlt: "XERJ Corpus Hub Contributor",
+      contribProfileCta: "Vedi profilo contributor",
+      contribRepoCta: "Vedi repository",
       contactOr: "Oppure",
       contactCopyEmail: "copiami l'email",
       contactWaFaster: "Sarò più veloce a rispondere su WhatsApp",
@@ -1460,6 +1470,16 @@ document.addEventListener("DOMContentLoaded", function () {
         "Professional training in landing pages, conversion optimization, copywriting and customer acquisition.",
       certFunnelBadge: "In progress",
       certFunnelCta: "Explore Course",
+      contributionsTitle: "Contributions",
+      contributionsSub: "Open source contributions and community projects.",
+      contribCategory: "Open Source",
+      contribXerjName: "XERJ",
+      contribXerjSubtitle: "XERJ Corpus Hub",
+      contribXerjDesc:
+        "My personal GitHub repository, study-archive, was discovered by the XERJ team. They selected 19 files containing C and C# programming exercises developed during my ITIS studies for inclusion in the XERJ Corpus Hub, a public code collection designed to provide useful references for AI coding agents.",
+      contribBadgeAlt: "XERJ Corpus Hub Contributor",
+      contribProfileCta: "View Contributor Profile",
+      contribRepoCta: "View Repository",
       contactOr: "Or",
       contactCopyEmail: "copy my email",
       contactWaFaster: "I'll be faster to reply on WhatsApp",
@@ -1492,7 +1512,7 @@ document.addEventListener("DOMContentLoaded", function () {
       e.classList.toggle("active", e.dataset.langBtn === $);
     });
     document
-      .querySelectorAll("[data-lang-key], [data-lang-title]")
+      .querySelectorAll("[data-lang-key], [data-lang-title], [data-lang-alt]")
       .forEach(function (e) {
       var o = e.dataset.langKey;
       if (LANG[$][o]) {
@@ -1508,6 +1528,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }
       if (e.hasAttribute("data-lang-title") && LANG[$][e.dataset.langTitle])
         e.title = LANG[$][e.dataset.langTitle];
+      if (e.hasAttribute("data-lang-alt") && LANG[$][e.dataset.langAlt])
+        e.alt = LANG[$][e.dataset.langAlt];
     });
   }
   var _rs = document.getElementById("contactReason"),
