@@ -37,7 +37,7 @@
     <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..700&display=swap"
     rel="stylesheet" />
-  <link rel="stylesheet" href="css/combined.min.css?v=4" />
+  <link rel="stylesheet" href="css/combined.min.css?v=5" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script type="application/ld+json">
       {
@@ -606,65 +606,22 @@
         Certificazioni e percorso di apprendimento
       </h3>
     </div>
+    <div class="lp-filter-bar lp-cert-filter-bar px-3" role="group" id="certFilterGroup" aria-label="Filtra certificazioni e attestati">
+      <button class="lp-filter-btn" type="button" data-cert-filter="courses" aria-pressed="false"
+        data-lang-key="certFilterCourses">Corsi e certificazioni</button>
+      <button class="lp-filter-btn" type="button" data-cert-filter="participation" aria-pressed="false"
+        data-lang-key="certFilterParticipation">Partecipazioni</button>
+      <button class="lp-filter-btn" type="button" data-cert-filter="training" aria-pressed="false"
+        data-lang-key="certFilterTraining">Formazione aggiuntiva</button>
+    </div>
     <div class="lp-cert-container px-4">
-      <div class="lp-cert-grid">
-        <!-- Card 1: NASA certification -->
-        <div class="lp-cert-card lp-cert-card--logo-left lp-reveal">
-          <div class="lp-cert-info">
-            <h4 class="lp-cert-title">Fundamentals of Remote Sensing</h4>
-            <p class="lp-cert-subtitle">NASA — National Aeronautics and Space Administration</p>
-            <div class="d-flex align-items-center gap-2 mt-2">
-              <a href="assets/ARSET.pdf" target="_blank" rel="noopener noreferrer" class="lp-cert-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 3v5h5" />
-                  <path d="M9 14l2 2 4-4" />
-                </svg>
-                <span data-lang-key="certView">Vedi certificato</span>
-              </a>
-            </div>
-          </div>
-          <img src="assets/nasa-logo.gif" alt="NASA" class="lp-cert-logo" loading="lazy" />
-        </div>
-        <!-- Card 2: CS50x certification -->
-        <div class="lp-cert-card lp-reveal">
-          <div class="lp-cert-info">
-            <h4 class="lp-cert-title" data-lang-key="certCS50Title">CS50x: Introduction to Computer Science</h4>
-            <p class="lp-cert-subtitle" data-lang-key="certCS50Sub">CS50 · Harvard University</p>
-            <div class="d-flex align-items-center gap-2 mt-2">
-              <a href="assets/CS50x.pdf" target="_blank" rel="noopener noreferrer" class="lp-cert-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
-                  <path d="M14 3v5h5" />
-                  <path d="M9 14l2 2 4-4" />
-                </svg>
-                <span data-lang-key="certView">Vedi certificato</span>
-              </a>
-            </div>
-          </div>
-          <img src="assets/Colors-Harvard-Logo-500x396.webp" alt="Harvard University" class="lp-cert-logo" loading="lazy" />
-        </div>
-        <!-- Card 3: Funnel Operator (in corso) -->
-        <div class="lp-cert-card lp-cert-card--logo-left lp-reveal">
-          <div class="lp-cert-info">
-            <h4 class="lp-cert-title" data-lang-key="certFunnelTitle">Funnel Operator</h4>
-            <p class="lp-cert-subtitle" data-lang-key="certFunnelSub">Andrei Pascu — AP Formazione</p>
-            <p class="lp-cert-desc" data-lang-key="certFunnelDesc">Percorso formativo su landing page, conversion optimization, copywriting e acquisizione clienti.</p>
-            <div class="d-flex align-items-center gap-2 mt-2">
-              <span class="lp-badge lp-badge-accent" data-lang-key="certFunnelBadge">In corso</span>
-              <a href="https://www.funneloperator.it/" target="_blank" rel="noopener noreferrer" class="lp-cert-link">
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14L21 3" />
-                </svg>
-                <span data-lang-key="certFunnelCta">Scopri il percorso</span>
-              </a>
-            </div>
-          </div>
-          <img src="assets/funops-logo.png" alt="Funnel Operator" class="lp-cert-logo" loading="lazy" />
-        </div>
+      <div class="lp-cert-toolbar">
+        <p class="lp-cert-count" id="certCount" aria-live="polite"></p>
+        <button class="lp-cert-reset" id="certReset" type="button" hidden data-lang-key="certReset">
+          Mostra tutto
+        </button>
       </div>
+      <div class="lp-folder-grid" id="certGrid"></div>
     </div>
   </section>
 
@@ -797,6 +754,65 @@
       </form>
       </div>
     </section>
+  <!-- CERTIFICATION DETAIL MODAL -->
+  <div class="lp-cert-modal" id="certModal" aria-hidden="true">
+    <div class="lp-cert-modal-backdrop" data-cert-close></div>
+    <div class="lp-cert-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="certModalTitle"
+      aria-describedby="certModalDesc">
+      <button class="lp-cert-modal-close" id="certModalClose" type="button" aria-label="Chiudi" data-cert-close>
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="lp-cert-modal-media">
+        <img id="certModalImg" alt="" />
+      </div>
+      <div class="lp-cert-modal-body">
+        <span class="lp-cert-type" id="certModalType"></span>
+        <h3 class="lp-cert-modal-title" id="certModalTitle"></h3>
+        <dl class="lp-cert-modal-facts">
+          <div>
+            <dt data-lang-key="certModalOrg">Ente</dt>
+            <dd id="certModalOrg"></dd>
+          </div>
+          <div>
+            <dt data-lang-key="certModalYear">Anno</dt>
+            <dd id="certModalYear"></dd>
+          </div>
+          <div>
+            <dt data-lang-key="certModalTypeLabel">Tipologia</dt>
+            <dd id="certModalTypeLabel"></dd>
+          </div>
+        </dl>
+        <p class="lp-cert-modal-desc" id="certModalDesc"></p>
+        <div class="lp-cert-modal-skills-wrap" id="certModalSkillsWrap">
+          <h4 data-lang-key="certModalSkills">Competenze e argomenti</h4>
+          <div class="lp-cert-modal-skills" id="certModalSkills"></div>
+        </div>
+        <p class="lp-cert-modal-note" id="certModalNote" hidden></p>
+        <div class="lp-cert-modal-actions">
+          <a class="lp-cert-modal-btn" id="certModalDoc" href="#" target="_blank" rel="noopener noreferrer" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+              <path d="M14 3v5h5" />
+              <path d="M9 14l2 2 4-4" />
+            </svg>
+            <span data-lang-key="certModalOpenDoc">Apri documento originale</span>
+          </a>
+          <a class="lp-cert-modal-btn lp-cert-modal-btn--ghost" id="certModalExternal" href="#" target="_blank"
+            rel="noopener noreferrer" hidden>
+            <span data-lang-key="certExternal">Scopri il percorso</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <path d="M15 3h6v6" />
+              <path d="M10 14L21 3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- project detail modal removed - no popup -->
 
   <button id="backToTop" class="lp-back-to-top" aria-label="Torna su">

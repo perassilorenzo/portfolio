@@ -303,7 +303,7 @@ document.addEventListener("DOMContentLoaded", function () {
         : t.classList.toggle("hide", n !== e);
     });
   }
-  const L = document.querySelectorAll(".lp-filter-btn");
+  const L = document.querySelectorAll("#projects .lp-filter-btn");
   L.length &&
     (L.forEach((e) => {
       e.addEventListener("click", () => {
@@ -993,6 +993,23 @@ document.addEventListener("DOMContentLoaded", function () {
         "Percorso formativo su landing page, conversion optimization, copywriting e acquisizione clienti.",
       certFunnelBadge: "In corso",
       certFunnelCta: "Scopri il percorso",
+      certFilterGroup: "Filtra certificazioni e attestati",
+      certFilterCourses: "Corsi e certificazioni",
+      certFilterParticipation: "Partecipazioni",
+      certFilterTraining: "Formazione aggiuntiva",
+      certReset: "Mostra tutto",
+      certCountItems: "elementi",
+      certOpenCard: "Apri dettaglio",
+      certModalOrg: "Ente",
+      certModalYear: "Anno",
+      certModalTypeLabel: "Tipologia",
+      certModalSkills: "Competenze e argomenti",
+      certModalOpenDoc: "Apri documento originale",
+      certModalOpenImage: "Apri immagine",
+      certModalNoDoc:
+        "Formazione personale — nessun certificato ufficiale rilasciato.",
+      certExternal: "Scopri il percorso",
+      certCloseLabel: "Chiudi",
       contributionsTitle: "Contributi",
       contributionsSub: "Contributi open source e partecipazione a progetti esterni.",
       contribCategory: "Open Source",
@@ -1470,6 +1487,23 @@ document.addEventListener("DOMContentLoaded", function () {
         "Professional training in landing pages, conversion optimization, copywriting and customer acquisition.",
       certFunnelBadge: "In progress",
       certFunnelCta: "Explore Course",
+      certFilterGroup: "Filter certifications and training",
+      certFilterCourses: "Courses & Certifications",
+      certFilterParticipation: "Participation",
+      certFilterTraining: "Additional Training",
+      certReset: "Show all",
+      certCountItems: "items",
+      certOpenCard: "Open details",
+      certModalOrg: "Organization",
+      certModalYear: "Year",
+      certModalTypeLabel: "Type",
+      certModalSkills: "Skills & topics",
+      certModalOpenDoc: "Open original document",
+      certModalOpenImage: "Open image",
+      certModalNoDoc:
+        "Personal learning — no official certificate was issued.",
+      certExternal: "Explore the path",
+      certCloseLabel: "Close",
       contributionsTitle: "Contributions",
       contributionsSub: "Open source contributions and community projects.",
       contribCategory: "Open Source",
@@ -1531,7 +1565,407 @@ document.addEventListener("DOMContentLoaded", function () {
       if (e.hasAttribute("data-lang-alt") && LANG[$][e.dataset.langAlt])
         e.alt = LANG[$][e.dataset.langAlt];
     });
+    if (typeof renderCertifications === "function") renderCertifications($);
+    var _cfg = document.getElementById("certFilterGroup");
+    if (_cfg)
+      _cfg.setAttribute(
+        "aria-label",
+        LANG[$].certFilterGroup || "Filtra certificazioni e attestati"
+      );
+    var _cmc = document.getElementById("certModalClose");
+    if (_cmc) _cmc.setAttribute("aria-label", LANG[$].certCloseLabel || "Chiudi");
   }
+
+  /* ===== Certifications & training archive (folder cards) ===== */
+  const CERTIFICATIONS = [
+    {
+      id: "cs50x",
+      title: "CS50x: Introduction to Computer Science",
+      organization: "Harvard University · CS50",
+      category: "courses",
+      type: "Certificate",
+      year: "2026",
+      importance: 100,
+      logo: "assets/Colors-Harvard-Logo-500x396.webp",
+      certificateImage: "assets/certifications/cs50x.webp",
+      certificatePdf: "assets/certifications/cs50x.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Corso introduttivo di informatica di Harvard, completato con dieci problem set e un progetto finale. Un percorso che parte dalle basi della programmazione e arriva ad algoritmi, gestione della memoria, web e basi di dati.",
+        en: "Harvard's introductory computer science course, completed with ten problem sets and a final project. A journey from programming fundamentals to algorithms, memory management, the web and databases.",
+      },
+      skills: ["C", "Python", "SQL", "Algorithms", "Data Structures", "Memory", "HTML/CSS/JavaScript", "Flask"],
+    },
+    {
+      id: "nasa-arset",
+      title: "Fundamentals of Remote Sensing",
+      organization: "NASA · Applied Remote Sensing Training (ARSET)",
+      category: "courses",
+      type: "Certificate",
+      year: "2026",
+      importance: 95,
+      logo: "assets/nasa-logo.gif",
+      certificateImage: "assets/certifications/arset-remote-sensing.webp",
+      certificatePdf: "assets/certifications/arset-remote-sensing.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Percorso online self-paced del programma NASA Applied Remote Sensing Training (ARSET) sui fondamenti del telerilevamento: come si acquisiscono e si interpretano i dati satellitari per studiare territorio e ambiente.",
+        en: "A self-paced online course from NASA's Applied Remote Sensing Training (ARSET) program covering the fundamentals of remote sensing: how satellite data is acquired and interpreted to study the Earth and the environment.",
+      },
+      skills: ["Remote Sensing", "Satellite Data", "Earth Observation", "Environmental Monitoring"],
+    },
+    {
+      id: "nasa-space-apps-2026",
+      title: "NASA Space Apps Challenge 2026 — Galactic Problem Solver",
+      organization: "NASA Space Apps Challenge",
+      category: "participation",
+      type: "Participation",
+      year: "2026",
+      importance: 90,
+      logo: "assets/nasa-logo.gif",
+      certificateImage: "assets/certifications/nasa-space-apps-2026.webp",
+      certificatePdf: "assets/certifications/nasa-space-apps-2026.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Partecipazione alla NASA Space Apps Challenge 2026, hackathon globale in cui team multidisciplinari sviluppano soluzioni rapide a sfide legate alla Terra e allo spazio. Certificato “Galactic Problem Solver” per il lavoro svolto durante l'evento.",
+        en: "Took part in the 2026 NASA Space Apps Challenge, a global hackathon where multidisciplinary teams build rapid solutions to challenges facing Earth and space. Awarded the “Galactic Problem Solver” certificate for the work delivered during the event.",
+      },
+      skills: ["Problem Solving", "Teamwork", "Space Technology", "Rapid Prototyping", "Ideation"],
+    },
+    {
+      id: "olicyber-nazionale-2026",
+      title: "Olimpiadi Italiane di Cybersicurezza — Certificato Nazionale FSL",
+      organization: "CINI Cybersecurity National Lab · OliCyber.IT",
+      category: "participation",
+      type: "Participation",
+      year: "2026",
+      importance: 85,
+      logo: "",
+      logoInitials: "OC",
+      certificateImage: "assets/certifications/olicyber-nazionale-fsl-2026.webp",
+      certificatePdf: "assets/certifications/olicyber-nazionale-fsl-2026.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Certificato nazionale del programma di valorizzazione delle eccellenze delle Olimpiadi Italiane di Cybersicurezza (OliCyber.IT), dopo la selezione scolastica e la selezione territoriale. Include 6 ore di formazione e addestramento in cybersecurity valide come attività FSL.",
+        en: "National certificate from the excellence programme of the Italian Cyber Security Olympics (OliCyber.IT), after the school and territorial selections. Includes 6 hours of cybersecurity training valid as FSL activities.",
+      },
+      skills: ["Cybersecurity", "Problem Solving", "Networking", "Security Fundamentals"],
+    },
+    {
+      id: "olicyber-territoriale-2026",
+      title: "OliCyber.IT 2026 — Attestato Territoriale",
+      organization: "CINI Cybersecurity National Lab · OliCyber.IT",
+      category: "participation",
+      type: "Participation",
+      year: "2026",
+      importance: 75,
+      logo: "",
+      logoInitials: "OC",
+      certificateImage: "assets/certifications/olicyber-territoriale-2026.webp",
+      certificatePdf: "assets/certifications/olicyber-territoriale-2026.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Attestato di partecipazione alla selezione territoriale delle Olimpiadi Italiane di Cybersicurezza, tenutasi il 17 marzo 2026 dopo il superamento della selezione scolastica del 13 dicembre 2025.",
+        en: "Certificate of participation in the territorial selection of the Italian Cyber Security Olympics, held on 17 March 2026 after passing the school selection on 13 December 2025.",
+      },
+      skills: ["Cybersecurity", "Problem Solving", "Networking"],
+    },
+    {
+      id: "funnel-operator",
+      title: "Funnel Operator",
+      organization: "Andrei Pascu · Funnel Operator",
+      category: "courses",
+      type: "Personal Learning",
+      year: "",
+      status: { it: "In corso", en: "Ongoing" },
+      importance: 70,
+      logo: "assets/funops-logo.png",
+      certificateImage: "assets/certifications/funnel-operator-personal.svg",
+      certificatePdf: "",
+      hasOfficialCertificate: false,
+      externalUrl: "https://www.funneloperator.it/",
+      description: {
+        it: "Percorso formativo personale dedicato alla vendita, ai funnel di acquisizione e alle competenze commerciali: landing page, ottimizzazione della conversione, copywriting e acquisizione clienti. Non è stato rilasciato un certificato ufficiale: è documentato qui come formazione personale.",
+        en: "A personal learning path focused on sales, acquisition funnels and commercial skills: landing pages, conversion optimization, copywriting and customer acquisition. No official certificate was issued — it is documented here as personal learning.",
+      },
+      skills: ["Funnel", "Landing Page", "Copywriting", "Conversion Optimization", "Sales", "Customer Acquisition"],
+    },
+    {
+      id: "anfos-sicurezza-generale",
+      title: "Formazione generale in materia di Salute e Sicurezza sul Lavoro",
+      organization: "A.N.FO.S.",
+      category: "training",
+      type: "Training",
+      year: "2025",
+      importance: 60,
+      logo: "",
+      logoInitials: "AF",
+      certificateImage: "assets/certifications/anfos-sicurezza-generale.webp",
+      certificatePdf: "assets/certifications/anfos-sicurezza-generale.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Corso e-learning di 4 ore di formazione generale in materia di salute e sicurezza sul lavoro, ai sensi dell'art. 37 del D.Lgs. 81/08. Concluso il 27 settembre 2025 con superamento del test finale; il modulo costituisce credito formativo permanente.",
+        en: "A 4-hour e-learning course on general workplace health and safety, under Article 37 of Italian Legislative Decree 81/08. Completed on 27 September 2025 with a final test; the module is a permanent training credit.",
+      },
+      skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Prevention"],
+    },
+    {
+      id: "vallauri-rischio-medio",
+      title: "Formazione per Lavoratori — Modulo Specifico Rischio Medio",
+      organization: "IIS G. Vallauri",
+      category: "training",
+      type: "Training",
+      year: "2026",
+      importance: 55,
+      logo: "assets/vallauri.webp",
+      certificateImage: "assets/certifications/vallauri-sicurezza-specifica.webp",
+      certificatePdf: "assets/certifications/vallauri-sicurezza-specifica.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Corso di 8 ore per lavoratori — modulo specifico rischio medio (settore P 85), svolto nell'anno scolastico 2025/26 ai sensi degli articoli 36-37 del D.Lgs. 81/08 e dell'Accordo Stato-Regioni del 17 aprile 2025.",
+        en: "An 8-hour worker training course — specific module for medium risk (sector P 85), delivered in the 2025/26 school year under Articles 36-37 of Italian Legislative Decree 81/08 and the 17 April 2025 State-Regions Agreement.",
+      },
+      skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Assessment", "PPE"],
+    },
+  ];
+
+  let _certFilter = null;
+  let _certModalId = null;
+  let _certLastFocus = null;
+
+  function certText(value, lang) {
+    if (value && typeof value === "object") return value[lang] || value.it || "";
+    return value || "";
+  }
+
+  function certInitials(text) {
+    return String(text || "")
+      .replace(/[^A-Za-z0-9 ]/g, " ")
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map(function (w) { return w.charAt(0).toUpperCase(); })
+      .join("");
+  }
+
+  function certById(id) {
+    for (let i = 0; i < CERTIFICATIONS.length; i++)
+      if (CERTIFICATIONS[i].id === id) return CERTIFICATIONS[i];
+    return null;
+  }
+
+  function certTypeLabel(type) {
+    return type || "Certificate";
+  }
+
+  function certCardHTML(cert, lang, index) {
+    const L = LANG[lang] || LANG.it;
+    const title = certText(cert.title, lang);
+    const org = certText(cert.organization, lang);
+    const year = cert.year || certText(cert.status, lang);
+    const logo = cert.logo
+      ? '<img src="' + cert.logo + '" alt="" loading="lazy" decoding="async" />'
+      : '<span class="lp-folder-initials" aria-hidden="true">' + (cert.logoInitials || certInitials(cert.organization)) + "</span>";
+    const preview = cert.certificateImage
+      ? '<img src="' + cert.certificateImage + '" alt="" loading="lazy" decoding="async" />'
+      : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(cert.type) + "</span>";
+    const personal = cert.type === "Personal Learning" ? " is-personal" : "";
+    return (
+      '<article class="lp-folder-card' + personal + '" data-cert-id="' + cert.id + '" tabindex="0" role="button"' +
+      ' aria-haspopup="dialog" aria-label="' + (L.certOpenCard || "Open details") + ": " +
+      String(title).replace(/"/g, "&quot;") + '" style="--i:' + index + '">' +
+        '<span class="lp-folder-logo' + (cert.logo ? "" : " lp-folder-logo--initials") + '" aria-hidden="true">' + logo + "</span>" +
+        '<div class="lp-folder-shape">' +
+          '<span class="lp-folder-tab" aria-hidden="true"></span>' +
+          '<div class="lp-folder-window">' + preview + "</div>" +
+          '<span class="lp-cert-type' + personal + '">' + certTypeLabel(cert.type) + "</span>" +
+        "</div>" +
+        '<div class="lp-folder-meta">' +
+          '<h4 class="lp-folder-title">' + title + "</h4>" +
+          '<p class="lp-folder-org">' + org + "</p>" +
+          '<span class="lp-folder-year">' + year + "</span>" +
+        "</div>" +
+      "</article>"
+    );
+  }
+
+  function certUpdateFilterButtons() {
+    document.querySelectorAll("[data-cert-filter]").forEach(function (btn) {
+      const on = btn.dataset.certFilter === _certFilter;
+      btn.classList.toggle("active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+
+  function renderCertifications(lang) {
+    const grid = document.getElementById("certGrid");
+    if (!grid) return;
+    const L = LANG[lang] || LANG.it;
+    const list = CERTIFICATIONS
+      .filter(function (cert) { return !_certFilter || cert.category === _certFilter; })
+      .slice()
+      .sort(function (a, b) { return b.importance - a.importance; });
+    grid.innerHTML = list.map(function (cert, i) {
+      return certCardHTML(cert, lang, i);
+    }).join("");
+    const countEl = document.getElementById("certCount");
+    if (countEl) countEl.textContent = list.length + " " + (L.certCountItems || "elementi");
+    const resetEl = document.getElementById("certReset");
+    if (resetEl) resetEl.hidden = !_certFilter;
+    if (_certModalId) certFillModal(_certModalId, lang);
+  }
+
+  function certFillModal(id, lang) {
+    const cert = certById(id);
+    if (!cert) return;
+    const L = LANG[lang] || LANG.it;
+    const title = certText(cert.title, lang);
+    const org = certText(cert.organization, lang);
+    const year = cert.year || certText(cert.status, lang);
+    const type = certTypeLabel(cert.type);
+    const img = document.getElementById("certModalImg");
+    const typeEl = document.getElementById("certModalType");
+    if (img) {
+      if (cert.certificateImage) img.src = cert.certificateImage;
+      img.alt = title;
+    }
+    document.getElementById("certModalTitle").textContent = title;
+    document.getElementById("certModalOrg").textContent = org;
+    document.getElementById("certModalYear").textContent = year || "—";
+    document.getElementById("certModalTypeLabel").textContent = type;
+    if (typeEl) typeEl.textContent = type;
+    document.getElementById("certModalDesc").textContent = certText(cert.description, lang);
+    const skillsEl = document.getElementById("certModalSkills");
+    if (skillsEl) {
+      skillsEl.innerHTML = "";
+      (cert.skills || []).forEach(function (skill) {
+        const chip = document.createElement("span");
+        chip.className = "lp-cert-skill";
+        chip.textContent = skill;
+        skillsEl.appendChild(chip);
+      });
+    }
+    const noteEl = document.getElementById("certModalNote");
+    if (noteEl) {
+      const showNote = !cert.hasOfficialCertificate;
+      noteEl.hidden = !showNote;
+      noteEl.textContent = showNote ? (L.certModalNoDoc || "") : "";
+    }
+    const docEl = document.getElementById("certModalDoc");
+    if (docEl) {
+      const doc = cert.hasOfficialCertificate
+        ? cert.certificatePdf || cert.certificateImage || ""
+        : "";
+      docEl.hidden = !doc;
+      if (doc) {
+        docEl.href = doc;
+        const span = docEl.querySelector("span");
+        if (span)
+          span.textContent = cert.certificatePdf
+            ? (L.certModalOpenDoc || "")
+            : (L.certModalOpenImage || "");
+      }
+    }
+    const extEl = document.getElementById("certModalExternal");
+    if (extEl) {
+      extEl.hidden = !cert.externalUrl;
+      if (cert.externalUrl) extEl.href = cert.externalUrl;
+    }
+    const modal = document.getElementById("certModal");
+    if (modal) modal.classList.toggle("is-personal", cert.type === "Personal Learning");
+  }
+
+  function certOpenModal(id) {
+    const modal = document.getElementById("certModal");
+    if (!modal) return;
+    _certLastFocus = document.activeElement;
+    _certModalId = id;
+    certFillModal(id, _lang);
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("lp-modal-open");
+    const closeBtn = document.getElementById("certModalClose");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function certCloseModal() {
+    const modal = document.getElementById("certModal");
+    if (!modal || !modal.classList.contains("open")) return;
+    modal.classList.remove("open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("lp-modal-open");
+    _certModalId = null;
+    if (_certLastFocus && typeof _certLastFocus.focus === "function") {
+      _certLastFocus.focus();
+    }
+    _certLastFocus = null;
+  }
+
+  function initCertifications() {
+    const grid = document.getElementById("certGrid");
+    if (!grid) return;
+    grid.addEventListener("click", function (e) {
+      const card = e.target.closest(".lp-folder-card");
+      if (card && card.dataset.certId) certOpenModal(card.dataset.certId);
+    });
+    grid.addEventListener("keydown", function (e) {
+      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
+      const card = e.target.closest(".lp-folder-card");
+      if (!card || !card.dataset.certId) return;
+      e.preventDefault();
+      certOpenModal(card.dataset.certId);
+    });
+    document.querySelectorAll("[data-cert-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        const cat = btn.dataset.certFilter;
+        _certFilter = _certFilter === cat ? null : cat;
+        certUpdateFilterButtons();
+        renderCertifications(_lang);
+      });
+    });
+    const reset = document.getElementById("certReset");
+    if (reset) {
+      reset.addEventListener("click", function () {
+        _certFilter = null;
+        certUpdateFilterButtons();
+        renderCertifications(_lang);
+      });
+    }
+    const modal = document.getElementById("certModal");
+    if (modal) {
+      modal.querySelectorAll("[data-cert-close]").forEach(function (el) {
+        el.addEventListener("click", certCloseModal);
+      });
+      document.addEventListener("keydown", function (e) {
+        if (!modal.classList.contains("open")) return;
+        if (e.key === "Escape") {
+          e.preventDefault();
+          certCloseModal();
+          return;
+        }
+        if (e.key !== "Tab") return;
+        const focusable = modal.querySelectorAll(
+          'a[href]:not([hidden]), button:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+    }
+    certUpdateFilterButtons();
+    renderCertifications(_lang);
+  }
+
+  initCertifications();
+  setLang(_lang);
+
   var _rs = document.getElementById("contactReason"),
     _sv = document.getElementById("contactService");
   if (_rs && _sv)
