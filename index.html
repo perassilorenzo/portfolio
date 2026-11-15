@@ -364,17 +364,17 @@
       <button class="lp-filter-btn" data-filter="personal-project" data-lang-key="projPersonal">
         Personal Project
       </button>
+      <button class="lp-filter-btn" data-filter="hackathon" data-lang-key="projHackathon">
+        Hackathon
+      </button>
     </div>
 
     <div class="lp-projects-track lp-reveal" id="projectsTrack">
-      <div class="lp-project-card" data-category="personal-project" data-scroll="customly"
-        data-media="assets/project-customly.mp4" data-link="https://customly.it">
+      <div class="lp-project-card" data-category="personal-project"
+        data-media="assets/project-customly.webp" data-link="https://customly.it">
         <div class="lp-project-media">
-          <video class="lp-project-video" playsinline muted loop preload="metadata" poster="assets/project-customly-poster.webp">
-            <source src="assets/project-customly.webm" type="video/webm" />
-            <source src="assets/project-customly.mp4" type="video/mp4" />
-            Il tuo browser non supporta il tag video.
-          </video>
+          <img src="assets/project-customly.webp" alt="Customly — nuovo sito"
+            class="lp-project-img" loading="lazy" />
         </div>
         <div class="lp-project-body">
           <h4 class="fs-5 fw-bold mb-1">Customly</h4>
@@ -417,6 +417,33 @@
           </div>
         </div>
       </div>
+      <div class="lp-project-card" data-category="hackathon" data-media="assets/project-astrolab.mp4"
+        data-link="https://github.com/perassilorenzo/astro-lab">
+        <div class="lp-project-media">
+          <video class="lp-project-video" playsinline muted loop preload="metadata" poster="assets/project-astrolab-poster.webp">
+            <source src="assets/project-astrolab.webm" type="video/webm" />
+            <source src="assets/project-astrolab.mp4" type="video/mp4" />
+            Il tuo browser non supporta il tag video.
+          </video>
+        </div>
+        <div class="lp-project-body">
+          <h4 class="fs-5 fw-bold mb-1">AstroLab</h4>
+          <p class="lp-text-secondary small mb-1">NASA Space Apps Challenge 2026 · Team project</p>
+          <p class="lp-text-secondary small mb-2" data-lang-key="projAstroLabDesc">
+            Simulatore educativo ambientato su Marte, sviluppato per la NASA
+            Space Apps Challenge 2026 (challenge: Build a Junior Astronaut
+            Mission Trainer). Tre missioni giocabili, quiz scientifici e
+            certificato finale, con grafica Canvas e salvataggi locali.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="lp-badge">JavaScript</span>
+            <span class="lp-badge">Canvas</span>
+            <span class="lp-badge">Game</span>
+            <span class="lp-badge">NASA</span>
+            <span class="lp-badge">Education</span>
+          </div>
+        </div>
+      </div>
     </div>
     <button class="lp-projects-prev" id="projectsPrev" aria-label="Precedenti">
       ‹
@@ -424,67 +451,6 @@
     <button class="lp-projects-next" id="projectsNext" aria-label="Successivi">
       ›
     </button>
-  </section>
-
-  <div class="lp-divider"></div>
-
-  <!-- CONTRIBUTIONS -->
-  <section class="lp-section lp-reveal" id="contributions">
-    <div class="lp-section-header">
-      <h2 class="lp-big-title" data-lang-key="contributionsTitle">Contributi</h2>
-      <h3 class="lp-text-secondary lp-subtitle-offset" data-lang-key="contributionsSub">
-        Contributi open source e partecipazione a progetti esterni.
-      </h3>
-    </div>
-    <div class="lp-contrib-container px-4">
-      <article class="lp-contrib-card lp-reveal" aria-labelledby="xerjTitle">
-        <div class="lp-contrib-brand">
-          <img src="assets/xerj-mark.svg" alt="XERJ logo" class="lp-contrib-logo"
-            width="200" height="200" loading="lazy" />
-          <div class="lp-contrib-meta">
-            <span class="lp-badge lp-badge-accent" data-lang-key="contribCategory">Open Source</span>
-            <span class="lp-contrib-year">2026</span>
-          </div>
-        </div>
-        <div class="lp-contrib-body">
-          <h4 class="lp-contrib-title" id="xerjTitle" data-lang-key="contribXerjName">XERJ</h4>
-          <p class="lp-contrib-subtitle" data-lang-key="contribXerjSubtitle">XERJ Corpus Hub</p>
-          <a class="lp-contrib-badge" href="https://hub.xerj.org/contributors/perassilorenzo"
-            target="_blank" rel="noopener noreferrer">
-            <img src="assets/xerj-contributor-badge.svg" alt="XERJ Corpus Hub Contributor"
-              data-lang-alt="contribBadgeAlt" width="199" height="20" loading="lazy" />
-          </a>
-          <p class="lp-contrib-desc" data-lang-key="contribXerjDesc">
-            Il mio repository GitHub personale, study-archive, è stato individuato dal team di
-            XERJ. Sono stati selezionati 19 file contenenti esercizi di programmazione in C e C#,
-            sviluppati durante il mio percorso all'ITIS, per essere inclusi nel XERJ Corpus Hub,
-            una raccolta pubblica di codice pensata per fornire riferimenti utili agli agenti AI.
-          </p>
-          <div class="lp-contrib-links">
-            <a class="lp-contrib-link" href="https://hub.xerj.org/contributors/perassilorenzo"
-              target="_blank" rel="noopener noreferrer">
-              <span data-lang-key="contribProfileCta">Vedi profilo contributor</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <path d="M15 3h6v6" />
-                <path d="M10 14L21 3" />
-              </svg>
-            </a>
-            <a class="lp-contrib-link" href="https://github.com/perassilorenzo/study-archive"
-              target="_blank" rel="noopener noreferrer">
-              <span data-lang-key="contribRepoCta">Vedi repository</span>
-              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor"
-                stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                <path d="M15 3h6v6" />
-                <path d="M10 14L21 3" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </article>
-    </div>
   </section>
 
   <div class="lp-divider"></div>
@@ -501,7 +467,7 @@
       <div class="lp-timeline-item lp-reveal">
         <div class="lp-timeline-side">
           <div class="lp-timeline-dot"></div>
-          <div class="lp-timeline-logo">
+          <div class="lp-timeline-logo lp-timeline-logo--customly">
             <img src="assets/customly-logo.webp" alt="Customly" loading="lazy" />
           </div>
         </div>
@@ -603,16 +569,18 @@
     <div class="lp-section-header">
       <h2 class="lp-big-title" data-lang-key="certificationsTitle">Learning &amp; Certifications</h2>
       <h3 class="lp-text-secondary lp-subtitle-offset" data-lang-key="certificationsSub">
-        Certificazioni e percorso di apprendimento
+        Certificazioni, formazione e contributi open source
       </h3>
     </div>
-    <div class="lp-filter-bar lp-cert-filter-bar px-3" role="group" id="certFilterGroup" aria-label="Filtra certificazioni e attestati">
+    <div class="lp-filter-bar lp-cert-filter-bar px-3" role="group" id="certFilterGroup" aria-label="Filtra certificazioni, formazione e contributi">
       <button class="lp-filter-btn" type="button" data-cert-filter="courses" aria-pressed="false"
         data-lang-key="certFilterCourses">Corsi e certificazioni</button>
       <button class="lp-filter-btn" type="button" data-cert-filter="participation" aria-pressed="false"
         data-lang-key="certFilterParticipation">Partecipazioni</button>
       <button class="lp-filter-btn" type="button" data-cert-filter="training" aria-pressed="false"
         data-lang-key="certFilterTraining">Formazione aggiuntiva</button>
+      <button class="lp-filter-btn" type="button" data-cert-filter="contributions" aria-pressed="false"
+        data-lang-key="certFilterContributions">Contributi</button>
     </div>
     <div class="lp-cert-container px-4">
       <div class="lp-cert-toolbar">

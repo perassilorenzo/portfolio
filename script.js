@@ -635,9 +635,12 @@ document.addEventListener("DOMContentLoaded", function () {
       projAll: "All",
       projClient: "Client Work",
       projPersonal: "Personal Project",
+      projHackathon: "Hackathon",
       projTitle: "Projects",
       projCustomlyDesc:
         "Piattaforma di custom fashion: unisco moda e tecnologia con un configuratore digitale per personalizzare abbigliamento.",
+      projAstroLabDesc:
+        "Simulatore educativo ambientato su Marte, sviluppato per la NASA Space Apps Challenge 2026 (challenge: Build a Junior Astronaut Mission Trainer). Tre missioni giocabili, quiz scientifici e certificato finale, con grafica Canvas e salvataggi locali.",
       projCrybuDesc:
         "Collaborazione creativa di fashion design & sartoria: ideazione e sviluppo di capi custom attraverso ricerca materiali, prototipazione e produzione sartoriale. Un progetto che unisce design visivo e lavorazione artigianale per creare pezzi unici.",
       testiSub: "Cosa dicono di me",
@@ -971,7 +974,7 @@ document.addEventListener("DOMContentLoaded", function () {
       serv2Price: "<strong>Mantenimento: a partire da 30€+/mese</strong>",
       serv2Note: "* Servizio riservato esclusivamente ai siti realizzati da me",
       certificationsTitle: "Learning & Certifications",
-      certificationsSub: "Certificazioni e percorso di apprendimento",
+      certificationsSub: "Certificazioni, formazione e contributi open source",
       customlyMvp: "<strong>Agosto 2026</strong> — MVP live su customly.it.",
       customlyBtn: "Visita customly.it <span class=\"lp-cta-arrow\">→</span>",
       tlSchoolTitle: "IIS G. Vallauri, Fossano — Informatica & Telecomunicazioni",
@@ -993,12 +996,14 @@ document.addEventListener("DOMContentLoaded", function () {
         "Percorso formativo su landing page, conversion optimization, copywriting e acquisizione clienti.",
       certFunnelBadge: "In corso",
       certFunnelCta: "Scopri il percorso",
-      certFilterGroup: "Filtra certificazioni e attestati",
+      certFilterGroup: "Filtra certificazioni, formazione e contributi",
       certFilterCourses: "Corsi e certificazioni",
       certFilterParticipation: "Partecipazioni",
       certFilterTraining: "Formazione aggiuntiva",
+      certFilterContributions: "Contributi",
       certReset: "Mostra tutto",
       certCountItems: "elementi",
+      certCountOne: "elemento",
       certOpenCard: "Apri dettaglio",
       certModalOrg: "Ente",
       certModalYear: "Anno",
@@ -1006,8 +1011,9 @@ document.addEventListener("DOMContentLoaded", function () {
       certModalSkills: "Competenze e argomenti",
       certModalOpenDoc: "Apri documento originale",
       certModalOpenImage: "Apri immagine",
+      certModalOpenRepo: "Apri repository",
       certModalNoDoc:
-        "Formazione personale — nessun certificato ufficiale rilasciato.",
+        "Percorso in corso — nessun certificato ufficiale rilasciato.",
       certExternal: "Scopri il percorso",
       certCloseLabel: "Chiudi",
       contributionsTitle: "Contributi",
@@ -1117,6 +1123,7 @@ document.addEventListener("DOMContentLoaded", function () {
       projAll: "All",
       projClient: "Client Work",
       projPersonal: "Personal Project",
+      projHackathon: "Hackathon",
       projTitle: "Projects",
       projCollab: "Collaborations",
       collabTitle: "I've worked with",
@@ -1135,6 +1142,8 @@ document.addEventListener("DOMContentLoaded", function () {
       collabElseDesc: "Have an idea that doesn't fit here? Let's talk about it.",
       projCustomlyDesc:
         "Custom fashion platform: I combine fashion and technology with a digital configurator to personalize clothing.",
+      projAstroLabDesc:
+        "An educational Mars simulator built for the 2026 NASA Space Apps Challenge (challenge: Build a Junior Astronaut Mission Trainer). Three playable missions, science quizzes and a final certificate, with Canvas graphics and local saves.",
       projCrybuDesc:
         "Creative fashion design & tailoring collaboration: ideating and developing custom garments through material research, prototyping and artisanal production. A project combining visual design and craftsmanship to create unique pieces.",
       testiSub: "What people say about me",
@@ -1465,7 +1474,7 @@ document.addEventListener("DOMContentLoaded", function () {
       serv2Price: "<strong>Maintenance: starting from 30€+/month</strong>",
       serv2Note: "* Service available exclusively for websites built by me",
       certificationsTitle: "Learning & Certifications",
-      certificationsSub: "Certifications and learning journey",
+      certificationsSub: "Certifications, training and open-source contributions",
       customlyMvp: "<strong>August 2026</strong> — MVP live on customly.it.",
       customlyBtn: "Visit customly.it <span class=\"lp-cta-arrow\">→</span>",
       tlSchoolTitle: "IIS G. Vallauri, Fossano — IT & Telecommunications",
@@ -1487,12 +1496,14 @@ document.addEventListener("DOMContentLoaded", function () {
         "Professional training in landing pages, conversion optimization, copywriting and customer acquisition.",
       certFunnelBadge: "In progress",
       certFunnelCta: "Explore Course",
-      certFilterGroup: "Filter certifications and training",
+      certFilterGroup: "Filter certifications, training and contributions",
       certFilterCourses: "Courses & Certifications",
       certFilterParticipation: "Participation",
       certFilterTraining: "Additional Training",
+      certFilterContributions: "Contributions",
       certReset: "Show all",
       certCountItems: "items",
+      certCountOne: "item",
       certOpenCard: "Open details",
       certModalOrg: "Organization",
       certModalYear: "Year",
@@ -1500,8 +1511,9 @@ document.addEventListener("DOMContentLoaded", function () {
       certModalSkills: "Skills & topics",
       certModalOpenDoc: "Open original document",
       certModalOpenImage: "Open image",
+      certModalOpenRepo: "Open repository",
       certModalNoDoc:
-        "Personal learning — no official certificate was issued.",
+        "Course in progress — no official certificate issued yet.",
       certExternal: "Explore the path",
       certCloseLabel: "Close",
       contributionsTitle: "Contributions",
@@ -1633,23 +1645,26 @@ document.addEventListener("DOMContentLoaded", function () {
       skills: ["Problem Solving", "Teamwork", "Space Technology", "Rapid Prototyping", "Ideation"],
     },
     {
-      id: "olicyber-nazionale-2026",
-      title: "Olimpiadi Italiane di Cybersicurezza — Certificato Nazionale FSL",
-      organization: "CINI Cybersecurity National Lab · OliCyber.IT",
-      category: "participation",
-      type: "Participation",
+      id: "xerj-corpus-hub",
+      title: "XERJ Corpus Hub",
+      organization: "XERJ · Open Source Contributor",
+      category: "contributions",
+      type: { it: "Contributo open source", en: "Open-source contribution" },
       year: "2026",
       importance: 85,
-      logo: "",
-      logoInitials: "OC",
-      certificateImage: "assets/certifications/olicyber-nazionale-fsl-2026.webp",
-      certificatePdf: "assets/certifications/olicyber-nazionale-fsl-2026.pdf",
+      logo: "assets/xerj-mark.svg",
+      certificateImage: "assets/certifications/xerj-corpus-hub.webp",
+      certificatePdf: "",
       hasOfficialCertificate: true,
+      docUrl: "https://github.com/perassilorenzo/study-archive",
+      docLabel: { it: "Vedi repository", en: "View repository" },
+      externalUrl: "https://hub.xerj.org/contributors/perassilorenzo",
+      externalLabel: { it: "Vedi profilo contributor", en: "View contributor profile" },
       description: {
-        it: "Certificato nazionale del programma di valorizzazione delle eccellenze delle Olimpiadi Italiane di Cybersicurezza (OliCyber.IT), dopo la selezione scolastica e la selezione territoriale. Include 6 ore di formazione e addestramento in cybersecurity valide come attività FSL.",
-        en: "National certificate from the excellence programme of the Italian Cyber Security Olympics (OliCyber.IT), after the school and territorial selections. Includes 6 hours of cybersecurity training valid as FSL activities.",
+        it: "Il repository GitHub personale study-archive è stato individuato dal team di XERJ: 19 file con esercizi di programmazione in C e C#, sviluppati durante il percorso all'ITIS, sono stati selezionati per il XERJ Corpus Hub, una raccolta pubblica di codice pensata come riferimento per agenti AI.",
+        en: "My personal GitHub repository study-archive was discovered by the XERJ team: 19 files containing C and C# programming exercises from my ITIS studies were selected for the XERJ Corpus Hub, a public code collection designed as a reference for AI agents.",
       },
-      skills: ["Cybersecurity", "Problem Solving", "Networking", "Security Fundamentals"],
+      skills: ["C", "C#", "Open Source", "Code Documentation", "AI Training Data"],
     },
     {
       id: "olicyber-territoriale-2026",
@@ -1675,18 +1690,17 @@ document.addEventListener("DOMContentLoaded", function () {
       title: "Funnel Operator",
       organization: "Andrei Pascu · Funnel Operator",
       category: "courses",
-      type: "Personal Learning",
+      type: { it: "In corso", en: "In progress" },
       year: "",
-      status: { it: "In corso", en: "Ongoing" },
       importance: 70,
-      logo: "assets/funops-logo.png",
-      certificateImage: "assets/certifications/funnel-operator-personal.svg",
+      logo: "assets/funops-logomark-scuro.svg",
+      certificateImage: "assets/certifications/funnel-operator-course.webp",
       certificatePdf: "",
       hasOfficialCertificate: false,
       externalUrl: "https://www.funneloperator.it/",
       description: {
-        it: "Percorso formativo personale dedicato alla vendita, ai funnel di acquisizione e alle competenze commerciali: landing page, ottimizzazione della conversione, copywriting e acquisizione clienti. Non è stato rilasciato un certificato ufficiale: è documentato qui come formazione personale.",
-        en: "A personal learning path focused on sales, acquisition funnels and commercial skills: landing pages, conversion optimization, copywriting and customer acquisition. No official certificate was issued — it is documented here as personal learning.",
+        it: "Percorso formativo online in corso dedicato alla vendita, ai funnel di acquisizione e alle competenze commerciali: landing page, ottimizzazione della conversione, copywriting e acquisizione clienti. Il corso non prevede un certificato ufficiale: qui è documentato come formazione in corso.",
+        en: "An online course in progress focused on sales, acquisition funnels and commercial skills: landing pages, conversion optimization, copywriting and customer acquisition. The course does not issue an official certificate — it is documented here as ongoing training.",
       },
       skills: ["Funnel", "Landing Page", "Copywriting", "Conversion Optimization", "Sales", "Customer Acquisition"],
     },
@@ -1708,24 +1722,6 @@ document.addEventListener("DOMContentLoaded", function () {
         en: "A 4-hour e-learning course on general workplace health and safety, under Article 37 of Italian Legislative Decree 81/08. Completed on 27 September 2025 with a final test; the module is a permanent training credit.",
       },
       skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Prevention"],
-    },
-    {
-      id: "vallauri-rischio-medio",
-      title: "Formazione per Lavoratori — Modulo Specifico Rischio Medio",
-      organization: "IIS G. Vallauri",
-      category: "training",
-      type: "Training",
-      year: "2026",
-      importance: 55,
-      logo: "assets/vallauri.webp",
-      certificateImage: "assets/certifications/vallauri-sicurezza-specifica.webp",
-      certificatePdf: "assets/certifications/vallauri-sicurezza-specifica.pdf",
-      hasOfficialCertificate: true,
-      description: {
-        it: "Corso di 8 ore per lavoratori — modulo specifico rischio medio (settore P 85), svolto nell'anno scolastico 2025/26 ai sensi degli articoli 36-37 del D.Lgs. 81/08 e dell'Accordo Stato-Regioni del 17 aprile 2025.",
-        en: "An 8-hour worker training course — specific module for medium risk (sector P 85), delivered in the 2025/26 school year under Articles 36-37 of Italian Legislative Decree 81/08 and the 17 April 2025 State-Regions Agreement.",
-      },
-      skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Assessment", "PPE"],
     },
   ];
 
@@ -1754,7 +1750,8 @@ document.addEventListener("DOMContentLoaded", function () {
     return null;
   }
 
-  function certTypeLabel(type) {
+  function certTypeLabel(type, lang) {
+    if (type && typeof type === "object") return type[lang] || type.it || "Certificate";
     return type || "Certificate";
   }
 
@@ -1762,28 +1759,28 @@ document.addEventListener("DOMContentLoaded", function () {
     const L = LANG[lang] || LANG.it;
     const title = certText(cert.title, lang);
     const org = certText(cert.organization, lang);
-    const year = cert.year || certText(cert.status, lang);
+    const year = cert.year || "";
     const logo = cert.logo
       ? '<img src="' + cert.logo + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="lp-folder-initials" aria-hidden="true">' + (cert.logoInitials || certInitials(cert.organization)) + "</span>";
     const preview = cert.certificateImage
       ? '<img src="' + cert.certificateImage + '" alt="" loading="lazy" decoding="async" />'
-      : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(cert.type) + "</span>";
-    const personal = cert.type === "Personal Learning" ? " is-personal" : "";
+      : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(certTypeLabel(cert.type, lang)) + "</span>";
+    const ongoing = !cert.hasOfficialCertificate ? " is-ongoing" : "";
     return (
-      '<article class="lp-folder-card' + personal + '" data-cert-id="' + cert.id + '" tabindex="0" role="button"' +
+      '<article class="lp-folder-card' + ongoing + '" data-cert-id="' + cert.id + '" tabindex="0" role="button"' +
       ' aria-haspopup="dialog" aria-label="' + (L.certOpenCard || "Open details") + ": " +
       String(title).replace(/"/g, "&quot;") + '" style="--i:' + index + '">' +
         '<span class="lp-folder-logo' + (cert.logo ? "" : " lp-folder-logo--initials") + '" aria-hidden="true">' + logo + "</span>" +
         '<div class="lp-folder-shape">' +
           '<span class="lp-folder-tab" aria-hidden="true"></span>' +
           '<div class="lp-folder-window">' + preview + "</div>" +
-          '<span class="lp-cert-type' + personal + '">' + certTypeLabel(cert.type) + "</span>" +
+          '<span class="lp-cert-type' + ongoing + '">' + certTypeLabel(cert.type, lang) + "</span>" +
         "</div>" +
         '<div class="lp-folder-meta">' +
           '<h4 class="lp-folder-title">' + title + "</h4>" +
           '<p class="lp-folder-org">' + org + "</p>" +
-          '<span class="lp-folder-year">' + year + "</span>" +
+          (year ? '<span class="lp-folder-year">' + year + "</span>" : "") +
         "</div>" +
       "</article>"
     );
@@ -1809,7 +1806,13 @@ document.addEventListener("DOMContentLoaded", function () {
       return certCardHTML(cert, lang, i);
     }).join("");
     const countEl = document.getElementById("certCount");
-    if (countEl) countEl.textContent = list.length + " " + (L.certCountItems || "elementi");
+    if (countEl) {
+      const unit =
+        list.length === 1
+          ? L.certCountOne || "elemento"
+          : L.certCountItems || "elementi";
+      countEl.textContent = list.length + " " + unit;
+    }
     const resetEl = document.getElementById("certReset");
     if (resetEl) resetEl.hidden = !_certFilter;
     if (_certModalId) certFillModal(_certModalId, lang);
@@ -1821,8 +1824,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const L = LANG[lang] || LANG.it;
     const title = certText(cert.title, lang);
     const org = certText(cert.organization, lang);
-    const year = cert.year || certText(cert.status, lang);
-    const type = certTypeLabel(cert.type);
+    const year = cert.year || "";
+    const type = certTypeLabel(cert.type, lang);
     const img = document.getElementById("certModalImg");
     const typeEl = document.getElementById("certModalType");
     if (img) {
@@ -1833,7 +1836,10 @@ document.addEventListener("DOMContentLoaded", function () {
     document.getElementById("certModalOrg").textContent = org;
     document.getElementById("certModalYear").textContent = year || "—";
     document.getElementById("certModalTypeLabel").textContent = type;
-    if (typeEl) typeEl.textContent = type;
+    if (typeEl) {
+      typeEl.textContent = type;
+      typeEl.classList.toggle("is-ongoing", !cert.hasOfficialCertificate);
+    }
     document.getElementById("certModalDesc").textContent = certText(cert.description, lang);
     const skillsEl = document.getElementById("certModalSkills");
     if (skillsEl) {
@@ -1853,26 +1859,37 @@ document.addEventListener("DOMContentLoaded", function () {
     }
     const docEl = document.getElementById("certModalDoc");
     if (docEl) {
-      const doc = cert.hasOfficialCertificate
-        ? cert.certificatePdf || cert.certificateImage || ""
-        : "";
+      const doc = cert.docUrl ||
+        (cert.hasOfficialCertificate
+          ? cert.certificatePdf || cert.certificateImage || ""
+          : "");
       docEl.hidden = !doc;
       if (doc) {
         docEl.href = doc;
         const span = docEl.querySelector("span");
-        if (span)
-          span.textContent = cert.certificatePdf
-            ? (L.certModalOpenDoc || "")
-            : (L.certModalOpenImage || "");
+        if (span) {
+          span.textContent = cert.docLabel
+            ? certText(cert.docLabel, lang)
+            : cert.docUrl
+              ? (L.certModalOpenRepo || "")
+              : cert.certificatePdf
+                ? (L.certModalOpenDoc || "")
+                : (L.certModalOpenImage || "");
+        }
       }
     }
     const extEl = document.getElementById("certModalExternal");
     if (extEl) {
       extEl.hidden = !cert.externalUrl;
+      const extLabel = cert.externalLabel
+        ? certText(cert.externalLabel, lang)
+        : (L.certExternal || "");
+      const extSpan = extEl.querySelector("span");
+      if (extSpan) extSpan.textContent = extLabel;
       if (cert.externalUrl) extEl.href = cert.externalUrl;
     }
     const modal = document.getElementById("certModal");
-    if (modal) modal.classList.toggle("is-personal", cert.type === "Personal Learning");
+    if (modal) modal.classList.toggle("is-ongoing", !cert.hasOfficialCertificate);
   }
 
   function certOpenModal(id) {
