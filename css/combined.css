@@ -4478,6 +4478,274 @@ a.lp-contact-item-value:hover {
   }
 }
 
+/* Issuer folders — certifications grouped by who issued them.
+   Reuses the same folder shape, accent and type scale as the rest of the site. */
+.lp-issuer-card {
+  position: relative;
+  min-width: 0;
+  animation: lpFolderIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: calc(var(--i, 0) * 45ms);
+}
+
+.lp-issuer-toggle {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: 100%;
+  padding: 16px 0 0;
+  background: none;
+  border: 0;
+  border-radius: 18px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+}
+
+.lp-issuer-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+}
+
+.lp-issuer-toggle .lp-folder-shape {
+  display: block;
+}
+
+.lp-issuer-card:hover .lp-folder-shape,
+.lp-issuer-card:focus-within .lp-folder-shape,
+.lp-issuer-card.is-open .lp-folder-shape {
+  transform: translateY(-5px);
+  border-color: rgba(255, 107, 26, 0.45);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.5);
+}
+
+.lp-issuer-card:hover .lp-folder-tab,
+.lp-issuer-card:focus-within .lp-folder-tab,
+.lp-issuer-card.is-open .lp-folder-tab {
+  background: #201a15;
+  border-color: rgba(255, 107, 26, 0.45);
+}
+
+.lp-issuer-card:hover .lp-folder-logo,
+.lp-issuer-card:focus-within .lp-folder-logo,
+.lp-issuer-card.is-open .lp-folder-logo {
+  transform: translateY(-2px) rotate(-2deg);
+}
+
+/* Cards stacked inside a folder: a hint that there is more than one document */
+.lp-folder-window.has-stack::before,
+.lp-folder-window.has-stack::after {
+  content: "";
+  position: absolute;
+  inset: 20px 28px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 7px;
+  background: #161616;
+}
+
+.lp-folder-window.has-stack::before {
+  transform: rotate(-4deg) translate(-7px, 3px);
+}
+
+.lp-folder-window.has-stack::after {
+  transform: rotate(4deg) translate(7px, 3px);
+}
+
+.lp-folder-window.has-stack img {
+  position: relative;
+  z-index: 1;
+  width: 86%;
+  height: 86%;
+  border-radius: 6px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.lp-issuer-count {
+  position: absolute;
+  right: 14px;
+  bottom: 9px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border-color);
+  background: rgba(10, 10, 10, 0.82);
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.9px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.lp-issuer-hint {
+  font-family: var(--font-mono);
+  font-size: 0.63rem;
+  line-height: 1.35;
+  letter-spacing: 0.4px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+}
+
+.lp-issuer-chevron {
+  position: absolute;
+  right: 3px;
+  bottom: 22px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid var(--accent);
+  border-bottom: 2px solid var(--accent);
+  transform: rotate(45deg) translateY(-2px);
+  transition: transform 0.3s ease;
+  opacity: 0.8;
+}
+
+.lp-issuer-card:hover .lp-issuer-chevron,
+.lp-issuer-card:focus-within .lp-issuer-chevron,
+.lp-issuer-card.is-open .lp-issuer-chevron {
+  transform: rotate(225deg) translateY(-2px);
+}
+
+/* Drawer opens on hover/focus and stays open after a tap (is-open) */
+.lp-issuer-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+}
+
+.lp-issuer-card:hover .lp-issuer-drawer,
+.lp-issuer-card:focus-within .lp-issuer-drawer,
+.lp-issuer-card.is-open .lp-issuer-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.lp-issuer-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  overflow: hidden;
+  padding-top: 0;
+  transition: padding-top 0.4s ease;
+}
+
+.lp-issuer-card:hover .lp-issuer-drawer-inner,
+.lp-issuer-card:focus-within .lp-issuer-drawer-inner,
+.lp-issuer-card.is-open .lp-issuer-drawer-inner {
+  padding-top: 10px;
+}
+
+.lp-issuer-cert {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  color: var(--text-primary);
+  text-align: left;
+  cursor: pointer;
+  outline: none;
+  animation: lpFolderIn 0.4s both;
+  animation-delay: calc(var(--i, 0) * 40ms);
+  transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+}
+
+.lp-issuer-cert:hover,
+.lp-issuer-cert:focus-visible {
+  border-color: rgba(255, 107, 26, 0.5);
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+.lp-issuer-cert-thumb {
+  flex: 0 0 62px;
+  width: 62px;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0c0c0c;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lp-issuer-cert-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.lp-issuer-cert-thumb .lp-folder-noimg {
+  font-size: 0.8rem;
+}
+
+.lp-issuer-cert-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.lp-issuer-cert-title {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-primary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.lp-issuer-cert-type {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.lp-issuer-cert-type.is-ongoing {
+  color: var(--accent);
+}
+
+.lp-issuer-cert-arrow {
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-issuer-card,
+  .lp-issuer-cert {
+    animation: none;
+  }
+  .lp-issuer-drawer,
+  .lp-issuer-drawer-inner,
+  .lp-issuer-toggle .lp-folder-shape,
+  .lp-issuer-chevron,
+  .lp-issuer-cert {
+    transition: none;
+  }
+}
+
 /* Certification detail modal */
 body.lp-modal-open {
   overflow: hidden;

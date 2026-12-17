@@ -1005,6 +1005,16 @@ document.addEventListener("DOMContentLoaded", function () {
       certCountItems: "elementi",
       certCountOne: "elemento",
       certOpenCard: "Apri dettaglio",
+      certOpenFolder: "Apri cartella",
+      certIssuerHint: "Passa sopra o tocca per vedere i certificati",
+      certIssuerNasa: "NASA",
+      certIssuerHarvard: "Harvard · CS50",
+      certIssuerCisco: "Cisco Networking Academy",
+      certIssuerHackersgen: "HackersGen",
+      certIssuerCini: "CINI · OliCyber.IT",
+      certIssuerAnfos: "A.N.FO.S.",
+      certIssuerVallauri: "IIS G. Vallauri",
+      certIssuerMisc: "Contributi e formazione",
       certModalOrg: "Ente",
       certModalYear: "Anno",
       certModalTypeLabel: "Tipologia",
@@ -1424,7 +1434,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maniP2:
         "In the meantime I'm continuing to work on the design and prototyping of garments with <a href=\"https://crybu.io\" target=\"_blank\" rel=\"noopener\">CRYBU</a>, a project I'll keep working on. I create custom garments for those who want to stand out, I build websites, I keep creating video content across platforms, and I've collaborated with clothing brands like <a href=\"https://aleyesure.com\" target=\"_blank\" rel=\"noopener\">Aleyesure</a> and <a href=\"https://stagestreeware.it\" target=\"_blank\" rel=\"noopener\">StageStreetwear</a>.",
       maniP3:
-        "I've worked on digital content with <a href=\"https://omnia4web.com\" target=\"_blank\" rel=\"noopener\">Omnia4Web</a> and done an IT internship at <a href=\"https://bertolotto.com\" target=\"_blank\" rel=\"noopener\">Bertolotto Porte</a>, between management software and digital archives. I've earned a <a href=\"https://www.nasa.gov\" target=\"_blank\" rel=\"noopener\">NASA</a> certification on remote sensing to deepen the topic ahead of taking part in the <a href=\"https://www.spaceappschallenge.org/2026/\" target=\"_blank\" rel=\"noopener\">NASA Space Apps Challenge</a>, I'm taking <a href=\"https://www.harvard.edu\" target=\"_blank\" rel=\"noopener\">Harvard</a>'s <a href=\"https://cs50.harvard.edu/x/\" target=\"_blank\" rel=\"noopener\">CS50x</a>, and I'll earn new courses and certifications.",
+        "I've worked on digital content with <a href=\"https://omnia4web.com\" target=\"_blank\" rel=\"noopener\">Omnia4Web</a> and done an IT internship at <a href=\"https://bertolotto.com\" target=\"_blank\" rel=\"noopener\">Bertolotto Porte</a>, between management software and digital archives. I've earned <a href=\"https://www.harvard.edu\" target=\"_blank\" rel=\"noopener\">Harvard</a>'s <a href=\"https://cs50.harvard.edu/x/\" target=\"_blank\" rel=\"noopener\">CS50x</a>, a <a href=\"https://www.nasa.gov\" target=\"_blank\" rel=\"noopener\">NASA</a> certification on remote sensing and a Cisco certification in cybersecurity, took part in the <a href=\"https://www.spaceappschallenge.org/2026/\" target=\"_blank\" rel=\"noopener\">NASA Space Apps Challenge</a> and the Italian Cyber Security Olympics, and I keep training on AI Agents.",
       maniP4:
         "I don't have an agency, a price list or pre-made packages. I have projects — some finished, some still open — and the will to keep building.",
       maniP5:
@@ -1505,6 +1515,16 @@ document.addEventListener("DOMContentLoaded", function () {
       certCountItems: "items",
       certCountOne: "item",
       certOpenCard: "Open details",
+      certOpenFolder: "Open folder",
+      certIssuerHint: "Hover or tap to reveal certificates",
+      certIssuerNasa: "NASA",
+      certIssuerHarvard: "Harvard · CS50",
+      certIssuerCisco: "Cisco Networking Academy",
+      certIssuerHackersgen: "HackersGen",
+      certIssuerCini: "CINI · OliCyber.IT",
+      certIssuerAnfos: "A.N.FO.S.",
+      certIssuerVallauri: "IIS G. Vallauri",
+      certIssuerMisc: "Contributions & training",
       certModalOrg: "Organization",
       certModalYear: "Year",
       certModalTypeLabel: "Type",
@@ -1594,6 +1614,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "cs50x",
       title: "CS50x: Introduction to Computer Science",
       organization: "Harvard University · CS50",
+      issuer: "harvard",
       category: "courses",
       type: "Certificate",
       year: "2026",
@@ -1612,6 +1633,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "nasa-arset",
       title: "Fundamentals of Remote Sensing",
       organization: "NASA · Applied Remote Sensing Training (ARSET)",
+      issuer: "nasa",
       category: "courses",
       type: "Certificate",
       year: "2026",
@@ -1630,6 +1652,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "nasa-space-apps-2026",
       title: "NASA Space Apps Challenge 2026 — Galactic Problem Solver",
       organization: "NASA Space Apps Challenge",
+      issuer: "nasa",
       category: "participation",
       type: "Participation",
       year: "2026",
@@ -1648,6 +1671,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "xerj-corpus-hub",
       title: "XERJ Corpus Hub",
       organization: "XERJ · Open Source Contributor",
+      issuer: "misc",
       category: "contributions",
       type: { it: "Contributo open source", en: "Open-source contribution" },
       year: "2026",
@@ -1670,6 +1694,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "olicyber-territoriale-2026",
       title: "OliCyber.IT 2026 — Attestato Territoriale",
       organization: "CINI Cybersecurity National Lab · OliCyber.IT",
+      issuer: "cini",
       category: "participation",
       type: "Participation",
       year: "2026",
@@ -1689,6 +1714,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "funnel-operator",
       title: "Funnel Operator",
       organization: "Andrei Pascu · Funnel Operator",
+      issuer: "misc",
       category: "courses",
       type: { it: "In corso", en: "In progress" },
       year: "",
@@ -1708,6 +1734,7 @@ document.addEventListener("DOMContentLoaded", function () {
       id: "anfos-sicurezza-generale",
       title: "Formazione generale in materia di Salute e Sicurezza sul Lavoro",
       organization: "A.N.FO.S.",
+      issuer: "anfos",
       category: "training",
       type: "Training",
       year: "2025",
@@ -1723,6 +1750,118 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Prevention"],
     },
+    {
+      id: "cisco-intro-cybersecurity",
+      title: "Introduction to Cybersecurity",
+      organization: "Cisco Networking Academy",
+      issuer: "cisco",
+      category: "courses",
+      type: "Certificate",
+      year: "2026",
+      importance: 92,
+      logo: "",
+      logoInitials: "CN",
+      certificateImage: "assets/certifications/cisco-intro-cybersecurity.webp",
+      certificatePdf: "assets/certifications/cisco-intro-cybersecurity.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Certificazione Cisco Networking Academy conseguita il 6 dicembre 2026: fondamenti della sicurezza informatica, minacce digitali, protezione di dati e reti, privacy e comportamento online consapevole.",
+        en: "Cisco Networking Academy certificate earned on 6 December 2026: fundamentals of cybersecurity, digital threats, data and network protection, privacy and safe online behaviour.",
+      },
+      skills: ["Cybersecurity", "Networking", "Data Protection", "Digital Privacy"],
+    },
+    {
+      id: "hackersgen-ai-agents-final",
+      title: "AI Agents — Test finale",
+      organization: "HackersGen",
+      issuer: "hackersgen",
+      category: "courses",
+      type: "Certificate",
+      year: "2026",
+      importance: 88,
+      logo: "",
+      logoInitials: "HG",
+      certificateImage: "assets/certifications/hackersgen-ai-agents-final.webp",
+      certificatePdf: "assets/certifications/hackersgen-ai-agents-final.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Test finale del corso «AI Agents — Come funzionano, come si sviluppano, come si controllano» (14 dicembre 2026): principi di funzionamento degli agenti AI, architetture agentiche, Tool Calling, RAG e MCP, tecniche di sviluppo, sicurezza e controllo.",
+        en: "Final test for the course “AI Agents — How they work, how they are built, how they are controlled” (14 December 2026): how AI agents work, agent architectures, Tool Calling, RAG and MCP, development techniques, security and control.",
+      },
+      skills: ["AI Agents", "Tool Calling", "RAG", "MCP", "Agent Architectures", "AI Safety"],
+    },
+    {
+      id: "hackersgen-ai-agents-participation",
+      title: "AI Agents — Partecipazione alle lezioni live",
+      organization: "HackersGen",
+      issuer: "hackersgen",
+      category: "participation",
+      type: "Participation",
+      year: "2026",
+      importance: 86,
+      logo: "",
+      logoInitials: "HG",
+      certificateImage: "assets/certifications/hackersgen-ai-agents-participation.webp",
+      certificatePdf: "assets/certifications/hackersgen-ai-agents-participation.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Attestato di partecipazione alle lezioni in diretta del corso HackersGen sugli AI Agents (25, 27, 30 novembre, 2 e 4 dicembre 2026): intelligenza artificiale generativa, architetture agentiche, memoria e autonomia, sviluppo di sistemi agentici, permessi e controllo.",
+        en: "Certificate of attendance for the HackersGen live lessons on AI Agents (25, 27, 30 November and 2, 4 December 2026): generative AI, agent architectures, memory and autonomy, agentic systems, permissions and control.",
+      },
+      skills: ["Generative AI", "Agentic AI", "Memory", "Permissions", "Agent Control"],
+    },
+    {
+      id: "olicyber-nazionale-fsl",
+      title: "OliCyber.IT 2026 — Certificato Nazionale FSL",
+      organization: "CINI Cybersecurity National Lab · OliCyber.IT",
+      issuer: "cini",
+      category: "participation",
+      type: "Participation",
+      year: "2026",
+      importance: 80,
+      logo: "",
+      logoInitials: "OC",
+      certificateImage: "assets/certifications/olicyber-nazionale-fsl.webp",
+      certificatePdf: "assets/certifications/olicyber-nazionale-fsl.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Certificato di partecipazione al programma di valorizzazione delle eccellenze delle Olimpiadi Italiane di Cybersicurezza (12 maggio 2026): 6 ore di formazione e addestramento in cybersecurity valevoli come attività FSL, dopo le selezioni scolastica e territoriale.",
+        en: "Certificate of participation in the excellence programme of the Italian Cyber Security Olympics (12 May 2026): 6 hours of cybersecurity training and practice recognised as FSL activity, after the school and territorial selections.",
+      },
+      skills: ["Cybersecurity", "OliCyber.IT", "FSL", "Cyber Olympics"],
+    },
+    {
+      id: "vallauri-rischio-medio",
+      title: "Formazione Lavoratori — Modulo Specifico Rischio Medio",
+      organization: "IIS G. Vallauri, Fossano",
+      issuer: "vallauri",
+      category: "training",
+      type: "Training",
+      year: "2026",
+      importance: 65,
+      logo: "assets/vallauri.webp",
+      certificateImage: "assets/certifications/vallauri-rischio-medio.webp",
+      certificatePdf: "assets/certifications/vallauri-rischio-medio.pdf",
+      hasOfficialCertificate: true,
+      description: {
+        it: "Attestato di frequenza con verifica di apprendimento del corso di 8 ore sul modulo specifico di rischio medio (artt. 36-37 del D.Lgs. 81/08), svolto tra novembre 2025 e marzo 2026 e conseguito il 20 maggio 2026.",
+        en: "Certificate of attendance with final assessment for the 8-hour specific medium-risk module (Articles 36-37 of Italian Legislative Decree 81/08), attended between November 2025 and March 2026 and awarded on 20 May 2026.",
+      },
+      skills: ["Workplace Safety", "D.Lgs. 81/08", "Risk Prevention", "Emergency Procedures"],
+    },
+  ];
+
+  /* Folder per ente emittente: solo enti che rilasciano certificati.
+     XERJ e Funnel Operator finiscono in "Contributi e formazione". */
+  const CERT_ISSUERS = [
+    { id: "nasa", labelKey: "certIssuerNasa", logo: "assets/nasa-logo.gif" },
+    { id: "harvard", labelKey: "certIssuerHarvard", logo: "assets/Colors-Harvard-Logo-500x396.webp" },
+    { id: "cisco", labelKey: "certIssuerCisco", initials: "CN" },
+    { id: "hackersgen", labelKey: "certIssuerHackersgen", initials: "HG" },
+    { id: "cini", labelKey: "certIssuerCini", initials: "OC" },
+    { id: "anfos", labelKey: "certIssuerAnfos", initials: "AF" },
+    { id: "vallauri", labelKey: "certIssuerVallauri", logo: "assets/vallauri.webp" },
+    { id: "misc", labelKey: "certIssuerMisc", initials: "CF" },
   ];
 
   let _certFilter = null;
@@ -1755,32 +1894,72 @@ document.addEventListener("DOMContentLoaded", function () {
     return type || "Certificate";
   }
 
-  function certCardHTML(cert, lang, index) {
+  function issuerLogoHTML(issuer) {
+    if (issuer.logo) {
+      return (
+        '<span class="lp-folder-logo" aria-hidden="true"><img src="' +
+        issuer.logo + '" alt="" loading="lazy" decoding="async" /></span>'
+      );
+    }
+    return (
+      '<span class="lp-folder-logo lp-folder-logo--initials" aria-hidden="true">' +
+      '<span class="lp-folder-initials">' + (issuer.initials || "??") + "</span></span>"
+    );
+  }
+
+  function issuerCertHTML(cert, lang, index) {
     const L = LANG[lang] || LANG.it;
     const title = certText(cert.title, lang);
-    const org = certText(cert.organization, lang);
-    const year = cert.year || "";
-    const logo = cert.logo
-      ? '<img src="' + cert.logo + '" alt="" loading="lazy" decoding="async" />'
-      : '<span class="lp-folder-initials" aria-hidden="true">' + (cert.logoInitials || certInitials(cert.organization)) + "</span>";
-    const preview = cert.certificateImage
+    const label = String(title).replace(/"/g, "&quot;");
+    const ongoing = !cert.hasOfficialCertificate ? " is-ongoing" : "";
+    const thumb = cert.certificateImage
       ? '<img src="' + cert.certificateImage + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(certTypeLabel(cert.type, lang)) + "</span>";
-    const ongoing = !cert.hasOfficialCertificate ? " is-ongoing" : "";
     return (
-      '<article class="lp-folder-card' + ongoing + '" data-cert-id="' + cert.id + '" tabindex="0" role="button"' +
-      ' aria-haspopup="dialog" aria-label="' + (L.certOpenCard || "Open details") + ": " +
-      String(title).replace(/"/g, "&quot;") + '" style="--i:' + index + '">' +
-        '<span class="lp-folder-logo' + (cert.logo ? "" : " lp-folder-logo--initials") + '" aria-hidden="true">' + logo + "</span>" +
-        '<div class="lp-folder-shape">' +
-          '<span class="lp-folder-tab" aria-hidden="true"></span>' +
-          '<div class="lp-folder-window">' + preview + "</div>" +
-          '<span class="lp-cert-type' + ongoing + '">' + certTypeLabel(cert.type, lang) + "</span>" +
-        "</div>" +
-        '<div class="lp-folder-meta">' +
-          '<h4 class="lp-folder-title">' + title + "</h4>" +
-          '<p class="lp-folder-org">' + org + "</p>" +
-          (year ? '<span class="lp-folder-year">' + year + "</span>" : "") +
+      '<button class="lp-issuer-cert' + ongoing + '" type="button" data-cert-id="' + cert.id + '"' +
+      ' aria-haspopup="dialog" aria-label="' + (L.certOpenCard || "Open details") + ": " + label + '"' +
+      ' style="--i:' + index + '">' +
+        '<span class="lp-issuer-cert-thumb">' + thumb + "</span>" +
+        '<span class="lp-issuer-cert-info">' +
+          '<span class="lp-issuer-cert-title">' + title + "</span>" +
+          '<span class="lp-issuer-cert-type' + ongoing + '">' + certTypeLabel(cert.type, lang) + "</span>" +
+        "</span>" +
+        '<span class="lp-issuer-cert-arrow" aria-hidden="true"></span>' +
+      "</button>"
+    );
+  }
+
+  function issuerFolderHTML(issuer, certs, lang, index) {
+    const L = LANG[lang] || LANG.it;
+    const name = L[issuer.labelKey] || issuer.id;
+    const count = certs.length;
+    const unit = count === 1 ? L.certCountOne || "elemento" : L.certCountItems || "elementi";
+    const label = String(name).replace(/"/g, "&quot;");
+    const first = certs[0] || {};
+    const preview = first.certificateImage
+      ? '<img src="' + first.certificateImage + '" alt="" loading="lazy" decoding="async" />'
+      : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(name) + "</span>";
+    return (
+      '<article class="lp-issuer-card" data-issuer="' + issuer.id + '" style="--i:' + index + '">' +
+        '<button class="lp-issuer-toggle" type="button" aria-expanded="false"' +
+        ' aria-controls="lp-issuer-list-' + issuer.id + '"' +
+        ' aria-label="' + (L.certOpenFolder || "Open folder") + ": " + label + '">' +
+          issuerLogoHTML(issuer) +
+          '<span class="lp-folder-shape" aria-hidden="true">' +
+            '<span class="lp-folder-tab"></span>' +
+            '<span class="lp-folder-window' + (count > 1 ? " has-stack" : "") + '">' + preview + "</span>" +
+            '<span class="lp-issuer-count">' + count + " " + unit + "</span>" +
+          "</span>" +
+          '<span class="lp-folder-meta">' +
+            '<span class="lp-folder-title">' + name + "</span>" +
+            '<span class="lp-issuer-hint">' + (L.certIssuerHint || "") + "</span>" +
+          "</span>" +
+          '<span class="lp-issuer-chevron" aria-hidden="true"></span>' +
+        "</button>" +
+        '<div class="lp-issuer-drawer" id="lp-issuer-list-' + issuer.id + '">' +
+          '<div class="lp-issuer-drawer-inner">' +
+            certs.map(function (cert, i) { return issuerCertHTML(cert, lang, i); }).join("") +
+          "</div>" +
         "</div>" +
       "</article>"
     );
@@ -1798,20 +1977,27 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.getElementById("certGrid");
     if (!grid) return;
     const L = LANG[lang] || LANG.it;
-    const list = CERTIFICATIONS
-      .filter(function (cert) { return !_certFilter || cert.category === _certFilter; })
-      .slice()
-      .sort(function (a, b) { return b.importance - a.importance; });
-    grid.innerHTML = list.map(function (cert, i) {
-      return certCardHTML(cert, lang, i);
+    const visible = CERTIFICATIONS.filter(function (cert) {
+      return !_certFilter || cert.category === _certFilter;
+    });
+    const groups = [];
+    CERT_ISSUERS.forEach(function (issuer) {
+      const certs = visible
+        .filter(function (cert) { return (cert.issuer || "misc") === issuer.id; })
+        .slice()
+        .sort(function (a, b) { return b.importance - a.importance; });
+      if (certs.length) groups.push({ issuer: issuer, certs: certs });
+    });
+    grid.innerHTML = groups.map(function (group, i) {
+      return issuerFolderHTML(group.issuer, group.certs, lang, i);
     }).join("");
     const countEl = document.getElementById("certCount");
     if (countEl) {
       const unit =
-        list.length === 1
+        visible.length === 1
           ? L.certCountOne || "elemento"
           : L.certCountItems || "elementi";
-      countEl.textContent = list.length + " " + unit;
+      countEl.textContent = visible.length + " " + unit;
     }
     const resetEl = document.getElementById("certReset");
     if (resetEl) resetEl.hidden = !_certFilter;
@@ -1922,15 +2108,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const grid = document.getElementById("certGrid");
     if (!grid) return;
     grid.addEventListener("click", function (e) {
-      const card = e.target.closest(".lp-folder-card");
-      if (card && card.dataset.certId) certOpenModal(card.dataset.certId);
-    });
-    grid.addEventListener("keydown", function (e) {
-      if (e.key !== "Enter" && e.key !== " " && e.key !== "Spacebar") return;
-      const card = e.target.closest(".lp-folder-card");
-      if (!card || !card.dataset.certId) return;
-      e.preventDefault();
-      certOpenModal(card.dataset.certId);
+      const cert = e.target.closest(".lp-issuer-cert");
+      if (cert && cert.dataset.certId) {
+        certOpenModal(cert.dataset.certId);
+        return;
+      }
+      const toggle = e.target.closest(".lp-issuer-toggle");
+      if (!toggle) return;
+      const card = toggle.closest(".lp-issuer-card");
+      const open = card.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
     });
     document.querySelectorAll("[data-cert-filter]").forEach(function (btn) {
       btn.addEventListener("click", function () {
