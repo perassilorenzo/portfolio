@@ -325,21 +325,7 @@
   }
 
   // =========================================================
-  // Piccolo effetto "glitch" casuale sul titolo hero (sottile)
+  // Hero title: nessun glitch JS decorativo (scelta intenzionale).
+  // Il carattere arriva da tipografia, contrasto e composizione.
   // =========================================================
-  const accentLine = document.querySelector('.hero-title-line--accent');
-  if (accentLine && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    function glitch() {
-      accentLine.style.transform = 'translate(' + (Math.random() * 3 - 1.5).toFixed(1) + 'px,' + (Math.random() * 2 - 1).toFixed(1) + 'px)';
-      accentLine.style.textShadow = (2 + Math.random() * 2).toFixed(1) + 'px 2px 0 rgba(231,69,4,0.35), ' + (-1 - Math.random() * 2).toFixed(1) + 'px 0 rgba(245,236,228,0.08)';
-      setTimeout(() => {
-        accentLine.style.transform = '';
-        accentLine.style.textShadow = '';
-      }, 90);
-    }
-    // glitch occasionale
-    setInterval(() => {
-      if (Math.random() > 0.55) glitch();
-    }, 2600);
-  }
 })();
