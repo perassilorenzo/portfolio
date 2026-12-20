@@ -54,7 +54,7 @@
       opacity: 0.95;
     }
 
-    /* Onda/glow (arancione) */
+    /* Onda/glow (arancione) - come nel riferimento */
     .glow{
       position:absolute;
       inset:0;
@@ -104,13 +104,13 @@
       color:#F5ECE4;
     }
 
-    /* Testo base: sempre nitido, compare dolcemente */
+    /* Base: nitida */
     .title-base{
       position:relative;
       display:block;
       color:#F5ECE4;
       opacity:0;
-      animation: title-in 1.2s cubic-bezier(.16,1,.3,1) 0.55s both;
+      animation: title-in 1.1s cubic-bezier(.16,1,.3,1) 0.55s both;
     }
     @keyframes title-in{
       from{ opacity:0; }
@@ -118,55 +118,53 @@
     }
 
     /*
-      Layer "coperto dall'onda":
-      - stesso testo, ma colore arancione (colore onda) + blur 7px
-      - mascherato da un gradiente che scorre dall'alto verso il basso
-        sincronizzato con la discesa dell'onda.
-      Risultato: la porzione coperta (dove passa la fascia/onda) diventa
-      sfocata e arancione, la parte scoperta resta nitida (si vede il base).
+      Overlay coperto dall'onda:
+      - visibile SOLO nella fascia di contatto (mask)
+      - colore arancione (colore onda) + blur (progressive blur)
+      - filter SVG onda = ondeggiamento SOLO in quella fascia
+      => la parte coperta è sfocata/arancione e "ondeggia" dove tocca l'onda
+      => il resto resta nitido (base)
     */
     .title-hit{
       position:absolute;
       inset:0;
       display:block;
-      color:#FC6A0A; /* colore onda */
-      filter: blur(8px); /* porzione coperta sfocata */
+      color:#FC6A0A;
       opacity:0;
-      will-change: opacity, -webkit-mask-position, mask-position, mask-image;
-      /* maschera progressiva: fascia morbida = porzione coperta dall'onda */
+      will-change: opacity, -webkit-mask-position, mask-position;
+      filter: url(#wave-distort) blur(7px);
+
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        transparent 30%,
-        rgba(0,0,0,0.25) 38%,
-        rgba(0,0,0,0.85) 45%,
-        rgba(0,0,0,1) 50%,
-        rgba(0,0,0,0.85) 55%,
-        rgba(0,0,0,0.25) 62%,
-        transparent 70%,
+        transparent 28%,
+        rgba(0,0,0,0.15) 36%,
+        rgba(0,0,0,0.75) 43%,
+        rgba(0,0,0,1) 49%,
+        rgba(0,0,0,1) 57%,
+        rgba(0,0,0,0.75) 63%,
+        rgba(0,0,0,0.15) 70%,
+        transparent 78%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        transparent 30%,
-        rgba(0,0,0,0.25) 38%,
-        rgba(0,0,0,0.85) 45%,
-        rgba(0,0,0,1) 50%,
-        rgba(0,0,0,0.85) 55%,
-        rgba(0,0,0,0.25) 62%,
-        transparent 70%,
+        transparent 28%,
+        rgba(0,0,0,0.15) 36%,
+        rgba(0,0,0,0.75) 43%,
+        rgba(0,0,0,1) 49%,
+        rgba(0,0,0,1) 57%,
+        rgba(0,0,0,0.75) 63%,
+        rgba(0,0,0,0.15) 70%,
+        transparent 78%,
         transparent 100%
       );
-      -webkit-mask-size: 100% 340%;
-      mask-size: 100% 340%;
+      -webkit-mask-size: 100% 320%;
+      mask-size: 100% 320%;
       -webkit-mask-position: 0 0%;
       mask-position: 0 0%;
-      /*
-        La fascia scende dall'alto al basso: quando "copre" una porzione di testo,
-        quella porzione diventa arancione + blur, il resto resta nitido.
-      */
-      animation: wave-cover 1.9s cubic-bezier(.16,1,.3,1) 0.4s both;
+      animation: wave-cover 1.9s cubic-bezier(.16,1,.3,1) 0.42s both;
     }
 
     @keyframes wave-cover{
@@ -175,12 +173,8 @@
         -webkit-mask-position: 0 0%;
         mask-position: 0 0%;
       }
-      10%{
-        opacity:1;
-      }
-      85%{
-        opacity:1;
-      }
+      10%{ opacity:1; }
+      85%{ opacity:1; }
       100%{
         opacity:0;
         -webkit-mask-position: 0 100%;
@@ -196,6 +190,20 @@
   </style>
 </head>
 <body>
+  <!-- Filtro onda: distorsione orizzontale tipo acqua, SOLO sulla fascia mascherata -->
+  <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="wave-distort" x="-10%" y="-20%" width="120%" height="160%" color-interpolation-filters="sRGB">
+        <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.004 0.18" numOctaves="2" seed="2" result="noise">
+          <animate attributeName="baseFrequency" dur="1.8s" values="0.004 0.22;0.010 0.12;0.005 0.18;0.003 0.14" fill="freeze" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G">
+          <animate attributeName="scale" dur="1.9s" values="0;36;22;10;0" keyTimes="0;0.15;0.45;0.75;1" fill="freeze" />
+        </feDisplacementMap>
+      </filter>
+    </defs>
+  </svg>
+
   <main class="stage">
     <div class="horizon-fade" aria-hidden="true"></div>
 
@@ -209,7 +217,7 @@
     <div class="content">
       <h1 class="title-wrap" aria-label="QUESTA E’ UNA LANDING PAGE">
         <span class="title title-base">QUESTA E’ UNA<br>LANDING PAGE</span>
-        <!-- Porzione "coperta dall'onda": sfocata + colore onda -->
+        <!-- Solo la porzione coperta dall'onda: arancione + blur + ondeggiamento -->
         <span class="title title-hit" aria-hidden="true">QUESTA E’ UNA<br>LANDING PAGE</span>
       </h1>
     </div>
