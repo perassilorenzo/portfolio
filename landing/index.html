@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#050507; --text:#F5ECE4; }
+    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; --orange-deep:#E74504; }
     *,*::before,*::after{box-sizing:border-box}
     *{margin:0;padding:0}
     html,body{height:100%}
@@ -24,9 +24,52 @@
       overflow:hidden;
       -webkit-font-smoothing:antialiased;
     }
-    .stage{position:relative;width:100%;height:100vh;overflow:hidden;background:var(--bg);isolation:isolate}
-    .glow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transform:translateY(-50%) scaleY(1);animation:glow-enter 2s cubic-bezier(.16,1,.3,1) both}
-    @keyframes glow-enter{from{transform:translateY(-100%) scaleY(1.5);opacity:0;filter:blur(15px)}to{transform:translateY(-50%) scaleY(1);opacity:1;filter:blur(0)}}
+    .stage{
+      position:relative;
+      width:100%;
+      height:100vh;
+      overflow:hidden;
+      isolation:isolate;
+      background:#050507;
+    }
+
+    /* Gradient sotto l'onda (rimane dietro al glow) */
+    .horizon-fade{
+      position:absolute;
+      left:-10%;
+      right:-10%;
+      top:16%;
+      height:75%;
+      z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse 60% 34% at 50% 16%, rgba(252,106,10,0.55) 0%, rgba(231,69,4,0.28) 24%, rgba(252,106,10,0.10) 46%, rgba(0,0,0,0) 72%),
+        linear-gradient(180deg,
+          rgba(252,106,10,0.00) 0%,
+          rgba(252,106,10,0.10) 14%,
+          rgba(231,69,4,0.16) 26%,
+          rgba(252,106,10,0.06) 42%,
+          rgba(0,0,0,0.00) 68%);
+      filter: blur(2px);
+      transform: translateY(-8%);
+      opacity: 0.95;
+    }
+
+    /* Onda/glow (arancione) */
+    .glow{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      pointer-events:none;
+      z-index:2;
+      transform:translateY(-50%) scaleY(1);
+      animation:glow-enter 2s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes glow-enter{
+      from{transform:translateY(-100%) scaleY(1.5);opacity:0;filter:blur(15px)}
+      to{transform:translateY(-50%) scaleY(1);opacity:1;filter:blur(0px)}
+    }
     .arc{position:absolute;inset:0;border-radius:100%}
     .arc-white{background:#FFD8B8;transform:scale(1.32);box-shadow:0 -4px 23px 0 rgba(252,106,10,.72);animation:arc-in 2s cubic-bezier(.16,1,.3,1) 1.2s both}
     .arc-orange{background:#FC6A0A;transform:scale(1.2);filter:blur(31px);animation:arc-in-offset 2s cubic-bezier(.16,1,.3,1) .6s both}
@@ -34,7 +77,32 @@
     .arc-black{background:#000;transform:scale(1.2);filter:blur(51px);animation:arc-in-offset 2s cubic-bezier(.16,1,.3,1) 0s both}
     @keyframes arc-in{from{opacity:.6}to{opacity:1}}
     @keyframes arc-in-offset{from{margin-top:-10%}to{margin-top:0}}
-    .content{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:0 24px;z-index:2}
+
+    /* Pixel hover effect (arancione) */
+    .pxfx{
+      position:absolute;
+      inset:0;
+      width:100%;
+      height:100%;
+      z-index:4;
+      pointer-events:none;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      opacity:1;
+      mix-blend-mode: screen;
+    }
+
+    .content{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 24px;
+      z-index:3;
+      pointer-events:none;
+    }
     .title{
       margin:0;
       font-family:Oswald,Impact,"Arial Black",sans-serif;
@@ -43,44 +111,147 @@
       letter-spacing:-.02em;
       text-transform:uppercase;
       max-width:1100px;
-      /* gradient text */
-      background: linear-gradient(180deg, #FFF7F1 0%, #F5ECE4 35%, #FFC89E 68%, #FC6A0A 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      /* reveal: come il prompt (blur + y + opacity), sincronizzato al passaggio dell'onda */
+      color:#F5ECE4;
+      text-shadow: 0 0 42px rgba(252,106,10,0.10);
+      /* Effetto "quando tocca l'onda": reveal dall'alto verso il basso + blur */
       opacity:0;
-      animation:title-reveal 1.4s cubic-bezier(.16,1,.3,1) .55s both;
-      will-change: transform, opacity, filter;
+      clip-path: inset(0 0 100% 0);
+      transform: translateY(-18px);
+      filter: blur(14px);
+      animation: title-wave 1.5s cubic-bezier(.16,1,.3,1) .45s both;
+      will-change: transform, opacity, filter, clip-path;
     }
-    @keyframes title-reveal{
+    @keyframes title-wave{
       0%{
         opacity:0;
-        transform:translateY(28px);
-        filter:blur(10px);
+        clip-path: inset(0 0 100% 0);
+        transform: translateY(-18px);
+        filter: blur(14px);
+      }
+      30%{
+        opacity:1;
       }
       100%{
         opacity:1;
-        transform:translateY(0);
-        filter:blur(0px);
+        clip-path: inset(0 0 0 0);
+        transform: translateY(0);
+        filter: blur(0);
       }
     }
+
     @media (prefers-reduced-motion:reduce){
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title{animation:none!important}
+      .title{opacity:1!important;transform:none!important;filter:none!important;clip-path:none!important}
+      .pxfx{display:none}
     }
   </style>
 </head>
 <body>
-  <main class="stage">
+  <main class="stage" id="stage">
+    <div class="horizon-fade" aria-hidden="true"></div>
+
     <div class="glow" aria-hidden="true">
       <div class="arc arc-white"></div>
       <div class="arc arc-orange"></div>
       <div class="arc arc-deep"></div>
       <div class="arc arc-black"></div>
     </div>
+
     <div class="content">
       <h1 class="title">QUESTA E’ UNA<br>LANDING PAGE</h1>
     </div>
+
+    <canvas class="pxfx" id="pxfx" aria-hidden="true"></canvas>
   </main>
+
+  <script>
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce) return;
+      const canvas = document.getElementById('pxfx');
+      const stage = document.getElementById('stage');
+      if (!canvas || !stage) return;
+      const ctx = canvas.getContext('2d', { alpha: true });
+      if (!ctx) return;
+
+      const PIXEL = 12; // più alto = più "pixellato"
+      let cols = 0, rows = 0;
+      let points = [];
+      let raf = 0;
+
+      function resize() {
+        const rect = stage.getBoundingClientRect();
+        const w = Math.max(1, Math.floor(rect.width));
+        const h = Math.max(1, Math.floor(rect.height));
+        cols = Math.max(1, Math.floor(w / PIXEL));
+        rows = Math.max(1, Math.floor(h / PIXEL));
+        canvas.width = cols;
+        canvas.height = rows;
+        canvas.style.width = w + 'px';
+        canvas.style.height = h + 'px';
+        ctx.imageSmoothingEnabled = false;
+      }
+
+      function addPoint(clientX, clientY) {
+        const rect = stage.getBoundingClientRect();
+        const x = (clientX - rect.left) / PIXEL;
+        const y = (clientY - rect.top) / PIXEL;
+        // cluster di pixel arancioni
+        for (let i = 0; i < 14; i++) {
+          const ox = (Math.random() - 0.5) * 6;
+          const oy = (Math.random() - 0.5) * 6;
+          points.push({
+            x: x + ox,
+            y: y + oy,
+            life: 1,
+            decay: 0.01 + Math.random() * 0.018,
+            size: Math.random() > 0.72 ? 2 : 1,
+            hue: 20 + Math.random() * 18,
+            sat: 92 + Math.random() * 8,
+            light: 50 + Math.random() * 12,
+          });
+        }
+        if (points.length > 900) points = points.slice(points.length - 900);
+      }
+
+      stage.addEventListener('pointermove', (e) => {
+        addPoint(e.clientX, e.clientY);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+
+      stage.addEventListener('pointerdown', (e) => {
+        for (let i = 0; i < 4; i++) addPoint(e.clientX, e.clientY);
+        if (!raf) raf = requestAnimationFrame(tick);
+      }, { passive: true });
+
+      function tick() {
+        raf = 0;
+        ctx.clearRect(0, 0, cols, rows);
+        let alive = false;
+        for (let i = 0; i < points.length; i++) {
+          const p = points[i];
+          p.life -= p.decay;
+          if (p.life <= 0) continue;
+          alive = true;
+          const a = Math.max(0, p.life) * 0.65;
+          ctx.fillStyle = `hsla(${p.hue} ${p.sat}% ${p.light}% / ${a})`;
+          const px = Math.floor(p.x);
+          const py = Math.floor(p.y);
+          if (px < -2 || py < -2 || px > cols + 2 || py > rows + 2) continue;
+          ctx.fillRect(px, py, p.size, p.size);
+          if (p.size === 1 && p.life > 0.35) {
+            ctx.fillStyle = `hsla(${p.hue} ${p.sat}% ${Math.min(75, p.light + 14)}% / ${a * 0.28})`;
+            ctx.fillRect(px + 1, py, 1, 1);
+            ctx.fillRect(px, py + 1, 1, 1);
+          }
+        }
+        points = points.filter(p => p.life > 0);
+        if (alive) raf = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+    })();
+  </script>
 </body>
 </html>
