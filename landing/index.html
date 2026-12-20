@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Perassi Lorenzo — Landing Page</title>
+  <meta name="description" content="Una landing page ha un solo obiettivo: convincerti a fare un'azione. Prenota una call gratuita con Perassi Lorenzo per parlare del tuo progetto." />
+  <meta name="theme-color" content="#292929" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://lorenzoperassi.it/landing/" />
+
+  <meta property="og:title" content="Perassi Lorenzo — Landing Page" />
+  <meta property="og:description" content="Una pagina con un solo obiettivo: accompagnarti verso una decisione. Prenota una call gratuita." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lorenzoperassi.it/landing/" />
+  <meta property="og:image" content="https://lorenzoperassi.it/landing/assets/hero-laptop.jpg" />
+
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23292929'/%3E%3Ctext y='.86em' x='.12em' font-size='72' font-family='Arial Black,Arial,sans-serif' fill='%23FC6A0A'%3EPL%3C/text%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Display: Oswald (fallback d'impatto per Rumeno, non disponibile su CDN). Body: Inter. Mono: JetBrains Mono. -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
+
+  <a class="skip-link" href="#main">Vai al contenuto</a>
+
+  <!-- ==================== NAVBAR ==================== -->
+  <header class="nav-shell" id="nav-shell">
+    <div class="nav-pill" role="navigation" aria-label="Navigazione principale">
+      <a class="nav-brand" href="#top" aria-label="Perassi Lorenzo, torna in alto">
+        <span class="nav-dot" aria-hidden="true"></span>
+        <span class="nav-brand-name">Perassi Lorenzo</span>
+        <span class="nav-brand-tag">// v1.0</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Sezioni">
+        <a class="nav-link" href="#s-problema">Perché</a>
+        <a class="nav-link" href="#s-dati">Dati</a>
+        <a class="nav-link" href="#s-metodo">Come lavoro</a>
+        <a class="nav-link" href="#s-obiezioni">Obiezioni</a>
+        <a class="nav-link nav-link--mobile-cta" href="#s-call">Prenota call</a>
+      </nav>
+
+      <div class="nav-right">
+        <a class="btn btn--small btn--primary nav-cta" href="#s-call">Prenota call</a>
+        <button class="nav-burger" id="nav-burger" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Apri menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="top" aria-label="Introduzione">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-laptop.jpg" alt="" class="hero-img" fetchpriority="high" decoding="async" width="1600" height="900" />
+        <div class="hero-overlay"></div>
+        <div class="hero-grid"></div>
+      </div>
+
+      <div class="hero-inner">
+        <p class="eyebrow hero-eyebrow">
+          <span class="eyebrow-line" aria-hidden="true"></span>
+          <span>[SYS: LANDING_PAGE // OBIETTIVO: 01]</span>
+        </p>
+
+        <h1 class="hero-title">
+          <span class="hero-title-line">QUESTA E’ UNA</span>
+          <span class="hero-title-line hero-title-line--accent">LANDING PAGE</span>
+        </h1>
+
+        <div class="hero-lead">
+          <p>Sì, siamo su un sito web. Ma c'è una differenza: questa pagina ha un solo obiettivo.</p>
+          <p class="hero-lead-strong">Convincerti a fare un'azione.</p>
+          <p>Non ci sono decine di pagine, menù e percorsi alternativi. Tutto quello che trovi qui è pensato per accompagnarti verso una decisione.</p>
+        </div>
+
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#s-call">
+            <span class="btn-label">Prenota una call gratuita</span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </a>
+          <p class="hero-micro">Zero impegno · Parliamo del tuo progetto in 20 min</p>
+        </div>
+      </div>
+
+      <a class="hero-scroll" href="#s-problema" aria-label="Scorri alla sezione successiva">
+        <span class="hero-scroll-label">scopri perché</span>
+        <span class="hero-scroll-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M12 5v14M6 13l6 6 6-6"/>
+          </svg>
+        </span>
+      </a>
+
+      <div class="hero-corner hero-corner--tl" aria-hidden="true">CAM_01 / LIVE</div>
+      <div class="hero-corner hero-corner--br" aria-hidden="true">SCROLL_Y: ACTIVE</div>
+    </section>
+
+    <!-- ==================== PROBLEMA ==================== -->
+    <section class="section section--soft" id="s-problema" aria-labelledby="problema-title">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[ERR_740 // PERCORSO_INTERROTTO]</span></p>
+            <h2 class="section-title" id="problema-title">Perché fai contenuti sui social?</h2>
+          </div>
+          <p class="section-lead">Probabilmente per attirare persone interessate ai tuoi prodotti o servizi.<br>Ma cosa succede dopo che qualcuno vede un tuo video, si interessa alla tua offerta e decide di saperne di più?<br>Dove lo mandi? Cosa trova? E soprattutto, qual è il prossimo passo che dovrebbe compiere?</p>
+        </div>
+
+        <div class="compare reveal" aria-label="Confronto tra sito e landing page">
+          <div class="compare-head" aria-hidden="true">
+            <div class="compare-head-col compare-head-col--bad">
+              <span class="compare-pill compare-pill--bad">Percorso dispersivo</span>
+              <p class="compare-head-title">Annuncio → Home page del sito</p>
+            </div>
+            <div class="compare-head-mid">VS</div>
+            <div class="compare-head-col compare-head-col--good">
+              <span class="compare-pill compare-pill--good">Percorso focalizzato</span>
+              <p class="compare-head-title">Annuncio → Landing page dedicata</p>
+            </div>
+          </div>
+
+          <div class="compare-rows">
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--bad">
+                <span class="compare-cell-label">Home page</span>
+                <p>Tante pagine, menù e distrazioni</p>
+              </div>
+              <div class="compare-num" aria-hidden="true"><span>1</span></div>
+              <div class="compare-cell compare-cell--good">
+                <span class="compare-cell-label">Landing page</span>
+                <p>Un percorso progettato intorno a un unico obiettivo, invece di lasciare il visitatore libero di perdersi</p>
+              </div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--bad">
+                <span class="compare-cell-label">Home page</span>
+                <p>Messaggio generico e dispersivo</p>
+              </div>
+              <div class="compare-num" aria-hidden="true"><span>2</span></div>
+              <div class="compare-cell compare-cell--good">
+                <span class="compare-cell-label">Landing page</span>
+                <p>Il messaggio dell’annuncio continua nella pagina. L’utente trova esattamente ciò che si aspettava</p>
+              </div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--bad">
+                <span class="compare-cell-label">Home page</span>
+                <p>L'utente deve cercarsi le risposte</p>
+              </div>
+              <div class="compare-num" aria-hidden="true"><span>3</span></div>
+              <div class="compare-cell compare-cell--good">
+                <span class="compare-cell-label">Landing page</span>
+                <p>Il possibile cliente viene accompagnato dall’annuncio al sito, mostrando servizi, vantaggi e prezzi</p>
+              </div>
+            </div>
+
+            <div class="compare-row">
+              <div class="compare-cell compare-cell--bad">
+                <span class="compare-cell-label">Home page</span>
+                <p>Meno azioni concrete</p>
+              </div>
+              <div class="compare-num" aria-hidden="true"><span>4</span></div>
+              <div class="compare-cell compare-cell--good">
+                <span class="compare-cell-label">Landing page</span>
+                <p>Più conversioni: meno attrito tra l'interesse sul video e il contatto diretto</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-strip reveal">
+          <figure class="visual-frame visual-frame--wide">
+            <div class="visual-frame-bar">
+              <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="visual-frame-tag">[VISUAL_01 // CAOS_→_CHIAREZZA]</span>
+              <span class="visual-frame-id" aria-hidden="true">PRISM.SYS</span>
+            </div>
+            <div class="visual-frame-media">
+              <img src="assets/prism-clarity.jpg" alt="Un prisma scuro trasforma un flusso caotico di dati arancioni in un unico fascio dritto e focalizzato" loading="lazy" decoding="async" width="1400" height="700" />
+            </div>
+            <figcaption class="visual-frame-cap">
+              <span class="visual-frame-cap-index">01</span>
+              <span>Dal traffico disperso a un unico percorso chiaro.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DATI ==================== -->
+    <section class="section section--dark" id="s-dati" aria-labelledby="dati-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[DATI // TEST_REALE]</span></p>
+          <h2 class="section-title" id="dati-title">Parliamo di dati:</h2>
+          <p class="section-lead">Instapage ha pubblicato un test fatto con Google Ads confrontando due percorsi</p>
+        </div>
+
+        <div class="data-layout">
+          <div class="data-card reveal">
+            <div class="data-card-top">
+              <span class="data-tag">[TEST // INSTAPAGE × GOOGLE ADS]</span>
+              <span class="data-status"><span class="data-status-dot" aria-hidden="true"></span>VERIFICATO</span>
+            </div>
+
+            <div class="data-compare-mini">
+              <div class="data-compare-mini-col">
+                <span class="data-compare-mini-label">Annuncio</span>
+                <span class="data-compare-mini-value data-compare-mini-value--bad">home page del sito</span>
+              </div>
+              <div class="data-compare-mini-vs" aria-hidden="true">→</div>
+              <div class="data-compare-mini-col">
+                <span class="data-compare-mini-label">Annuncio</span>
+                <span class="data-compare-mini-value data-compare-mini-value--good">landing page dedicata</span>
+              </div>
+            </div>
+
+            <div class="data-stat">
+              <div class="data-stat-number-wrap">
+                <span class="data-stat-number" data-count="3">3</span>
+                <span class="data-stat-x">X</span>
+              </div>
+              <p class="data-stat-label">tasso di conversione</p>
+            </div>
+
+            <div class="data-source">
+              <!-- Sostituisci href con il link esatto alla fonte che preferisci -->
+              <a class="source-link" href="https://instapage.com" target="_blank" rel="noopener noreferrer" aria-label="Vai alla fonte (si apre in una nuova scheda)">fonte <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+
+          <figure class="visual-frame visual-frame--tall reveal" data-delay="1">
+            <div class="visual-frame-bar">
+              <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="visual-frame-tag">[VISUAL_02 // CRESCITA]</span>
+              <span class="visual-frame-id" aria-hidden="true">MONOLITH.SYS</span>
+            </div>
+            <div class="visual-frame-media">
+              <img src="assets/monoliths-3x.jpg" alt="Tre blocchi di vetro fumé ascendenti illuminati da luce arancione, a rappresentare la crescita delle conversioni" loading="lazy" decoding="async" width="900" height="1200" />
+            </div>
+            <figcaption class="visual-frame-cap">
+              <span class="visual-frame-cap-index">02</span>
+              <span>Stessa attenzione, percorso migliore.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ROTTURA / SOLUZIONE ==================== -->
+    <section class="section section--break" id="s-soluzione" aria-labelledby="soluzione-title">
+      <div class="wrap">
+        <div class="break-block reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[SYS_02 // SOLUZIONE]</span></p>
+          <p class="break-pre" id="soluzione-title">Abbiamo capito il problema… come risolviamo?</p>
+          <p class="break-kicker">con una</p>
+          <h2 class="break-title">
+            <span class="break-title-main">LANDING PAGE</span>
+          </h2>
+          <p class="break-sub">(ovviamente una fatta bene)</p>
+        </div>
+      </div>
+      <div class="break-marquee" aria-hidden="true">
+        <div class="break-marquee-track">
+          <span>UN SOLO OBIETTIVO</span>
+          <span class="break-star">✦</span>
+          <span>NESSUNA DISTRAZIONE</span>
+          <span class="break-star">✦</span>
+          <span>PIÙ CONVERSIONI</span>
+          <span class="break-star">✦</span>
+          <span>UN SOLO OBIETTIVO</span>
+          <span class="break-star">✦</span>
+          <span>NESSUNA DISTRAZIONE</span>
+          <span class="break-star">✦</span>
+          <span>PIÙ CONVERSIONI</span>
+          <span class="break-star">✦</span>
+          <span>UN SOLO OBIETTIVO</span>
+          <span class="break-star">✦</span>
+          <span>NESSUNA DISTRAZIONE</span>
+          <span class="break-star">✦</span>
+          <span>PIÙ CONVERSIONI</span>
+          <span class="break-star">✦</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERCHÉ QUESTA SOLUZIONE ==================== -->
+    <section class="section section--soft" id="s-perche-soluzione" aria-labelledby="perche-soluzione-title">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[LOGICA // PERCHÉ_FUNZIONA]</span></p>
+            <h2 class="section-title" id="perche-soluzione-title">Perché proprio questa soluzione?</h2>
+          </div>
+        </div>
+
+        <div class="solution-grid reveal">
+          <article class="solution-card">
+            <div class="solution-card-top">
+              <span class="solution-num">01</span>
+              <span class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 19h16M6 16V9M12 16V5M18 16v-7"/></svg>
+              </span>
+            </div>
+            <h3 class="solution-title">Più conversioni</h3>
+            <p class="solution-text">Un percorso progettato intorno a un unico obiettivo, invece di lasciare il visitatore libero di perdersi</p>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-card-top">
+              <span class="solution-num">02</span>
+              <span class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 7h10v10H7z"/><path d="M4 4h4M16 4h4M4 20h4M16 20h4"/></svg>
+              </span>
+            </div>
+            <h3 class="solution-title">Coerenza con le inserzioni</h3>
+            <p class="solution-text">Il messaggio dell’annuncio continua nella pagina. L’utente trova esattamente ciò che si aspettava</p>
+          </article>
+
+          <article class="solution-card">
+            <div class="solution-card-top">
+              <span class="solution-num">03</span>
+              <span class="solution-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              </span>
+            </div>
+            <h3 class="solution-title">Comunicazione più efficace</h3>
+            <p class="solution-text">Il possibile cliente viene accompagnato dall’annuncio al sito, mostrando servizi, vantaggi e prezzi</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PERCHÉ ME ==================== -->
+    <section class="section section--dark" id="s-metodo" aria-labelledby="metodo-title">
+      <div class="wrap">
+        <div class="method-layout">
+          <div class="method-visual reveal">
+            <figure class="visual-frame visual-frame--sticky">
+              <div class="visual-frame-bar">
+                <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="visual-frame-tag">[VISUAL_03 // SISTEMA]</span>
+                <span class="visual-frame-id" aria-hidden="true">SPHERE.SYS</span>
+              </div>
+              <div class="visual-frame-media">
+                <img src="assets/sphere-rings.jpg" alt="Sfera metallica circondata da anelli di coordinate arancioni, simbolo di metodo e precisione" loading="lazy" decoding="async" width="900" height="1200" />
+              </div>
+              <figcaption class="visual-frame-cap">
+                <span class="visual-frame-cap-index">03</span>
+                <span>Design, comunicazione e tecnologia nello stesso sistema.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="method-content">
+            <div class="section-head reveal">
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[SYS_03 // CHI_CI_C'È_DIETRO]</span></p>
+              <h2 class="section-title" id="metodo-title">Perché dovresti scegliere me per questo IMPORTANTISSIMO compito?</h2>
+            </div>
+
+            <div class="method-grid reveal">
+              <article class="method-card">
+                <div class="method-card-head">
+                  <span class="method-card-num">01</span>
+                  <span class="method-card-tag">TECH</span>
+                </div>
+                <h3 class="method-card-title">Competenze tecniche web</h3>
+                <p class="method-card-text">Una pagina sviluppata con attenzione alla qualità tecnica</p>
+              </article>
+
+              <article class="method-card">
+                <div class="method-card-head">
+                  <span class="method-card-num">02</span>
+                  <span class="method-card-tag">CONTENT</span>
+                </div>
+                <h3 class="method-card-title">Esperienza nella creazione di contenuti</h3>
+                <p class="method-card-text">Comprensione di come attirare e mantenere l'attenzione</p>
+              </article>
+
+              <article class="method-card">
+                <div class="method-card-head">
+                  <span class="method-card-num">03</span>
+                  <span class="method-card-tag">HYBRID</span>
+                </div>
+                <h3 class="method-card-title">Competenze trasversali</h3>
+                <p class="method-card-text">Uno sguardo che unisce design, comunicazione e tecnologia</p>
+              </article>
+
+              <article class="method-card">
+                <div class="method-card-head">
+                  <span class="method-card-num">04</span>
+                  <span class="method-card-tag">DIRECT</span>
+                </div>
+                <h3 class="method-card-title">Rapporto diretto</h3>
+                <p class="method-card-text">Parli direttamente con chi progetta e realizza il tuo progetto</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== OBIEZIONI ==================== -->
+    <section class="section section--soft" id="s-obiezioni" aria-labelledby="obiezioni-title">
+      <div class="wrap">
+        <div class="objections-layout">
+          <div class="objections-intro reveal">
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[FAQ_01 // OBIEZIONI]</span></p>
+            <h2 class="section-title" id="obiezioni-title">Le domande vere, prima di decidere.</h2>
+            <p class="section-lead">Meglio toglierle dal tavolo adesso.</p>
+
+            <figure class="visual-frame visual-frame--compact">
+              <div class="visual-frame-bar">
+                <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="visual-frame-tag">[VISUAL_04 // TRASPARENZA]</span>
+                <span class="visual-frame-id" aria-hidden="true">GLASS.SYS</span>
+              </div>
+              <div class="visual-frame-media">
+                <img src="assets/glass-trust.jpg" alt="Lastra nera opaca e scheda in vetro trasparente con bordi arancioni, simbolo di chiarezza e trasparenza" loading="lazy" decoding="async" width="1200" height="900" />
+              </div>
+            </figure>
+          </div>
+
+          <div class="objections-list reveal" data-delay="1">
+            <!-- Obiezione 1 -->
+            <article class="objection-row">
+              <div class="objection-q">
+                <p class="objection-q-label">OBIEZIONE_01</p>
+                <h3 class="objection-q-text">“E ma io non mi fido, non ti conosco…”</h3>
+              </div>
+              <div class="objection-a">
+                <p class="objection-a-lead">Certo, è normale essere scettici</p>
+                <p>per questo puoi cercarmi sui social o guardare per intero il mio sito</p>
+                <div class="objection-links">
+                  <!-- SOSTITUISCI I LINK QUI SOTTO CON I TUOI PROFILI REALI -->
+                  <a class="chip-link" href="https://www.instagram.com/lorenzo.perassi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (si apre in una nuova scheda)">IG <span aria-hidden="true">↗</span></a>
+                  <a class="chip-link" href="https://www.tiktok.com/@lorenzo.perassi" target="_blank" rel="noopener noreferrer" aria-label="TikTok (si apre in una nuova scheda)">TT <span aria-hidden="true">↗</span></a>
+                  <a class="chip-link" href="https://www.linkedin.com/in/lorenzo-perassi-306b52343/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (si apre in una nuova scheda)">LI <span aria-hidden="true">↗</span></a>
+                  <a class="chip-link" href="https://lorenzoperassi.it/" target="_blank" rel="noopener noreferrer" aria-label="Sito portfolio (si apre in una nuova scheda)">Sito <span aria-hidden="true">↗</span></a>
+                </div>
+                <p>Puoi anche scrivermi:</p>
+                <div class="objection-links">
+                  <!-- SOSTITUISCI IL NUMERO WHATSAPP QUI SOTTO (formato internazionale, es. 393331234567) -->
+                  <a class="chip-link chip-link--solid" href="https://wa.me/393000000000" target="_blank" rel="noopener noreferrer" aria-label="Scrivimi su WhatsApp (si apre in una nuova scheda)">WhatsApp <span aria-hidden="true">↗</span></a>
+                </div>
+                <p class="objection-a-cta-line">O, ancora meglio, prenotare una call conoscitiva senza impegno</p>
+                <a class="btn btn--primary btn--small" href="#s-call"><span class="btn-label">Prenota la call</span><span class="btn-arrow" aria-hidden="true">↗</span></a>
+              </div>
+            </article>
+
+            <!-- Obiezione 2 -->
+            <article class="objection-row">
+              <div class="objection-q">
+                <p class="objection-q-label">OBIEZIONE_02</p>
+                <h3 class="objection-q-text">“Ma quanto costa un lavoro del genere?”</h3>
+              </div>
+              <div class="objection-a">
+                <p>Ogni progetto ha esigenze differenti. Il prezzo dipende dalla complessità, dalle funzionalità richieste e dal lavoro necessario.</p>
+                <p>Possiamo parlarne durante una call gratuita: analizzeremo il tuo progetto e ti preparerò un preventivo chiaro, senza alcun obbligo.</p>
+              </div>
+            </article>
+
+            <!-- Obiezione 3 -->
+            <article class="objection-row">
+              <div class="objection-q">
+                <p class="objection-q-label">OBIEZIONE_03</p>
+                <h3 class="objection-q-text">“Come faccio a sapere se porterà risultati?”</h3>
+              </div>
+              <div class="objection-a">
+                <p>Non posso prometterti un numero preciso di clienti o conversioni.</p>
+                <p>Posso però mostrarti come lavoro, quali scelte faccio e perché.</p>
+                <p>Ogni elemento viene progettato con un obiettivo: comunicare meglio la tua offerta e guidare il visitatore verso un'azione.</p>
+                <p>E una volta pubblicata, possiamo monitorare i dati e capire dove migliorare.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="objections-close reveal">
+          <p class="objections-close-title">Ti ho convinto?</p>
+          <p class="objections-close-sub">Magari no, per questo puoi sempre scrivermi o prenotare una call GRATUITA</p>
+          <a class="objections-close-arrow" href="#s-call" aria-label="Scorri alla sezione prenotazione">
+            <span aria-hidden="true">⬇️</span>
+            <span aria-hidden="true">⬇️</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRENOTAZIONE CALL ==================== -->
+    <section class="section section--dark" id="s-call" aria-labelledby="call-title">
+      <div class="wrap">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[SYS_04 // PRENOTA_CALL]</span></p>
+            <h2 class="section-title" id="call-title">Prenota una call conoscitiva gratuita</h2>
+          </div>
+          <p class="section-lead">Scegli un giorno e un orario qui sotto — o apri direttamente il link su Calendly. Nessun obbligo, solo una chiacchierata chiara sul tuo progetto.</p>
+        </div>
+
+        <div class="booking-layout reveal">
+          <!-- Calendario -->
+          <div class="booking-panel booking-panel--cal">
+            <div class="booking-panel-bar">
+              <span class="booking-panel-bar-left">
+                <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="booking-panel-tag">SCEGLI_DATA</span>
+              </span>
+              <span class="booking-panel-tag booking-panel-tag--dim">MESE</span>
+            </div>
+
+            <div class="cal">
+              <div class="cal-head">
+                <button class="cal-nav" type="button" id="cal-prev" aria-label="Mese precedente">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+                </button>
+                <p class="cal-month" id="cal-month" aria-live="polite"></p>
+                <button class="cal-nav" type="button" id="cal-next" aria-label="Mese successivo">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                </button>
+              </div>
+
+              <div class="cal-weekdays" aria-hidden="true">
+                <span>Lun</span><span>Mar</span><span>Mer</span><span>Gio</span><span>Ven</span><span>Sab</span><span>Dom</span>
+              </div>
+              <div class="cal-grid" id="cal-grid" role="grid" aria-label="Calendario disponibilità">
+                <!-- Giorni generati da JS -->
+              </div>
+
+              <p class="cal-note"><span class="cal-note-dot" aria-hidden="true"></span>Seleziona un giorno disponibile per vedere gli orari.</p>
+            </div>
+          </div>
+
+          <!-- Slot orari -->
+          <div class="booking-panel booking-panel--slots">
+            <div class="booking-panel-bar">
+              <span class="booking-panel-bar-left">
+                <span class="visual-frame-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="booking-panel-tag">SCEGLI_ORARIO</span>
+              </span>
+              <span class="booking-panel-tag booking-panel-tag--dim" id="slots-day-label">—</span>
+            </div>
+
+            <div class="slots">
+              <p class="slots-date" id="slots-date">Seleziona un giorno</p>
+              <div class="slots-list" id="slots-list" aria-label="Orari disponibili" aria-live="polite">
+                <p class="slots-empty">I fasci orari appariranno qui.</p>
+              </div>
+
+              <div class="slots-confirm">
+                <p class="slots-summary" id="slots-summary">Nessun orario selezionato.</p>
+                <!-- SOSTITUISCI IL LINK CALENDLY QUI SOTTO CON IL TUO LINK REALE -->
+                <a class="btn btn--primary btn--full" id="booking-confirm" href="https://calendly.com/TUO_LINK" target="_blank" rel="noopener noreferrer" aria-disabled="true">
+                  <span class="btn-label">Conferma su Calendly</span>
+                  <span class="btn-arrow" aria-hidden="true">↗</span>
+                </a>
+                <p class="slots-micro">Verrai reindirizzato a Calendly per confermare.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Con chi parli + contatti -->
+        <div class="contact-strip reveal">
+          <div class="contact-person">
+            <div class="contact-avatar" aria-hidden="true">
+              <span>PL</span>
+            </div>
+            <div class="contact-person-info">
+              <p class="contact-person-label">Con chi parli</p>
+              <p class="contact-person-name">Perassi Lorenzo</p>
+              <p class="contact-person-role">Web Developer · Design · Content</p>
+            </div>
+          </div>
+
+          <div class="contact-channels">
+            <p class="contact-channels-label">Oppure scrivimi direttamente</p>
+            <div class="contact-channels-list">
+              <!-- SOSTITUISCI I LINK QUI SOTTO CON I TUOI CONTATTI REALI -->
+              <a class="channel-btn" href="https://wa.me/393000000000" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp (si apre in una nuova scheda)">
+                <span class="channel-btn-icon">WA</span>
+                <span class="channel-btn-text">WhatsApp</span>
+              </a>
+              <a class="channel-btn" href="https://www.linkedin.com/in/lorenzo-perassi-306b52343/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn (si apre in una nuova scheda)">
+                <span class="channel-btn-icon">LI</span>
+                <span class="channel-btn-text">LinkedIn</span>
+              </a>
+              <a class="channel-btn" href="https://www.tiktok.com/@lorenzo.perassi" target="_blank" rel="noopener noreferrer" aria-label="TikTok (si apre in una nuova scheda)">
+                <span class="channel-btn-icon">TT</span>
+                <span class="channel-btn-text">TikTok</span>
+              </a>
+              <a class="channel-btn" href="https://www.instagram.com/lorenzo.perassi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (si apre in una nuova scheda)">
+                <span class="channel-btn-icon">IG</span>
+                <span class="channel-btn-text">Instagram</span>
+              </a>
+              <a class="channel-btn channel-btn--accent" href="https://calendly.com/TUO_LINK" target="_blank" rel="noopener noreferrer" aria-label="Calendly (si apre in una nuova scheda)">
+                <span class="channel-btn-icon">CAL</span>
+                <span class="channel-btn-text">Calendly</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section class="section section--soft" id="s-faq" aria-labelledby="faq-title">
+      <div class="wrap wrap--narrow">
+        <div class="section-head reveal">
+          <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>[FAQ // DOMANDE_RAPIDE]</span></p>
+          <h2 class="section-title" id="faq-title">FAQ</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="faq-q-text">Quanto tempo serve per realizzare una landing page?</span>
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Dipende dalla complessità del progetto e dai materiali disponibili. In genere, dopo la call iniziale posso darti una tempistica chiara e realistica.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="faq-q-text">Cosa ti serve per iniziare?</span>
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Un'idea chiara del tuo obiettivo, qualche informazione sulla tua offerta e sul pubblico a cui ti rivolgi. Il resto lo costruiamo insieme durante la call.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="faq-q-text">La landing page funziona anche senza pubblicità a pagamento?</span>
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Sì. Può funzionare con traffico organico, social, newsletter o qualsiasi canale porti persone interessate. L'importante è che chi arriva trovi un percorso chiaro.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-q">
+              <span class="faq-q-text">Dopo la pubblicazione puoi aiutarmi a migliorare i risultati?</span>
+              <span class="faq-q-icon" aria-hidden="true"></span>
+            </summary>
+            <div class="faq-a">
+              <p>Sì. Una volta online possiamo monitorare i dati, capire come si comportano gli utenti e ottimizzare la pagina per migliorare le conversioni.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div class="footer-left">
+        <p class="footer-brand">
+          <span class="nav-dot" aria-hidden="true"></span>
+          <span>Perassi Lorenzo</span>
+        </p>
+        <p class="footer-copy">© 2026 Perassi Lorenzo</p>
+      </div>
+
+      <div class="footer-links">
+        <!-- SOSTITUISCI I LINK QUI SOTTO CON I TUOI CONTATTI REALI -->
+        <a class="footer-link" href="https://wa.me/393000000000" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="footer-link" href="https://www.linkedin.com/in/lorenzo-perassi-306b52343/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="footer-link" href="https://www.tiktok.com/@lorenzo.perassi" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a class="footer-link" href="https://www.instagram.com/lorenzo.perassi/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a class="footer-link" href="https://calendly.com/TUO_LINK" target="_blank" rel="noopener noreferrer">Calendly</a>
+      </div>
+
+      <p class="footer-tag">[PORTFOLIO_V1.0 // LANDING]</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
