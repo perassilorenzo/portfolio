@@ -33,7 +33,7 @@
       background:#050507;
     }
 
-    /* Gradient SOTTO l'onda (sfondo), non sul testo */
+    /* Gradient SOTTO l'onda (sfondo), resta lì */
     .horizon-fade{
       position:absolute;
       left:-12%;
@@ -102,15 +102,15 @@
       letter-spacing:-.02em;
       text-transform:uppercase;
       color:#F5ECE4;
+      display:block;
     }
 
-    /* Testo base: nitido, colore normale (NON arancione) */
+    /* Base: testo nitido */
     .title-base{
       position:relative;
-      display:block;
       color:#F5ECE4;
       opacity:0;
-      animation: title-in 1s ease-out 0.55s both;
+      animation: title-in 1.1s cubic-bezier(.16,1,.3,1) 0.55s both;
     }
     @keyframes title-in{
       from{ opacity:0; }
@@ -118,55 +118,53 @@
     }
 
     /*
-      Overlay: SOLO la fascia dove passa l'onda.
-      - ondeggiamento/distorsione tipo acqua (SVG displacement)
-      - blur sfocato
-      - colore testo resta chiaro (non arancione)
-      - maschera a banda orizzontale che scende = zona di contatto con l'onda
+      Effetto onda sul testo:
+      - copia del testo sopra
+      - visibile SOLO in una fascia orizzontale (mask) che scende con il passaggio dell'onda
+      - dentro quella fascia il testo è ONDULATO (displacement SVG) e BLURRATO
+      - fuori dalla fascia si vede il testo base nitido
+      Quindi: l'onda "passa attraverso" il testo solo dove lo tocca.
     */
     .title-wave{
       position:absolute;
       inset:0;
-      display:block;
       color:#F5ECE4;
       opacity:0;
-      filter: url(#text-wave) blur(6px);
+      /* blur + distorsione ondulata */
+      filter: url(#text-wave);
       will-change: opacity, -webkit-mask-position, mask-position;
-
-      /* Banda di contatto (solo dove l'onda tocca il testo) */
       -webkit-mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        transparent 26%,
-        rgba(0,0,0,0.10) 34%,
-        rgba(0,0,0,0.70) 42%,
-        rgba(0,0,0,1) 48%,
-        rgba(0,0,0,1) 56%,
-        rgba(0,0,0,0.70) 62%,
-        rgba(0,0,0,0.10) 70%,
-        transparent 78%,
+        transparent 14%,
+        rgba(0,0,0,0.10) 24%,
+        rgba(0,0,0,0.65) 36%,
+        rgba(0,0,0,1) 45%,
+        rgba(0,0,0,1) 57%,
+        rgba(0,0,0,0.65) 66%,
+        rgba(0,0,0,0.10) 78%,
+        transparent 88%,
         transparent 100%
       );
       mask-image: linear-gradient(
         to bottom,
         transparent 0%,
-        transparent 26%,
-        rgba(0,0,0,0.10) 34%,
-        rgba(0,0,0,0.70) 42%,
-        rgba(0,0,0,1) 48%,
-        rgba(0,0,0,1) 56%,
-        rgba(0,0,0,0.70) 62%,
-        rgba(0,0,0,0.10) 70%,
-        transparent 78%,
+        transparent 14%,
+        rgba(0,0,0,0.10) 24%,
+        rgba(0,0,0,0.65) 36%,
+        rgba(0,0,0,1) 45%,
+        rgba(0,0,0,1) 57%,
+        rgba(0,0,0,0.65) 66%,
+        rgba(0,0,0,0.10) 78%,
+        transparent 88%,
         transparent 100%
       );
-      -webkit-mask-size: 100% 340%;
-      mask-size: 100% 340%;
+      -webkit-mask-size: 100% 320%;
+      mask-size: 100% 320%;
       -webkit-mask-position: 0 0%;
       mask-position: 0 0%;
-
-      /* La banda scende: l'onda attraversa il testo */
-      animation: wave-pass 1.9s cubic-bezier(.16,1,.3,1) 0.42s both;
+      animation: wave-pass 1.6s cubic-bezier(.16,1,.3,1) 0.35s both;
+      mix-blend-mode: normal;
     }
 
     @keyframes wave-pass{
@@ -175,8 +173,8 @@
         -webkit-mask-position: 0 0%;
         mask-position: 0 0%;
       }
-      12%{ opacity:1; }
-      82%{ opacity:1; }
+      8%{ opacity:1; }
+      88%{ opacity:1; }
       100%{
         opacity:0;
         -webkit-mask-position: 0 100%;
@@ -192,27 +190,35 @@
   </style>
 </head>
 <body>
-  <!-- Filtro: distorsione ondulata (acqua) applicata SOLO alla banda mascherata -->
+  <!-- Filtro: onda che distorce + sfoca il testo (solo dentro la fascia mascherata) -->
   <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
     <defs>
-      <filter id="text-wave" x="-10%" y="-25%" width="120%" height="160%" color-interpolation-filters="sRGB">
-        <!-- Turbolenza = onde -->
-        <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.003 0.16" numOctaves="2" seed="4" result="noise">
-          <!-- movimento dell'onda mentre passa -->
+      <filter id="text-wave" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+        <!-- rumore/onde -->
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.18" numOctaves="2" seed="8" result="noise">
           <animate attributeName="baseFrequency"
-            dur="1.9s"
-            values="0.003 0.20; 0.010 0.10; 0.004 0.16; 0.003 0.12"
+            dur="1.6s"
+            values="0.003 0.24; 0.012 0.10; 0.005 0.18; 0.003 0.14"
             keyTimes="0;0.35;0.7;1"
             fill="freeze" />
+          <animate attributeName="seed" dur="1.6s" values="8;10;12;8" fill="freeze" />
         </feTurbulence>
-        <!-- Sposta i pixel del testo seguendo il noise => effetto ondulato -->
-        <feDisplacementMap id="disp" in="SourceGraphic" in2="noise" scale="0" xChannelSelector="R" yChannelSelector="G">
+        <!-- distorsione ondulata forte dove passa la fascia -->
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="70" xChannelSelector="R" yChannelSelector="G" result="distorted">
           <animate attributeName="scale"
-            dur="1.9s"
-            values="0; 46; 26; 10; 0"
-            keyTimes="0;0.18;0.45;0.75;1"
+            dur="1.6s"
+            values="0;70;40;18;0"
+            keyTimes="0;0.15;0.45;0.75;1"
             fill="freeze" />
         </feDisplacementMap>
+        <!-- blur sfocato -->
+        <feGaussianBlur in="distorted" stdDeviation="0 0" result="blurred">
+          <animate attributeName="stdDeviation"
+            dur="1.6s"
+            values="0 0; 1.5 6; 1 4; 0.5 2; 0 0"
+            keyTimes="0;0.18;0.45;0.75;1"
+            fill="freeze" />
+        </feGaussianBlur>
       </filter>
     </defs>
   </svg>
@@ -230,7 +236,7 @@
     <div class="content">
       <h1 class="title-wrap" aria-label="QUESTA E’ UNA LANDING PAGE">
         <span class="title title-base">QUESTA E’ UNA<br>LANDING PAGE</span>
-        <!-- Solo la porzione toccata dall'onda: ondeggiamento + blur -->
+        <!-- Solo dove l'onda passa: testo ondulato + sfocato -->
         <span class="title title-wave" aria-hidden="true">QUESTA E’ UNA<br>LANDING PAGE</span>
       </h1>
     </div>
