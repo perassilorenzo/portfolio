@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; --orange-deep:#E74504; }
+    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; }
     *,*::before,*::after{box-sizing:border-box}
     *{margin:0;padding:0}
     html,body{height:100%}
@@ -31,27 +31,6 @@
       overflow:hidden;
       isolation:isolate;
       background:#050507;
-    }
-
-    /* Gradient SOTTO l'onda (sfondo), resta lì */
-    .horizon-fade{
-      position:absolute;
-      left:-12%;
-      right:-12%;
-      top:14%;
-      height:82%;
-      z-index:0;
-      pointer-events:none;
-      background:
-        radial-gradient(ellipse 62% 34% at 50% 18%, rgba(252,106,10,0.70) 0%, rgba(231,69,4,0.34) 24%, rgba(252,106,10,0.14) 44%, rgba(0,0,0,0) 72%),
-        linear-gradient(180deg,
-          rgba(252,106,10,0.00) 0%,
-          rgba(252,106,10,0.16) 16%,
-          rgba(231,69,4,0.24) 28%,
-          rgba(252,106,10,0.10) 44%,
-          rgba(0,0,0,0.00) 72%);
-      filter: blur(2px);
-      opacity: 0.95;
     }
 
     /* Onda/glow arancione */
@@ -85,7 +64,7 @@
       justify-content:center;
       text-align:center;
       padding:0 24px;
-      z-index:1; /* sotto l'onda/glow */
+      z-index:1;
       pointer-events:none;
     }
 
@@ -97,7 +76,6 @@
       letter-spacing:-.02em;
       text-transform:uppercase;
       color:#F5ECE4;
-      max-width:1100px;
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -107,8 +85,6 @@
 </head>
 <body>
   <main class="stage">
-    <div class="horizon-fade" aria-hidden="true"></div>
-
     <div class="glow" aria-hidden="true">
       <div class="arc arc-white"></div>
       <div class="arc arc-orange"></div>
