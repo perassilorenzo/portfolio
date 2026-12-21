@@ -283,98 +283,31 @@
       margin-top: 4px;
     }
 
-    /* ===== Sezione: Cosa succede quando cambi pagina? (barra verticale allo scroll) ===== */
-    .stat-scroll-section{
-      background: #292929;
-      color: #F5ECE4;
-      padding: clamp(40px, 5vw, 64px) 0;
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    }
-    .stat-title{
-      font-size: clamp(26px, 4vw, 36px);
-      line-height: 1.2;
-      margin: 0 0 12px;
-      text-align: center;
-    }
-    .stat-subtitle{
-      font-size: 18px;
-      color: #c8c0b8;
-      text-align: center;
-      margin: 0 0 32px;
-    }
-    .vertical-bar-widget{
-      display: flex;
-      gap: clamp(20px, 4vw, 36px);
-      align-items: stretch;
-      max-width: 560px;
-      margin: 0 auto;
-      position: relative;
-    }
-    .bar-track{
-      width: 14px;
-      min-height: 300px;
-      background: #3d3c3c;
-      border-radius: 999px;
-      overflow: hidden;
-      flex-shrink: 0;
-      position: relative;
-    }
-    .bar-fill{
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 22%; /* altezza iniziale "No Landing" */
-      background: linear-gradient(180deg, #585757 0%, #FC6A0A 65%, #E74504 100%);
-      border-radius: 999px;
-      transition: height 0.15s linear;
-    }
-    .bar-steps{
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 64px;
-      padding: 8px 0;
-      width: 100%;
-    }
-    .step-label{
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: #a39d96;
-      display: block;
-      margin-bottom: 4px;
-    }
-    .step-label.accent,
-    .step-number.accent{
-      color: #FC6A0A;
-    }
-    .step-number{
-      font-size: clamp(36px, 6vw, 52px);
-      font-weight: 800;
-      line-height: 1;
-      color: #F5ECE4;
-      margin-bottom: 8px;
-    }
-    .step-desc{
-      font-size: 16px;
-      line-height: 1.5;
-      color: #d6cec6;
-      margin: 0;
-    }
-    .stat-source{
-      text-align: center;
-      font-size: 13px;
-      color: #8f8a84;
-      margin-top: 28px;
-    }
-    .stat-source a{
-      color: #FC6A0A;
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-
-    @media (max-width: 640px) {
+    /* ===== Dati: confronto visivo con anello di conversione ===== */
+    .stat-scroll-section{padding:clamp(54px,7vw,88px) 0;color:#F5ECE4;background:radial-gradient(ellipse at 50% 20%,#20201f 0%,#151514 72%);font-family:'Inter',system-ui,-apple-system,sans-serif;overflow:hidden}
+    .stat-inner{max-width:930px;margin:0 auto;padding:0 28px}
+    .stat-title{max-width:820px;margin:0 auto clamp(40px,6vw,64px);font-size:clamp(35px,6.4vw,62px);font-weight:600;line-height:1.04;letter-spacing:-.055em;text-align:center;text-wrap:balance}
+    .stat-title-accent{position:relative;color:#FC6A0A;white-space:nowrap}
+    .stat-title-accent::after{content:"";position:absolute;left:2%;right:2%;bottom:-.08em;height:3px;background:#FC6A0A;opacity:.82}
+    .stat-layout{display:grid;grid-template-columns:minmax(230px,300px) minmax(0,1fr);align-items:center;gap:clamp(38px,6vw,76px);max-width:790px;margin:0 auto}
+    .stat-visual{position:relative;display:grid;place-items:center;width:min(100%,280px);aspect-ratio:1;margin:0 auto}
+    .stat-ticks{position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(from -1deg,rgba(245,236,228,.48) 0deg .45deg,transparent .55deg 5.2deg);mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px) calc(100% - 1px),transparent 100%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 5px),#000 calc(100% - 4px) calc(100% - 1px),transparent 100%)}
+    .stat-ring{position:absolute;inset:14px;border-radius:50%;background:conic-gradient(from -90deg,#FC6A0A 0deg var(--ring-angle,0deg),rgba(245,236,228,.1) var(--ring-angle,0deg) 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));mask:radial-gradient(farthest-side,transparent calc(100% - 13px),#000 calc(100% - 12px));transition:--ring-angle 1.25s cubic-bezier(.16,1,.3,1);filter:drop-shadow(0 0 10px rgba(252,106,10,.18))}
+    .stat-ring-core{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 44%,#222220 0%,#151514 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
+    .stat-count-wrap{display:flex;align-items:baseline;gap:4px;font-family:Inter,system-ui,sans-serif;font-size:clamp(57px,8vw,76px);font-weight:700;line-height:.95;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#fff}
+    .stat-count-wrap small{font-size:.46em;letter-spacing:-.04em}
+    .stat-ring-label{margin-top:8px;color:#FC6A0A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+    .stat-copy-kicker{display:block;margin-bottom:12px;color:#FC6A0A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
+    .stat-copy-title{margin:0 0 12px;font-size:clamp(23px,3.2vw,31px);font-weight:600;line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
+    .stat-copy-body{margin:0;color:#c6c1ba;font-size:14px;line-height:1.65}
+    .stat-comparison{display:flex;align-items:center;gap:10px;margin:19px 0 0;color:#a6a19a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em}
+    .stat-comparison strong{color:#F5ECE4;font-size:13px;font-weight:600}
+    .stat-comparison .stat-comparison-accent{color:#FC6A0A}
+    .stat-source{margin:20px 0 0;color:#89847e;font-size:11px;line-height:1.5}
+    .stat-source a{color:#a9a39c;text-decoration:underline;text-underline-offset:3px}
+    @property --ring-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
+    @media(max-width:680px){.stat-inner{padding:0 22px}.stat-title{margin-bottom:34px}.stat-layout{grid-template-columns:1fr;gap:25px}.stat-visual{width:min(66vw,230px)}.stat-copy{text-align:center}.stat-copy-kicker{margin-bottom:8px}.stat-copy-title{margin-bottom:8px}.stat-copy-body{max-width:460px;margin:0 auto}.stat-comparison{justify-content:center;margin-top:13px}.stat-source{margin-top:14px}}
+    @media(prefers-reduced-motion:reduce){.stat-ring{transition:none}}    @media (max-width: 640px) {
       .social-inner{ gap: 24px; }
       .social-copy{ gap: 16px; margin-top: 12px; }
       .social-section .social-visual img{ margin: 0 auto; }
@@ -646,6 +579,185 @@
     }
   }
 
+
+  /* ===== Sezione: Perché dovresti scegliere me? (mazzo di carte allo scroll) ===== */
+  .choose-section {
+    position: relative;
+    width: 100%;
+    background: #F5ECE4;
+    color: #050507;
+    padding: clamp(40px, 5vw, 64px) 0 0;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: clip;
+  }
+  .choose-title {
+    margin: 0 0 clamp(28px, 4vw, 44px);
+    font-size: clamp(28px, 4vw, 40px);
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: center;
+    color: #050507;
+  }
+  .choose-title .underline-clean {
+    background-size: 22px 7px;
+  }
+  .choose-stage {
+    position: relative;
+    height: 320vh;
+  }
+  .choose-sticky {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 clamp(16px, 4vw, 40px);
+  }
+  .me-deck {
+    width: 100%;
+    max-width: 920px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(16px, 2.4vw, 28px);
+    perspective: 1400px;
+  }
+  .me-card {
+    position: relative;
+    width: 100%;
+    max-width: 440px;
+    justify-self: center;
+    aspect-ratio: 1.586 / 1;
+    transform-style: preserve-3d;
+  }
+  .me-deck--ready .me-card {
+    will-change: transform;
+  }
+  .mc-face {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(16px, 2.2vw, 24px);
+    border-radius: 16px;
+    background: linear-gradient(145deg, #141414 0%, #050505 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+    color: #F5ECE4;
+    text-align: left;
+    overflow: hidden;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+  .mc-back {
+    transform: rotateY(180deg);
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background:
+      radial-gradient(ellipse at 50% 0%, rgba(252, 106, 10, 0.14), transparent 62%),
+      linear-gradient(145deg, #141414 0%, #050505 100%);
+  }
+  .mc-top,
+  .mc-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .mc-chip {
+    width: 42px;
+    height: 30px;
+    border-radius: 6px;
+    position: relative;
+    background: linear-gradient(135deg, #c9c3b8 0%, #8e887f 50%, #5c5852 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
+    flex: 0 0 auto;
+  }
+  .mc-chip::before,
+  .mc-chip::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+  }
+  .mc-chip::before {
+    inset: 8px -1px;
+    border-left: none;
+    border-right: none;
+  }
+  .mc-chip::after {
+    top: -1px;
+    bottom: -1px;
+    left: 13px;
+    right: 13px;
+    border-top: none;
+    border-bottom: none;
+  }
+  .mc-code,
+  .mc-brand,
+  .mc-back-brand {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(245, 236, 228, 0.45);
+    text-transform: uppercase;
+  }
+  .mc-code.accent {
+    color: #FC6A0A;
+    font-weight: 700;
+  }
+  .mc-body h3 {
+    font-size: clamp(17px, 1.7vw, 21px);
+    font-weight: 700;
+    color: #F5ECE4;
+    margin: 0 0 6px;
+    line-height: 1.2;
+  }
+  .mc-body p {
+    font-size: clamp(12.5px, 1.15vw, 14px);
+    line-height: 1.45;
+    color: rgba(245, 236, 228, 0.72);
+    margin: 0;
+  }
+  .mc-nfc {
+    width: 22px;
+    height: 22px;
+    color: rgba(245, 236, 228, 0.55);
+    transform: rotate(180deg);
+  }
+  .mc-back-num {
+    font-family: Oswald, Impact, "Arial Black", sans-serif;
+    font-size: clamp(40px, 4vw, 56px);
+    line-height: 1;
+    color: #F5ECE4;
+  }
+  .mc-back .mc-chip {
+    width: 48px;
+    height: 34px;
+  }
+
+  @media (max-width: 820px) {
+    .choose-section {
+      padding-bottom: clamp(40px, 8vw, 64px);
+    }
+    .choose-stage {
+      height: auto;
+    }
+    .choose-sticky {
+      position: static;
+      height: auto;
+      padding: 0 24px;
+    }
+    .me-deck {
+      grid-template-columns: minmax(0, 1fr);
+      perspective: none;
+    }
+    .me-card {
+      max-width: 440px;
+      aspect-ratio: 1.586 / 1;
+    }
+  }
   </style>
 </head>
 <body>
@@ -736,43 +848,25 @@
   </div>
 
   <section class="stat-scroll-section" id="s-stats">
-    <div class="narrow-col">
-      <h2 class="stat-title">Parliamo di <span class="accent-bold">dati</span>:</h2>
-      <p class="stat-subtitle">
-        Instapage ha pubblicato un test fatto con Google Ads confrontando due percorsi.
-      </p>
-
-      <div class="vertical-bar-widget">
-        <!-- Binario verticale della barra -->
-        <div class="bar-track">
-          <div class="bar-fill" id="barFill"></div>
+    <div class="stat-inner">
+      <h2 class="stat-title">Stesso annuncio.<br />Fino a <span class="stat-title-accent">3×</span> di conversioni.</h2>
+      <div class="stat-layout">
+        <div class="stat-visual" role="img" aria-label="Tre volte il tasso di conversione">
+          <div class="stat-ticks" aria-hidden="true"></div>
+          <div class="stat-ring" id="statRing" aria-hidden="true"></div>
+          <div class="stat-ring-core">
+            <div class="stat-count-wrap"><span id="statCount">3.0</span><small>&times;</small></div>
+            <span class="stat-ring-label">conversioni</span>
+          </div>
         </div>
-
-        <!-- I due percorsi: Annuncio -> Home page vs Annuncio -> Landing page -->
-        <div class="bar-steps">
-          <!-- Step 1: Annuncio -> Home page del sito -->
-          <div class="bar-step step-low" data-percent="35">
-            <span class="step-label">ANNUNCIO &rarr; HOME PAGE DEL SITO</span>
-            <div class="step-number">
-              <span class="num-value">1&times;</span>
-            </div>
-            <p class="step-desc">tasso di conversione</p>
-          </div>
-
-          <!-- Step 2: Annuncio -> Landing page dedicata -->
-          <div class="bar-step step-high" data-percent="100">
-            <span class="step-label accent">ANNUNCIO &rarr; LANDING PAGE DEDICATA</span>
-            <div class="step-number accent">
-              <span class="num-value">3&times;</span>
-            </div>
-            <p class="step-desc">tasso di conversione</p>
-          </div>
+        <div class="stat-copy">
+          <span class="stat-copy-kicker">Test Google Ads · Instapage</span>
+          <h3 class="stat-copy-title">La destinazione fa la differenza.</h3>
+          <p class="stat-copy-body">Nel test riportato da Instapage, il traffico diretto a una landing page ha registrato un tasso di conversione tre volte superiore rispetto alla home page.</p>
+          <p class="stat-comparison"><strong>Home page&nbsp; 1×</strong><span aria-hidden="true">→</span><strong class="stat-comparison-accent">Landing page&nbsp; 3×</strong></p>
+          <p class="stat-source">Fonte: <a href="https://instapage.com/blog/branded-paid-search-ab-test" target="_blank" rel="noopener">Instapage – Branded Paid Search A/B Test</a></p>
         </div>
       </div>
-
-      <p class="stat-source">
-        Fonte: <a href="https://instapage.com/blog/branded-paid-search-ab-test" target="_blank" rel="noopener">Instapage – Branded Paid Search A/B Test</a>
-      </p>
     </div>
   </section>
 
@@ -857,29 +951,253 @@
     </div>
   </section>
 
+
+  <section class="choose-section" id="s-scegli">
+    <div class="narrow-col">
+      <h2 class="choose-title">
+        Perché dovresti scegliere <span class="accent-bold">me</span> per questo
+        <u class="underline-clean">IMPORTANTISSIMO</u> compito?
+      </h2>
+    </div>
+
+    <div class="choose-stage" id="chooseStage">
+      <div class="choose-sticky">
+        <div class="me-deck" id="meDeck">
+
+          <article class="me-card">
+            <div class="mc-face mc-front">
+              <div class="mc-top">
+                <span class="mc-chip"></span>
+                <span class="mc-code">01 / TECH</span>
+              </div>
+              <div class="mc-body">
+                <h3>Competenze tecniche web</h3>
+                <p>Una pagina sviluppata con attenzione alla qualità tecnica</p>
+              </div>
+              <div class="mc-foot">
+                <span class="mc-brand">Lorenzo Perassi</span>
+                <svg class="mc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+                  <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+                  <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+                </svg>
+              </div>
+            </div>
+            <div class="mc-face mc-back" aria-hidden="true">
+              <span class="mc-chip"></span>
+              <span class="mc-back-num">01</span>
+              <span class="mc-back-brand">Lorenzo Perassi</span>
+            </div>
+          </article>
+
+          <article class="me-card">
+            <div class="mc-face mc-front">
+              <div class="mc-top">
+                <span class="mc-chip"></span>
+                <span class="mc-code">02 / CONTENT</span>
+              </div>
+              <div class="mc-body">
+                <h3>Esperienza nella creazione di contenuti</h3>
+                <p>Comprensione di come attirare e mantenere l'attenzione</p>
+              </div>
+              <div class="mc-foot">
+                <span class="mc-brand">Lorenzo Perassi</span>
+                <svg class="mc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+                  <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+                  <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+                </svg>
+              </div>
+            </div>
+            <div class="mc-face mc-back" aria-hidden="true">
+              <span class="mc-chip"></span>
+              <span class="mc-back-num">02</span>
+              <span class="mc-back-brand">Lorenzo Perassi</span>
+            </div>
+          </article>
+
+          <article class="me-card">
+            <div class="mc-face mc-front">
+              <div class="mc-top">
+                <span class="mc-chip"></span>
+                <span class="mc-code">03 / CROSS</span>
+              </div>
+              <div class="mc-body">
+                <h3>Competenze trasversali</h3>
+                <p>Uno sguardo che unisce design, comunicazione e tecnologia</p>
+              </div>
+              <div class="mc-foot">
+                <span class="mc-brand">Lorenzo Perassi</span>
+                <svg class="mc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+                  <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+                  <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+                </svg>
+              </div>
+            </div>
+            <div class="mc-face mc-back" aria-hidden="true">
+              <span class="mc-chip"></span>
+              <span class="mc-back-num">03</span>
+              <span class="mc-back-brand">Lorenzo Perassi</span>
+            </div>
+          </article>
+
+          <article class="me-card">
+            <div class="mc-face mc-front">
+              <div class="mc-top">
+                <span class="mc-chip"></span>
+                <span class="mc-code accent">04 / DIRECT</span>
+              </div>
+              <div class="mc-body">
+                <h3>Rapporto diretto</h3>
+                <p>Parli direttamente con chi progetta e realizza il tuo progetto</p>
+              </div>
+              <div class="mc-foot">
+                <span class="mc-brand">Lorenzo Perassi</span>
+                <svg class="mc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+                  <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+                  <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+                </svg>
+              </div>
+            </div>
+            <div class="mc-face mc-back" aria-hidden="true">
+              <span class="mc-chip"></span>
+              <span class="mc-back-num">04</span>
+              <span class="mc-back-brand">Lorenzo Perassi</span>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
-    // Anima la barra verticale in base allo scroll della sezione
-    (function () {
-      const statSection = document.getElementById('s-stats');
-      const barFill = document.getElementById('barFill');
-      if (!statSection || !barFill) return;
+    (() => {
+      const section = document.getElementById('s-stats');
+      if (!section) return;
+      const counter = document.getElementById('statCount');
+      const ring = document.getElementById('statRing');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!counter || !ring) return;
+      const target = 3;
+      const finish = () => {
+        counter.textContent = target.toFixed(1);
+        ring.style.setProperty('--ring-angle', '290deg');
+      };
 
-      function updateBar() {
-        const rect = statSection.getBoundingClientRect();
-        const windowH = window.innerHeight;
+      if (reducedMotion || !('IntersectionObserver' in window)) {
+        finish();
+        return;
+      }
+      counter.textContent = '0.0';
+      const observer = new IntersectionObserver((entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        const start = performance.now();
+        const duration = 1250;
+        function tick(now) {
+          const progress = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          counter.textContent = (target * eased).toFixed(1);
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+        ring.style.setProperty('--ring-angle', '290deg');
+        observer.disconnect();
+      }, { threshold: 0.35 });
+      observer.observe(section);
+    })();
+  </script>
 
-        // 0 quando la sezione entra dal basso, 1 quando è stata scorsa quasi tutta
-        const rawProgress = (windowH * 0.65 - rect.top) / (rect.height * 0.8);
-        const clamped = Math.max(0, Math.min(1, rawProgress));
+  <script>
+    // Mazzo di carte: allo scroll le carte si staccano dal centro e si girano una per una
+    (() => {
+      const stage = document.getElementById('chooseStage');
+      const deck = document.getElementById('meDeck');
+      if (!stage || !deck) return;
+      const cards = [...deck.querySelectorAll('.me-card')];
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const desktop = window.matchMedia('(min-width: 821px)');
+      let offsets = [];
+      let rafId = 0;
 
-        // Da 22% (no landing) fino a 100% (con landing)
-        const fillHeight = 22 + clamped * 78;
-        barFill.style.height = `${fillHeight}%`;
+      const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+      const ease = (t) => 1 - Math.pow(1 - t, 3);
+
+      function reset() {
+        deck.classList.remove('me-deck--ready');
+        cards.forEach((card) => {
+          card.style.transform = '';
+          card.style.zIndex = '';
+        });
       }
 
-      window.addEventListener('scroll', updateBar, { passive: true });
-      window.addEventListener('resize', updateBar, { passive: true });
-      updateBar();
+      function update() {
+        rafId = 0;
+        if (!deck.classList.contains('me-deck--ready')) return;
+        const rect = stage.getBoundingClientRect();
+        const travel = rect.height - window.innerHeight;
+        const p = clamp(-rect.top / Math.max(1, travel), 0, 1);
+        const n = cards.length;
+        const stagger = 0.16;
+        const dur = 0.34;
+
+        cards.forEach((card, i) => {
+          const t = clamp((p - i * stagger) / dur, 0, 1);
+          const e = ease(t);
+          if (t >= 1) {
+            card.style.transform = '';
+            card.style.zIndex = '';
+            return;
+          }
+          const o = offsets[i] || { dx: 0, dy: 0 };
+          const rest = 1 - e;
+          const tx = o.dx * rest;
+          const ty = o.dy * rest + i * 3 * rest;
+          const rotY = 180 * rest;
+          const rotZ = (i - (n - 1) / 2) * 3 * rest;
+          const scale = 0.88 + 0.12 * e;
+          card.style.transform =
+            `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0) ` +
+            `rotateZ(${rotZ.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+          card.style.zIndex = String(20 - i);
+        });
+      }
+
+      function measure() {
+        reset();
+        if (reduced.matches || !desktop.matches) return;
+        const deckRect = deck.getBoundingClientRect();
+        const cx = deckRect.left + deckRect.width / 2;
+        const cy = deckRect.top + deckRect.height / 2 + window.scrollY;
+        offsets = cards.map((card) => {
+          const r = card.getBoundingClientRect();
+          return {
+            dx: cx - (r.left + r.width / 2),
+            dy: cy - (r.top + window.scrollY + r.height / 2),
+          };
+        });
+        deck.classList.add('me-deck--ready');
+        update();
+      }
+
+      function onScroll() {
+        if (rafId) return;
+        rafId = requestAnimationFrame(update);
+      }
+
+      measure();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      let resizeTimer = 0;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(measure, 120);
+      }, { passive: true });
+      if (reduced.addEventListener) {
+        reduced.addEventListener('change', measure);
+        desktop.addEventListener('change', measure);
+      }
     })();
   </script>
 </body>
