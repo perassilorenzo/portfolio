@@ -12,6 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="hero.css?v=2" />
   <style>
     :root {
       --bg:#050507;
@@ -31,8 +32,8 @@
       --fs-xs: 11.11px;
 
       /* Layout editoriale */
-      --col-narrow: 590px; /* testo/paragrafi */
-      --col-wide: 750px;   /* immagini, diagrammi, tabelle/confronti, calendario */
+      --col-narrow: 520px; /* testo/paragrafi */
+      --col-wide: 640px;   /* immagini, diagrammi, tabelle/confronti, calendario */
       --side-pad: clamp(24px, 10vw, 160px); /* molto spazio ai lati */
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -91,141 +92,19 @@
       filter: blur(2px);
       opacity: 0.95;
     }
-
-    /* Onda/glow arancione: passa sopra il testo */
-    .glow{
-      position:absolute;
-      inset:0;
-      width:100%;
-      height:100%;
-      pointer-events:none;
-      z-index:3;
-      transform:translateY(-50%) scaleY(1);
-      animation:glow-enter 2.1s cubic-bezier(.16,1,.3,1) both;
-    }
-    @keyframes glow-enter{
-      from{transform:translateY(-115%) scaleY(1.5);opacity:0;filter:blur(15px)}
-      to{transform:translateY(-50%) scaleY(1);opacity:1;filter:blur(0px)}
-    }
-    .arc{position:absolute;inset:0;border-radius:100%}
-    .arc-white{background:#FFD8B8;transform:scale(1.32);box-shadow:0 -4px 23px 0 rgba(252,106,10,.72);animation:arc-in 2s cubic-bezier(.16,1,.3,1) 1.2s both}
-    .arc-orange{background:#FC6A0A;transform:scale(1.2);filter:blur(31px);animation:arc-in-offset 2s cubic-bezier(.16,1,.3,1) .6s both}
-    .arc-deep{background:#E74504;transform:scale(1.24);filter:blur(21px);animation:arc-in-offset 2s cubic-bezier(.16,1,.3,1) 0s both}
-    .arc-black{background:#000;transform:scale(1.2);filter:blur(51px);animation:arc-in-offset 2s cubic-bezier(.16,1,.3,1) 0s both}
-    @keyframes arc-in{from{opacity:.6}to{opacity:1}}
-    @keyframes arc-in-offset{from{margin-top:-10%}to{margin-top:0}}
-
-    .content{
-      position:absolute;
-      inset:0;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      padding:0 24px;
-      z-index:4; /* testo sempre visibile sopra l'onda */
-      pointer-events:none;
-    }
-
-    .title-wrap{
-      position:relative;
-      max-width:1100px;
-    }
-
-    .title{
-      margin:0;
-      font-family:Oswald,Impact,"Arial Black",sans-serif;
-      font-size:clamp(2.8rem,9vw,7.5rem);
-      line-height:.9;
-      letter-spacing:-.02em;
-      text-transform:uppercase;
-      color:var(--text);
-      display:block;
-      white-space:normal;
-    }
-
-    /* Testo base: fisso, sempre visibile, mai modificato */
-    .title-base{
-      position:relative;
-      color:var(--text);
-      opacity:1;
-    }
-
-    /*
-      Overlay: stessa scritta, ma visibile SOLO in una fascia orizzontale
-      che scende insieme al passaggio dell'onda. In quella fascia il testo
-      viene distorto (effetto ondulato) e sfocato, come se l'onda gli passasse
-      attraverso. Fuori dalla fascia non si vede (rimane il testo base nitido).
-    */
-    .title-wave{
-      position:absolute;
-      inset:0;
-      color:var(--text);
-      opacity:0;
-      filter:url(#text-wave);
-      will-change:-webkit-mask-position,mask-position,opacity;
-      -webkit-mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        transparent 18%,
-        rgba(0,0,0,0.10) 28%,
-        rgba(0,0,0,0.70) 38%,
-        rgba(0,0,0,1) 46%,
-        rgba(0,0,0,1) 56%,
-        rgba(0,0,0,0.70) 64%,
-        rgba(0,0,0,0.10) 74%,
-        transparent 84%,
-        transparent 100%
-      );
-      mask-image: linear-gradient(
-        to bottom,
-        transparent 0%,
-        transparent 18%,
-        rgba(0,0,0,0.10) 28%,
-        rgba(0,0,0,0.70) 38%,
-        rgba(0,0,0,1) 46%,
-        rgba(0,0,0,1) 56%,
-        rgba(0,0,0,0.70) 64%,
-        rgba(0,0,0,0.10) 74%,
-        transparent 84%,
-        transparent 100%
-      );
-      -webkit-mask-size: 100% 320%;
-      mask-size: 100% 320%;
-      -webkit-mask-position: 0 0%;
-      mask-position: 0 0%;
-      /* passa una volta, in sincrono con l'ingresso dell'onda */
-      animation: wave-pass 1.9s cubic-bezier(.16,1,.3,1) 0.25s both;
-      mix-blend-mode: normal;
-      text-shadow: 0 0 18px rgba(252,106,10,0.18);
-    }
-
-    @keyframes wave-pass{
-      0%{
-        opacity:0;
-        -webkit-mask-position: 0 0%;
-        mask-position: 0 0%;
-      }
-      10%{ opacity:1; }
-      85%{ opacity:1; }
-      100%{
-        opacity:0;
-        -webkit-mask-position: 0 100%;
-        mask-position: 0 100%;
-      }
-    }
+    #hero-react-root{position:absolute;inset:0;z-index:1}
 
     /* ===== Layout editoriale ===== */
     /* ===== Layout editoriale: sfondi full-bleed + container centrato stretto ===== */
     .container {
       width: 100%;
-      max-width: 660px;   /* colonna di lettura */
+      max-width: 560px;   /* colonna di lettura */
       margin: 0 auto;
       padding-inline: 24px;
     }
     .container-wide {
       width: 100%;
-      max-width: 740px;   /* immagini, diagrammi, griglia a 2 colonne */
+      max-width: 660px;   /* immagini, diagrammi, griglia a 2 colonne */
       margin: 0 auto;
       padding-inline: 24px;
     }
@@ -263,7 +142,7 @@
     .editorial-section {
       background: transparent; /* full-bleed, stessa tinta pagina */
       color: var(--text);
-      padding: clamp(48px, 6vw, 88px) 0;
+      padding: clamp(36px, 4.5vw, 60px) 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
@@ -286,7 +165,7 @@
       display: grid;
       grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(28px, 4vw, 56px);
+      gap: clamp(20px, 3vw, 36px);
     }
 
     .diff-copy {
@@ -355,7 +234,7 @@
       width: 100%;
       background-color: #292929; /* full-bleed Jet */
       color: var(--text);
-      padding: clamp(64px, 8vw, 112px) 0;
+      padding: clamp(40px, 5vw, 64px) 0;
       text-align: center;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
@@ -363,7 +242,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 28px;
+      gap: 20px;
     }
     .social-title{
       margin: 0;
@@ -382,8 +261,8 @@
     .social-copy{
       display: flex;
       flex-direction: column;
-      gap: 24px;
-      margin-top: 24px;
+      gap: 18px;
+      margin-top: 14px;
     }
     .social-section .social-visual img{
       width: 100%;
@@ -393,14 +272,14 @@
       border-radius: 8px;
     }
     .social-section .social-closing{
-      margin-top: 8px;
+      margin-top: 4px;
     }
 
     /* ===== Sezione: Cosa succede quando cambi pagina? (barra verticale allo scroll) ===== */
     .stat-scroll-section{
       background: #292929;
       color: #F5ECE4;
-      padding: clamp(64px, 9vw, 120px) 0;
+      padding: clamp(40px, 5vw, 64px) 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
     .stat-title{
@@ -413,7 +292,7 @@
       font-size: 16px;
       color: #c8c0b8;
       text-align: center;
-      margin: 0 0 48px;
+      margin: 0 0 32px;
     }
     .vertical-bar-widget{
       display: flex;
@@ -425,7 +304,7 @@
     }
     .bar-track{
       width: 14px;
-      min-height: 360px;
+      min-height: 300px;
       background: #3d3c3c;
       border-radius: 999px;
       overflow: hidden;
@@ -446,7 +325,7 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 96px;
+      gap: 64px;
       padding: 8px 0;
       width: 100%;
     }
@@ -479,7 +358,7 @@
       text-align: center;
       font-size: 13px;
       color: #8f8a84;
-      margin-top: 40px;
+      margin-top: 28px;
     }
     .stat-source a{
       color: #FC6A0A;
@@ -522,7 +401,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(8px, 1.6vw, 24px);
+      gap: clamp(6px, 1.2vw, 16px);
       padding: 0 24px;
       text-align: center;
     }
@@ -563,15 +442,10 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    @media (prefers-reduced-motion:reduce){
-      .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
-      .title-wave{display:none!important}
-    }
-
   .why-3d-section {
     background-color: #F5ECE4; /* sezione bianca */
     color: #050507;
-    padding: clamp(64px, 9vw, 120px) var(--side-pad, 24px);
+    padding: clamp(40px, 5vw, 64px) var(--side-pad, 24px);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow: hidden;
   }
@@ -581,7 +455,7 @@
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
-    margin: 0 0 56px;
+    margin: 0 0 36px;
     color: #050507;
   }
 
@@ -767,42 +641,11 @@
   </style>
 </head>
 <body>
-  <!-- Filtro SVG: distorsione ondulata + blur, applicato SOLO all'overlay mascherato -->
-  <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
-    <defs>
-      <filter id="text-wave" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="2" seed="6" result="noise">
-          <animate attributeName="baseFrequency" dur="1.9s" values="0.003 0.22; 0.012 0.10; 0.006 0.16; 0.003 0.12" keyTimes="0;0.35;0.7;1" fill="freeze" />
-          <animate attributeName="seed" dur="1.9s" values="6;9;12;6" fill="freeze" />
-        </feTurbulence>
-        <feDisplacementMap in="SourceGraphic" in2="noise" scale="55" xChannelSelector="R" yChannelSelector="G" result="distorted">
-          <animate attributeName="scale" dur="1.9s" values="0;55;35;15;0" keyTimes="0;0.18;0.45;0.75;1" fill="freeze" />
-        </feDisplacementMap>
-        <feGaussianBlur in="distorted" stdDeviation="0 0" result="blurred">
-          <animate attributeName="stdDeviation" dur="1.9s" values="0 0; 1.2 5; 0.8 3.5; 0.4 1.5; 0 0" keyTimes="0;0.18;0.45;0.75;1" fill="freeze" />
-        </feGaussianBlur>
-      </filter>
-    </defs>
-  </svg>
-
   <main class="stage">
     <div class="horizon-fade" aria-hidden="true"></div>
-
-    <div class="glow" aria-hidden="true">
-      <div class="arc arc-white"></div>
-      <div class="arc arc-orange"></div>
-      <div class="arc arc-deep"></div>
-      <div class="arc arc-black"></div>
-    </div>
-
-    <div class="content">
-      <h1 class="title-wrap" aria-label="QUESTA E’ UNA LANDING PAGE">
-        <span class="title title-base">QUESTA E’ UNA<br>LANDING PAGE</span>
-        <!-- Solo la fascia di contatto dell'onda: ondulato + sfocato -->
-        <span class="title title-wave" aria-hidden="true">QUESTA E’ UNA<br>LANDING PAGE</span>
-      </h1>
-    </div>
+    <div id="hero-react-root"></div>
   </main>
+  <script src="hero.js?v=2" defer></script>
 
   <div class="section-divider" aria-hidden="true">
     <div class="container-wide section-divider-inner">
