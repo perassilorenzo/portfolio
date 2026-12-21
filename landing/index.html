@@ -684,13 +684,6 @@
     flex-direction: column;
     gap: 8px;
   }
-  .mc-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 10px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: #E74504;
-  }
   .mc-content h3 {
     margin: 0;
     font-size: clamp(15px, 1.35vw, 18px);
@@ -714,30 +707,11 @@
     pointer-events: none;
     user-select: none;
   }
-  /* Retro: carta scura con emblema arancione */
+  /* Retro: illustrazione carta da gioco */
   .mc-back {
     transform: rotateY(180deg);
-    background:
-      radial-gradient(ellipse at 50% 30%, rgba(252, 106, 10, 0.16), transparent 62%),
-      linear-gradient(145deg, #141414 0%, #050505 100%);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    color: #F5ECE4;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-  }
-  .mc-back-emblem {
-    font-size: 46px;
-    line-height: 1;
-    color: #FC6A0A;
-  }
-  .mc-back-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.18em;
-    color: rgba(245, 236, 228, 0.5);
+    background: #FFFDF9 url("../landing-assets/card-hide.jpg") center / cover no-repeat;
+    border: 1px solid rgba(5, 5, 7, 0.12);
   }
 
   @media (max-width: 900px) {
@@ -977,68 +951,52 @@
             <div class="mc-face mc-front">
               <span class="mc-corner mc-corner-tl" aria-hidden="true"><span class="mc-rank">A</span><span class="mc-suit">♠</span></span>
               <div class="mc-content">
-                <span class="mc-tag">01 / TECH</span>
                 <h3>Competenze tecniche web</h3>
                 <p>Una pagina sviluppata con attenzione alla qualità tecnica</p>
               </div>
               <span class="mc-corner mc-corner-br" aria-hidden="true"><span class="mc-rank">A</span><span class="mc-suit">♠</span></span>
               <span class="mc-watermark" aria-hidden="true">♠</span>
             </div>
-            <div class="mc-face mc-back" aria-hidden="true">
-              <span class="mc-back-emblem">♦</span>
-              <span class="mc-back-num">01</span>
-            </div>
+            <div class="mc-face mc-back" aria-hidden="true"></div>
           </article>
 
           <article class="me-card">
             <div class="mc-face mc-front" data-color="red">
               <span class="mc-corner mc-corner-tl" aria-hidden="true"><span class="mc-rank">K</span><span class="mc-suit">♦</span></span>
               <div class="mc-content">
-                <span class="mc-tag">02 / CONTENT</span>
                 <h3>Esperienza nella creazione di contenuti</h3>
                 <p>Comprensione di come attirare e mantenere l'attenzione</p>
               </div>
               <span class="mc-corner mc-corner-br" aria-hidden="true"><span class="mc-rank">K</span><span class="mc-suit">♦</span></span>
               <span class="mc-watermark" aria-hidden="true">♦</span>
             </div>
-            <div class="mc-face mc-back" aria-hidden="true">
-              <span class="mc-back-emblem">♦</span>
-              <span class="mc-back-num">02</span>
-            </div>
+            <div class="mc-face mc-back" aria-hidden="true"></div>
           </article>
 
           <article class="me-card">
             <div class="mc-face mc-front">
               <span class="mc-corner mc-corner-tl" aria-hidden="true"><span class="mc-rank">Q</span><span class="mc-suit">♣</span></span>
               <div class="mc-content">
-                <span class="mc-tag">03 / CROSS</span>
                 <h3>Competenze trasversali</h3>
                 <p>Uno sguardo che unisce design, comunicazione e tecnologia</p>
               </div>
               <span class="mc-corner mc-corner-br" aria-hidden="true"><span class="mc-rank">Q</span><span class="mc-suit">♣</span></span>
               <span class="mc-watermark" aria-hidden="true">♣</span>
             </div>
-            <div class="mc-face mc-back" aria-hidden="true">
-              <span class="mc-back-emblem">♦</span>
-              <span class="mc-back-num">03</span>
-            </div>
+            <div class="mc-face mc-back" aria-hidden="true"></div>
           </article>
 
           <article class="me-card">
             <div class="mc-face mc-front" data-color="red">
               <span class="mc-corner mc-corner-tl" aria-hidden="true"><span class="mc-rank">J</span><span class="mc-suit">♥</span></span>
               <div class="mc-content">
-                <span class="mc-tag">04 / DIRECT</span>
                 <h3>Rapporto diretto</h3>
                 <p>Parli direttamente con chi progetta e realizza il tuo progetto</p>
               </div>
               <span class="mc-corner mc-corner-br" aria-hidden="true"><span class="mc-rank">J</span><span class="mc-suit">♥</span></span>
               <span class="mc-watermark" aria-hidden="true">♥</span>
             </div>
-            <div class="mc-face mc-back" aria-hidden="true">
-              <span class="mc-back-emblem">♦</span>
-              <span class="mc-back-num">04</span>
-            </div>
+            <div class="mc-face mc-back" aria-hidden="true"></div>
           </article>
 
         </div>
