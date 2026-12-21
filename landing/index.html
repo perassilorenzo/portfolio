@@ -952,6 +952,242 @@
     }
   }
 
+  /* ===== Sezione: chi sono (da #story della index base) ===== */
+  .lp-story {
+    width: 100%;
+    padding: clamp(40px, 5vw, 64px) 0 clamp(64px, 8vw, 112px);
+    background-color: #292929;
+    color: #F5ECE4;
+    overflow-x: clip;
+  }
+  .lp-story-kicker {
+    margin: 80px 0 20px;
+    padding: 0 24px;
+    color: #FC6A0A;
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    text-align: center;
+  }
+  .lp-story > .lp-story-kicker:first-of-type,
+  .lp-band > .lp-story-kicker { margin-top: 0; }
+  .lp-story-display,
+  .lp-story-chapter {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .lp-story-display { font-size: var(--fs-display); }
+  .lp-story-chapter { font-size: var(--fs-h1); }
+  .lp-story-lead {
+    max-width: 688px;
+    margin: 20px auto 0;
+    padding: 0 24px;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .lp-story-col {
+    max-width: 728px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .lp-story-col > p { margin-bottom: 24px; }
+  .lp-story a {
+    color: #FC6A0A;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+  .lp-story a:hover { text-decoration-thickness: 2px; }
+  .lp-story a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 3px; }
+  .lp-story-figure { margin: 44px 0; }
+  .lp-story-figure img {
+    width: 100%;
+    border-radius: 20px;
+  }
+  .lp-story-figure figcaption {
+    margin-top: 12px;
+    color: #c6c1ba;
+    font-size: var(--fs-caption);
+  }
+  .lp-story-trio {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    align-items: start;
+    max-width: 620px;
+    margin: 44px auto 48px;
+  }
+  .lp-story-trio .lp-story-figure { position: relative; margin: 0; transform: rotate(-1.5deg); }
+  .lp-story-trio .lp-story-figure + .lp-story-figure { margin-left: -34px; z-index: 1; }
+  .lp-story-trio .lp-story-figure.is-mid { z-index: 2; transform: translateY(28px) rotate(1.5deg); }
+  .lp-story-trio img,
+  .lp-story-trio video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    border-radius: 14px;
+    background: #141414;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  }
+  .lp-story-col > .lp-story-trio-cap {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    text-align: center;
+  }
+  .lp-story-trio-side { display: none; }
+  .lp-story-col > .lp-story-bridge {
+    margin: 64px auto;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    letter-spacing: -.025em;
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  /* Banda bianca con lo slider codice / risultato */
+  .lp-band {
+    padding: clamp(40px, 5vw, 72px) 0;
+    background: #fff;
+    color: #14100b;
+  }
+  .lp-band .lp-story-kicker { color: #14100b; }
+  .lp-band .lp-story-col > p { margin: 0; text-align: center; }
+  .lp-comparison-container {
+    max-width: 1008px;
+    margin: 40px auto;
+    padding: 0 24px;
+  }
+  .lp-comparison-box {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #151515;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, .3);
+    user-select: none;
+  }
+  .lp-comparison-box:focus-within { outline: 3px solid #FC6A0A; outline-offset: 4px; }
+  .lp-comparison-layer { position: absolute; inset: 0; overflow: hidden; }
+  .lp-comparison-layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top left;
+  }
+  .lp-comparison-before { z-index: 2; clip-path: inset(0 50% 0 0); }
+  .lp-comparison-label {
+    position: absolute;
+    top: 16px;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(5, 5, 7, .88);
+    color: #F5ECE4;
+    font-size: var(--fs-micro);
+    font-weight: 600;
+    pointer-events: none;
+  }
+  .lp-label-before { left: 16px; color: #FC6A0A; }
+  .lp-label-after { right: 16px; }
+  .lp-comparison-handle {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    z-index: 3;
+    width: 0;
+    pointer-events: none;
+  }
+  .lp-comparison-line {
+    position: absolute;
+    inset: 0 auto 0 -1px;
+    width: 2px;
+    background: #FC6A0A;
+  }
+  .lp-comparison-circle {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    width: 44px;
+    height: 44px;
+    border: 2px solid #FC6A0A;
+    border-radius: 50%;
+    background: #050507;
+    color: #FC6A0A;
+    font-size: .75rem;
+    transform: translate(-50%, -50%);
+  }
+  .lp-comparison-input {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    touch-action: pan-y;
+  }
+
+  .lp-story-chapter + .lp-story-lead + .lp-story-col { margin-top: 40px; }
+  .lp-story-point {
+    display: grid;
+    grid-template-columns: 56px 1fr;
+    gap: 18px;
+    padding: 28px 0;
+    border-top: 1px solid rgba(245, 236, 228, .18);
+  }
+  .lp-story-point:last-of-type { border-bottom: 1px solid rgba(245, 236, 228, .18); }
+  .lp-story-num { color: #FC6A0A; font-weight: 600; }
+  .lp-story-point h3 { margin-bottom: 6px; font-size: var(--fs-h4); }
+  .lp-story-point p { color: #c6c1ba; font-size: var(--fs-small); }
+
+  /* Comparsa allo scroll: attiva solo se il JS gira */
+  @media (prefers-reduced-motion: no-preference) {
+    .lp-story--anim .lp-reveal {
+      opacity: 0;
+      translate: 0 22px;
+      transition: opacity .8s cubic-bezier(.16,1,.3,1), translate .8s cubic-bezier(.16,1,.3,1);
+    }
+    .lp-story--anim .lp-reveal.visible { opacity: 1; translate: 0 0; }
+  }
+  @media (max-width: 767px) {
+    .lp-story-trio {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .lp-story-trio .lp-story-figure { flex: 0 0 auto; width: min(150px, 40vw); }
+    .lp-story-trio .lp-story-figure.is-mid { transform: rotate(2deg); }
+    .lp-story-trio .lp-story-figure:nth-child(3) { display: none; }
+    .lp-story-trio-side {
+      display: block;
+      flex: 1 1 100%;
+      margin-top: 24px;
+      font-size: var(--fs-caption);
+      text-align: center;
+    }
+    .lp-story-col > .lp-story-trio-cap { display: none; }
+    .lp-story-point { grid-template-columns: 40px 1fr; gap: 12px; }
+  }
+  @media (max-width: 575px) {
+    .lp-story-display { font-size: clamp(2.25rem, 11vw, 3.125rem); }
+    .lp-comparison-box { aspect-ratio: 4 / 3; }
+    .lp-comparison-label { top: 10px; padding: 4px 10px; font-size: .75rem; }
+    .lp-label-before { left: 10px; }
+    .lp-label-after { right: 10px; }
+  }
+
   </style>
 </head>
 <body>
@@ -1242,6 +1478,113 @@
     </div>
   </section>
 
+  <!-- Chi sono: copiata da #story della index base (risponde a "non ti conosco") -->
+  <section class="lp-story" id="s-chi-sono">
+    <!-- ATTO 1 — chi sono -->
+    <p class="lp-story-kicker">01 — Chi sono</p>
+    <h2 class="lp-story-display">«Ma chi cazzo pensi di essere?»</h2>
+    <p class="lp-story-lead lp-text-secondary">Bella domanda. Ti rispondo con i fatti.</p>
+    <div class="lp-story-col">
+      <figure class="lp-story-figure lp-reveal lp-story-first">
+        <img src="../assets/personal/setup-scrivania.jpg" alt="La postazione di Lorenzo Perassi" loading="lazy" />
+        <figcaption class="lp-text-secondary">La mia postazione — dove nascono i progetti.</figcaption>
+      </figure>
+      <p class="lp-text-secondary">
+        Uno studente di Informatica che nel frattempo continua a costruire cose. Studio all’<a href="http://www.vallauri.edu/public/ita/pagina.asp" target="_blank" rel="noopener">IIS Vallauri</a>, ma non ho aspettato il diploma per iniziare: ho fondato <a href="https://customly.it" target="_blank" rel="noopener">Customly</a>, una piattaforma di custom fashion che unisce moda e tecnologia, e ci lavoro sopra ogni settimana.
+      </p>
+      <p class="lp-text-secondary">
+        Nel frattempo sto continuando a lavorare sul design e sulla prototipazione di capi con <a href="https://crybu.io" target="_blank" rel="noopener">CRYBU</a>, un progetto su cui continuerò a lavorare. Creo capi custom per chi vuole distinguersi, sviluppo siti web, continuo a creare contenuti video su varie piattaforme e ho collaborato con brand di abbigliamento come <a href="https://aleyesure.com" target="_blank" rel="noopener">Aleyesure</a> e <a href="https://stagestreeware.it" target="_blank" rel="noopener">StageStreetwear</a>.
+      </p>
+      <div class="lp-story-trio">
+        <figure class="lp-story-figure lp-reveal">
+          <img src="../assets/personal/ritratto-verticale.jpg" alt="Lorenzo Perassi" loading="lazy" />
+        </figure>
+        <figure class="lp-story-figure lp-reveal is-mid">
+          <video class="lp-story-video" playsinline muted loop preload="metadata" poster="../assets/personal/story-verticale-poster.jpg">
+            <source src="../assets/personal/story-verticale.webm" type="video/webm" />
+            <source src="../assets/personal/story-verticale.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <figure class="lp-story-figure lp-reveal">
+          <img src="../assets/personal/9E3ABCE7-6E43-432D-B3FF-1678AB35B905.JPG" alt="Lorenzo Perassi" loading="lazy" />
+        </figure>
+        <p class="lp-story-trio-side lp-text-secondary">Questo sono io, da due angolazioni.</p>
+      </div>
+      <p class="lp-text-secondary lp-story-trio-cap">Sempre io, da tre angolazioni.</p>
+      <p class="lp-text-secondary">
+        Ho lavorato sui contenuti digitali con <a href="https://omnia4web.com" target="_blank" rel="noopener">Omnia4Web</a> e fatto uno stage IT da <a href="https://bertolotto.com" target="_blank" rel="noopener">Bertolotto Porte</a>, tra gestionali e archivi digitali. Ho conseguito il <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50x</a> di <a href="https://www.harvard.edu" target="_blank" rel="noopener">Harvard</a>, una certificazione <a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA</a> sul telerilevamento e una in cybersecurity con Cisco, ho partecipato alla <a href="https://www.spaceappschallenge.org/2026/" target="_blank" rel="noopener">NASA Space Apps Challenge</a> e alle Olimpiadi Italiane di Cybersicurezza, e continuo a formarmi sugli AI Agents.
+      </p>
+      <p class="lp-text-secondary">
+        Non ho un’agenzia, non ho un listino, non ho pacchetti preconfezionati. Ho progetti iniziati, alcuni finiti, altri ancora aperti, e la voglia di continuare a costruirne.
+      </p>
+      <p class="lp-text-secondary">
+        Se cercavi qualcuno con un catalogo di servizi, non sono io. Se cercavi qualcuno con cui costruire qualcosa, sei nel posto giusto.
+      </p>
+      <p class="lp-story-bridge">E in pratica, come lavoro?</p>
+    </div>
+    <!-- ATTO 2 — come lavoro -->
+    <div class="lp-band lp-band--accent lp-reveal">
+    <p class="lp-story-kicker lp-story-kicker--inband">02 — Come lavoro</p>
+    <h2 class="lp-story-chapter">Dalla creazione al risultato finale</h2>
+    <p class="lp-story-lead lp-text-secondary">Ogni progetto parte da un'idea: la disegno, la costruisco e la porto fino al risultato finale — in qualunque ambito.</p>
+    <div class="lp-comparison-container" id="comparison">
+      <div class="lp-comparison-box">
+        <!-- Image After (Result - Base layer) -->
+        <div class="lp-comparison-layer lp-comparison-after">
+          <img src="../assets/comparison-after-site.webp" alt="Risultato finale - Sito Web" loading="lazy" />
+          <span class="lp-comparison-label lp-label-after">Risultato Finale</span>
+        </div>
+        <!-- Image Before (Code - Top clipped layer) -->
+        <div class="lp-comparison-layer lp-comparison-before" id="comparisonBefore">
+          <img src="../assets/comparison-before-code.webp" alt="Codice sorgente" loading="lazy" />
+          <span class="lp-comparison-label lp-label-before">Codice Sorgente</span>
+        </div>
+        <!-- Slider Handle -->
+        <div class="lp-comparison-handle" id="comparisonHandle">
+          <div class="lp-comparison-line"></div>
+          <div class="lp-comparison-circle">
+            <span>◄</span><span>►</span>
+          </div>
+        </div>
+        <!-- Range input controller overlay -->
+        <input type="range" min="0" max="100" value="50" class="lp-comparison-input" id="comparisonRange" aria-label="Confronto prima e dopo" />
+      </div>
+    </div>
+    <div class="lp-story-col">
+      <p class="lp-text-secondary">
+        Dall'idea alla progettazione, dalla realizzazione al risultato: questo è il mio modo di lavorare, che si tratti di un sito, di un capo o di un contenuto.
+      </p>
+    </div>
+    </div>
+    <!-- ATTO 3 — perché io -->
+    <p class="lp-story-kicker">03 — Perché io</p>
+    <h2 class="lp-story-chapter">Perché sono meglio di un'agenzia?</h2>
+    <p class="lp-story-lead lp-text-secondary">Il titolo è provocatorio, la risposta è semplice.</p>
+    <div class="lp-story-col">
+      <div class="lp-story-point lp-reveal">
+        <span class="lp-story-num">01</span>
+        <div>
+          <h3>Rapporto diretto</h3>
+          <p class="lp-text-secondary">Parli direttamente con la persona che lavora al progetto. Niente commerciali, niente telefono senza fili.</p>
+        </div>
+      </div>
+      <div class="lp-story-point lp-reveal">
+        <span class="lp-story-num">02</span>
+        <div>
+          <h3>Più ambiti</h3>
+          <p class="lp-text-secondary">Non lavoro solo sul codice: mi muovo tra tecnologia, fashion, design, content e progetti creativi.</p>
+        </div>
+      </div>
+      <div class="lp-story-point lp-reveal">
+        <span class="lp-story-num">03</span>
+        <div>
+          <h3>Struttura snella</h3>
+          <p class="lp-text-secondary">Sono una persona sola, non un'agenzia: niente intermediari intorno al lavoro, comunicazione diretta.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
     (() => {
       const section = document.getElementById('s-stats');
@@ -1389,6 +1732,45 @@
         reduced.addEventListener('change', measure);
         desktop.addEventListener('change', measure);
       }
+    })();
+  </script>
+  <script>
+    // Sezione "chi sono": comparsa allo scroll, video e slider prima/dopo
+    (() => {
+      const story = document.getElementById('s-chi-sono');
+      if (!story) return;
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const video = story.querySelector('video');
+
+      if ('IntersectionObserver' in window && !reduced) {
+        story.classList.add('lp-story--anim');
+        const reveal = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add('visible');
+            reveal.unobserve(entry.target);
+          });
+        }, { threshold: 0.08 });
+        story.querySelectorAll('.lp-reveal').forEach((el) => reveal.observe(el));
+
+        // Il video parte solo quando è visibile
+        new IntersectionObserver(([entry]) => {
+          if (entry.isIntersecting) video.play().catch(() => {});
+          else video.pause();
+        }, { threshold: 0.2 }).observe(video);
+      } else {
+        video.controls = true;
+      }
+
+      const range = document.getElementById('comparisonRange');
+      const before = document.getElementById('comparisonBefore');
+      const handle = document.getElementById('comparisonHandle');
+      const update = () => {
+        before.style.clipPath = `inset(0 ${100 - range.value}% 0 0)`;
+        handle.style.left = `${range.value}%`;
+      };
+      range.addEventListener('input', update);
+      update();
     })();
   </script>
   <script>
