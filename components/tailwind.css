@@ -6,7 +6,7 @@
   margin: 0;
   color: #fffaf6;
   font-family: Inter, system-ui, -apple-system, sans-serif;
-  font-size: var(--fs-display-wide, clamp(3.125rem, 13.2vw, 18.75rem));
+  font-size: var(--fs-display, clamp(2.5rem, 5.6vw, 4.5rem));
   font-weight: 700;
   line-height: .96;
   letter-spacing: -.055em;
@@ -19,6 +19,14 @@
 .lp-horizon-title__line {
   display: block;
   white-space: nowrap;
+}
+
+.lp-horizon-title__line:first-child {
+  font-size: clamp(1.5rem, 4vw, 3.25rem);
+}
+
+.lp-horizon-title__line:last-child {
+  font-size: clamp(2.5rem, 7vw, 6rem);
 }
 
 .lp-horizon-title > span:first-child .lp-horizon-title__line:first-child {
@@ -61,5 +69,6 @@
 }
 
 @media (max-width: 600px) {
-  .lp-horizon-title { font-size: clamp(2.5rem, 13.75vw, 5rem); }
+  .lp-horizon-title__line:first-child { font-size: clamp(1.35rem, 5.5vw, 1.9rem); }
+  .lp-horizon-title__line:last-child { font-size: clamp(2.35rem, 10.5vw, 3.5rem); }
 }
