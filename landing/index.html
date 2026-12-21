@@ -18,9 +18,20 @@
       --text:#F5ECE4;
       --orange:#FC6A0A;
       --orange-deep:#E74504;
-      --section-bg:#292929;
-      /* Layout editoriale: colonna stretta + ampia */
-      --col-narrow: 600px; /* testo/paragrafi: ampi margini laterali su desktop */
+
+      /* Type scale */
+      --fs-h1: 47.78px;
+      --fs-h2: 39.81px;
+      --fs-h3: 33.18px;
+      --fs-h4: 27.65px;
+      --fs-h5: 23.04px;
+      --fs-h6: 19.2px;
+      --fs-p: 16px;
+      --fs-small: 13.33px;
+      --fs-xs: 11.11px;
+
+      /* Layout editoriale */
+      --col-narrow: 600px; /* testo/paragrafi */
       --col-wide: 920px;   /* immagini, diagrammi, tabelle/confronti, calendario */
       --side-pad: clamp(20px, 6vw, 48px);
     }
@@ -35,8 +46,19 @@
       overflow-y:auto;
       -webkit-font-smoothing:antialiased;
       font-family:Inter,system-ui,-apple-system,sans-serif;
+      font-size:var(--fs-p);
+      line-height:1.5;
     }
     img{max-width:100%;height:auto;display:block}
+
+    h1{font-size:var(--fs-h1); line-height:1.1;}
+    h2{font-size:var(--fs-h2); line-height:1.15;}
+    h3{font-size:var(--fs-h3); line-height:1.2;}
+    h4{font-size:var(--fs-h4); line-height:1.25;}
+    h5{font-size:var(--fs-h5); line-height:1.3;}
+    h6{font-size:var(--fs-h6); line-height:1.35;}
+    p{font-size:var(--fs-p); line-height:1.6;}
+    small{font-size:var(--fs-small);}
 
     /* ===== HERO (glow horizon) ===== */
     .stage{
@@ -46,7 +68,7 @@
       height:100vh;
       overflow:hidden;
       isolation:isolate;
-      background:#050507;
+      background:var(--bg);
     }
 
     /* Gradient sotto l'onda (sfondo) */
@@ -193,27 +215,52 @@
       }
     }
 
-    /* ===== Layout editoriale (intero sito) ===== */
+    /* ===== Layout editoriale ===== */
     .editorial-section {
-      background-color: var(--section-bg); /* #292929 Jet */
-      color: var(--text);                  /* #F5ECE4 Linen */
-      padding: clamp(64px, 9vw, 120px) var(--side-pad);
+      background-color: var(--bg); /* stesso sfondo dell'hero */
+      color: var(--text);
+      padding: clamp(56px, 8vw, 96px) var(--side-pad);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    /* Colonna centrale stretta per tutto il copy */
+    /* Colonna centrale stretta per copy */
     .narrow-col {
       width: 100%;
       max-width: var(--col-narrow);
       margin: 0 auto;
+    }
+
+    /* Colonna larga per immagini/diagrammi/tabelle-confronti/calendario */
+    .wide-col {
+      width: 100%;
+      max-width: var(--col-wide);
+      margin: 0 auto;
+    }
+
+    /* Sezione confronto: testo sinistra, immagine destra */
+    .diff-row {
+      width: 100%;
+      max-width: var(--col-wide);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(28px, 5vw, 64px);
+    }
+
+    .diff-copy {
+      flex: 1 1 0;
+      min-width: 0;
+      max-width: var(--col-narrow);
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    .narrow-col p {
-      font-size: clamp(19px, 2.2vw, 24px);
-      line-height: 1.5;
+    .diff-copy p {
+      font-size: var(--fs-h5); /* 23.04px - scala tipografica */
+      line-height: 1.55;
       font-weight: 400;
       color: #F5ECE4;
       margin: 0;
@@ -240,35 +287,44 @@
       text-underline-offset: 4px;
     }
 
-    /* Blocco più largo: immagini, diagrammi, tabelle/confronti, calendario */
-    .wide-col {
-      width: 100%;
-      max-width: var(--col-wide);
-      margin: clamp(36px, 5vw, 56px) auto 0;
+    .diff-visual {
+      flex: 0 1 420px;
+      min-width: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
-    .wide-col img {
+    .diff-visual img {
       width: 100%;
-      max-width: 480px; /* immagine verticale centrata senza ingigantirla */
+      max-width: 480px;
       height: auto;
       display: block;
-      margin: 0 auto;
       border-radius: 8px;
     }
 
-    /* Utilità per futuri blocchi larghi (tabelle/confronti/calendario) */
-    .wide-col .wide-block {
-      width: 100%;
-      margin: 0 auto;
+    @media (max-width: 860px) {
+      .diff-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .diff-copy {
+        max-width: 100%;
+      }
+      .diff-visual {
+        width: 100%;
+        flex-basis: auto;
+        align-self: center;
+      }
+      .diff-visual img {
+        max-width: 440px;
+      }
     }
 
     @media (max-width: 600px) {
-      .narrow-col p {
-        font-size: 19px;
-        line-height: 1.55;
-      }
-      .wide-col img {
-        max-width: 100%;
+      .diff-copy p {
+        font-size: var(--fs-h6); /* 19.2px su mobile, sempre in scala */
+        line-height: 1.6;
       }
     }
 
@@ -317,33 +373,35 @@
   </main>
 
   <section class="editorial-section" id="s-differenza">
-    <!-- Contenitore stretto per il testo (tanti margini ai lati su desktop) -->
-    <div class="narrow-col">
-      <p>
-        Sì, siamo su un <span class="accent-bold">sito web</span>.
-        Ma c'è una differenza: questa pagina ha <u class="underline-clean">un solo obiettivo</u>.
-      </p>
+    <div class="diff-row">
+      <!-- Testo a sinistra -->
+      <div class="diff-copy">
+        <p>
+          Sì, siamo su un <span class="accent-bold">sito web</span>.
+          Ma c'è una differenza: questa pagina ha <u class="underline-clean">un solo obiettivo</u>.
+        </p>
 
-      <p>
-        Convincerti a fare <span class="accent-bold">un'azione</span>.
-      </p>
+        <p>
+          Convincerti a fare <span class="accent-bold">un'azione</span>.
+        </p>
 
-      <p>
-        <u class="underline-clean">Non</u> ci sono decine di pagine, menù e percorsi alternativi.
-        Tutto quello che trovi qui è pensato per
-        <span class="accent-underline">accompagnarti verso una decisione</span>.
-      </p>
-    </div>
+        <p>
+          <u class="underline-clean">Non</u> ci sono decine di pagine, menù e percorsi alternativi.
+          Tutto quello che trovi qui è pensato per
+          <span class="accent-underline">accompagnarti verso una decisione</span>.
+        </p>
+      </div>
 
-    <!-- Contenitore più largo per l'immagine/diagramma -->
-    <div class="wide-col">
-      <img
-        src="../landing-assets/website-landing.png"
-        alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
-        loading="lazy"
-        width="2000"
-        height="2000"
-      />
+      <!-- Immagine a destra -->
+      <div class="diff-visual">
+        <img
+          src="../landing-assets/website-landing.png"
+          alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
+          loading="lazy"
+          width="2000"
+          height="2000"
+        />
+      </div>
     </div>
   </section>
 </body>
