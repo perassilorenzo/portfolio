@@ -1935,58 +1935,66 @@
   @media (max-width: 575px) { .top-nav-inner { height: 62px; padding: 0 20px; } }
   @media (prefers-reduced-motion: reduce) { .top-nav { transition: none; } }
 
-  /* ===== Footer: la hero al tramonto ===== */
-  .site-footer { overflow: hidden; background: #050507; color: #F5ECE4; }
-  .site-footer-inner { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 6vw, 80px) 24px 32px; }
+  /* ===== Footer ===== */
+  #s-chi-sono, #s-faq { scroll-margin-top: 44px; } /* spazio per la barra in alto */
+  .site-footer { overflow: hidden; background: #292929; color: #F5ECE4; }
+  .site-footer-inner { max-width: 1180px; margin: 0 auto; padding: clamp(48px, 5vw, 64px) 24px 0; }
   .site-footer-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 28px 48px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) repeat(3, auto);
+    gap: 40px clamp(40px, 7vw, 96px);
+    padding-bottom: clamp(40px, 4vw, 56px);
   }
-  .site-footer-name { font-size: var(--fs-h4); font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
-  .site-footer-about { margin-top: 6px; color: #a6a19a; font-size: 1rem; line-height: 1.5; text-wrap: balance; }
-  .site-footer-links { display: flex; flex-wrap: wrap; gap: 0 26px; margin-bottom: -10px; list-style: none; }
-  .site-footer a {
+  .site-footer-name { font-size: 1.25rem; font-weight: 700; line-height: 1.2; letter-spacing: -.035em; }
+  .site-footer-about { max-width: 17em; margin-top: 10px; color: #c6c1ba; font-size: 1rem; line-height: 1.5; }
+  .site-footer-label { margin-bottom: 6px; color: #F5ECE4; font-size: 1rem; font-weight: 700; line-height: 1.4; }
+  .site-footer ul { list-style: none; }
+  .site-footer ul a {
     display: block;
-    padding: 10px 0;
-    color: #F5ECE4;
+    padding: 7px 0;
+    color: #c6c1ba;
     font-size: 1rem;
-    font-weight: 500;
     line-height: 1.4;
     text-decoration: underline transparent 2px;
     text-underline-offset: 6px;
-    transition: text-decoration-color .2s ease;
+    transition: color .2s ease, text-decoration-color .2s ease;
   }
-  .site-footer a:hover { text-decoration-color: #FC6A0A; }
+  .site-footer ul a:hover { color: #F5ECE4; text-decoration-color: #FC6A0A; }
   .site-footer a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
-  .site-footer-wide { container-type: inline-size; margin: clamp(56px, 8vw, 112px) 0 clamp(28px, 3vw, 40px); }
-  .site-footer-sunset { /* stessa scritta della hero, che si spegne */
-    font-weight: 700;
-    line-height: .96;
-    letter-spacing: -.055em;
-    text-align: center;
-    text-transform: uppercase;
-    white-space: nowrap;
+  .site-footer-end {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(245,236,228,.2);
+    color: #c6c1ba;
+    font-size: var(--fs-micro);
+    line-height: 1.4;
   }
-  .site-footer-sunset :is(span, b) { letter-spacing: -.055em; }
-  .site-footer-sunset span { display: block; font-size: 8.4cqw; color: #8f8882; }
-  .site-footer-sunset b {
+  .site-footer-wide { container-type: inline-size; padding-top: clamp(24px, 3vw, 40px); }
+  .site-footer-word { /* nome a tutta larghezza che si spegne verso il basso */
     display: block;
     width: max-content;
-    margin: 0 auto;
-    padding: 0 .05em .04em 0;
-    font-size: 14.5cqw;
-    font-weight: inherit;
-    background: linear-gradient(180deg, #FF952F 12%, #FC6A0A 32%, #E74504 48%, #6B1600 70%, #1c0803 90%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    margin-left: -.05em;
+    font-size: 12.1cqw;
+    font-weight: 800;
+    line-height: .86;
+    letter-spacing: -.065em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: #55514d;
+    -webkit-mask-image: linear-gradient(#000 20%, transparent 96%);
+    mask-image: linear-gradient(#000 20%, transparent 96%);
+    user-select: none;
+    -webkit-user-select: none;
   }
-  .site-footer-copy { color: #a6a19a; font-size: var(--fs-micro); line-height: 1.4; text-align: center; }
-  @media (max-width: 575px) { .site-footer-inner { padding-inline: 20px; } }
-  @media (prefers-reduced-motion: reduce) { .site-footer a { transition: none; } }
+  @media (max-width: 699px) {
+    .site-footer-inner { padding-inline: 20px; }
+    .site-footer-top { grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 32px 12px; }
+    .site-footer-top > :first-child { grid-column: 1 / -1; }
+    .site-footer-word { width: auto; font-size: 22.6cqw; white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) { .site-footer ul a { transition: none; } }
 
   /* ===== FAQ, sotto l'arco ===== */
   .faq-section {
@@ -2617,13 +2625,6 @@
     </div>
   </section>
 
-  <div class="section-divider" aria-hidden="true">
-    <div class="container-wide section-divider-inner">
-      <span class="section-divider-line"></span>
-      <span class="section-divider-diamond"></span>
-      <span class="section-divider-line"></span>
-    </div>
-  </div>
   <footer class="site-footer">
     <div class="site-footer-inner">
       <div class="site-footer-top">
@@ -2631,18 +2632,32 @@
           <p class="site-footer-name">Lorenzo Perassi</p>
           <p class="site-footer-about">Landing page per aziende, attività, professionisti e creator.</p>
         </div>
-        <ul class="site-footer-links">
-          <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a></li>
-          <li><a href="mailto:perassi.lorenzo1804@gmail.com">Email</a></li>
-          <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a></li>
-          <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
+        <div>
+          <p class="site-footer-label">Pagina</p>
+          <ul>
+            <li><a href="#s-chi-sono">Chi sono</a></li>
+            <li><a href="#s-prezzo">Prezzo</a></li>
+            <li><a href="#s-faq">Domande</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer-label">Contatti</p>
+          <ul>
+            <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:perassi.lorenzo1804@gmail.com">Email</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer-label">Social</p>
+          <ul>
+            <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="site-footer-wide">
-        <p class="site-footer-sunset"><span>Questa era una</span> <b>Landing page</b></p>
-      </div>
-      <p class="site-footer-copy">© 2026 Lorenzo Perassi, Saluzzo (CN)</p>
+      <div class="site-footer-end"><span>© 2026 Lorenzo Perassi</span><span>Saluzzo (CN)</span></div>
+      <div class="site-footer-wide" aria-hidden="true"><span class="site-footer-word">Lorenzo Perassi</span></div>
     </div>
   </footer>
   <script>
