@@ -332,9 +332,15 @@
     /* Sfumatura bianca tra le carte di credito e il tavolo verde sotto */
     .cards-table-fade{
       width: 100%;
-      height: clamp(72px, 9vw, 120px);
+      height: clamp(96px, 12vw, 168px);
       background:
-        linear-gradient(180deg, #F5ECE4 0%, rgba(245,236,228,0.7) 30%, rgba(245,236,228,0) 100%),
+        linear-gradient(180deg,
+          #F5ECE4 0%,
+          rgba(245,236,228,0.92) 16%,
+          rgba(245,236,228,0.68) 36%,
+          rgba(245,236,228,0.38) 58%,
+          rgba(245,236,228,0.14) 80%,
+          rgba(245,236,228,0) 100%),
         url("../landing-assets/bg-cards.jpg") center top / cover no-repeat,
         #0b2e1f;
       pointer-events: none;
@@ -740,7 +746,7 @@
     background-color: #FFFDF9;
     background-image: url("../landing-assets/card-hide.jpg");
     background-position: center;
-    background-size: cover;
+    background-size: 100% 100%;
     background-repeat: no-repeat;
     border: 1px solid rgba(5, 5, 7, 0.12);
   }
