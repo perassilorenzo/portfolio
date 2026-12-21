@@ -502,15 +502,15 @@
       }
     }
 
-    /* ===== Sfondo bg-solutions sotto l'ultima sezione ===== */
+    /* ===== Sfondo bg-solutions sotto l'ultima sezione (intero, mai tagliato) ===== */
     .bg-solution{
       width: 100%;
-      min-height: clamp(180px, 34vw, 480px);
       background-color: #292929;
-      background-image: url("../landing-assets/bg-solutions.jpg");
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
+    }
+    .bg-solution img{
+      width: 100%;
+      height: auto;
+      display: block;
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -688,7 +688,9 @@
     </div>
   </div>
 
-  <div class="bg-solution" aria-hidden="true"></div>
+  <div class="bg-solution" aria-hidden="true">
+    <img src="../landing-assets/bg-solutions.jpg" alt="" width="1199" height="487" loading="lazy" decoding="async" />
+  </div>
   <script>
     // Anima la barra verticale in base allo scroll della sezione
     (function () {
