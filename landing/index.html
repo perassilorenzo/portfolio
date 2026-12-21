@@ -640,10 +640,10 @@
     overflow: visible; /* le ombre delle carte non vengono tagliate */
   }
   .choose-head{
-    max-width: 1120px;
+    max-width: 1360px;
   }
   .choose-title {
-    margin: 0 0 clamp(10px, 1.4vw, 16px);
+    margin: 0 0 clamp(24px, 3vw, 40px);
     font-size: var(--fs-h1);
     font-weight: 700;
     line-height: 1.08;
@@ -655,6 +655,9 @@
   }
   .choose-title .underline-clean {
     background-size: 22px 7px;
+  }
+  .choose-title .choose-line{
+    white-space: nowrap;
   }
   .choose-stage {
     position: relative;
@@ -806,7 +809,11 @@
       padding: 0 24px;
     }
     .choose-title {
-      margin-bottom: clamp(16px, 3vw, 24px);
+      margin-bottom: clamp(20px, 4vw, 32px);
+      font-size: clamp(1.6rem, 7vw, 2.4rem);
+    }
+    .choose-title .choose-line {
+      white-space: normal;
     }
     .me-deck {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1018,8 +1025,8 @@
       <div class="choose-sticky">
         <div class="narrow-col choose-head">
           <h2 class="choose-title">
-            Perché dovresti scegliere <span class="accent-bold">me</span> per questo
-            <u class="underline-clean">IMPORTANTISSIMO</u> compito?
+            <span class="choose-line">Perché dovresti scegliere <span class="accent-bold">me</span> per questo</span><br />
+            <span class="choose-line"><u class="underline-clean">IMPORTANTISSIMO</u> compito?</span>
           </h2>
         </div>
         <div class="me-deck" id="meDeck">
