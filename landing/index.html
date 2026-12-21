@@ -409,9 +409,10 @@
   }
 
   .why-3d-title {
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 500;
-    line-height: 1.2;
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    letter-spacing: -.035em;
     text-align: center;
     margin: 0 0 clamp(36px, 4vw, 56px);
     color: #050507;
@@ -538,16 +539,16 @@
 
   /* Testo interno */
   .bc-text h3 {
-    font-size: 20px;
-    font-weight: 700;
+    font-size: var(--fs-h4);
+    font-weight: 600;
     color: #F5ECE4;
     margin: 0 0 6px;
-    line-height: 1.2;
+    line-height: var(--lh-heading);
   }
 
   .bc-text p {
-    font-size: 14px;
-    line-height: 1.45;
+    font-size: var(--fs-small);
+    line-height: 1.5;
     color: rgba(245, 236, 228, 0.72);
     margin: 0;
   }
@@ -561,7 +562,7 @@
 
   .bc-num {
     font-family: Inter, system-ui, -apple-system, sans-serif;
-    font-size: 12px;
+    font-size: var(--fs-caption);
     letter-spacing: 0.1em;
     color: rgba(245, 236, 228, 0.45);
   }
@@ -624,9 +625,10 @@
   }
   .choose-title {
     margin: 0 0 clamp(10px, 1.4vw, 16px);
-    font-size: clamp(28px, 4vw, 40px);
-    font-weight: 500;
-    line-height: 1.2;
+    font-size: var(--fs-h2);
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    letter-spacing: -.035em;
     text-align: center;
     color: #F5ECE4;
     text-shadow: 0 2px 24px rgba(5, 5, 7, 0.55);
@@ -636,7 +638,7 @@
   }
   .choose-stage {
     position: relative;
-    height: 380vh;
+    height: 220vh; /* scroll più corto = carte più rapide */
   }
   .choose-sticky {
     position: sticky;
@@ -700,13 +702,13 @@
   .mc-corner-tl { top: 10px; left: 10px; }
   .mc-corner-br { bottom: 10px; right: 10px; transform: rotate(180deg); }
   .mc-rank {
-    font-family: Oswald, Impact, "Arial Black", sans-serif;
-    font-size: 18px;
+    font-family: var(--font-sans);
+    font-size: var(--fs-h4);
     font-weight: 600;
     color: #050507;
   }
   .mc-suit {
-    font-size: 15px;
+    font-size: var(--fs-small);
     margin-top: 1px;
     color: #050507;
   }
