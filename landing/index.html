@@ -329,18 +329,22 @@
       background-color: #050507;
       overflow: hidden;
     }
-    /* Sfumatura bianca tra le carte di credito e il tavolo verde sotto */
-    .cards-table-fade{
-      width: 100%;
+    /* Sfumatura bianca SOPRA l'immagine del tavolo: collega la sezione carte al tavolo */
+    .choose-section::before{
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
       height: clamp(96px, 12vw, 168px);
       background: linear-gradient(180deg,
         #F5ECE4 0%,
-        rgba(245,236,228,0.92) 16%,
-        rgba(245,236,228,0.66) 38%,
-        rgba(245,236,228,0.34) 60%,
-        rgba(245,236,228,0.12) 82%,
-        #08442a 100%);
+        rgba(245,236,228,0.9) 18%,
+        rgba(245,236,228,0.62) 42%,
+        rgba(245,236,228,0.3) 68%,
+        rgba(245,236,228,0) 100%);
       pointer-events: none;
+      z-index: 3;
     }
     .bg-solution-img{
       width: 100%;
@@ -973,8 +977,6 @@
       </div>
     </div>
   </section>
-
-  <div class="cards-table-fade" aria-hidden="true"></div>
 
   <section class="choose-section" id="s-scegli">
     <div class="choose-stage" id="chooseStage">
