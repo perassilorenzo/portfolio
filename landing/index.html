@@ -1897,6 +1897,59 @@
     .pass-cta b { font-size: 17px; }
   }
 
+  /* ===== Barra in alto: nome e una sola azione ===== */
+  .top-nav {
+    position: fixed;
+    z-index: 40;
+    inset: 0 0 auto;
+    transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .25s ease;
+  }
+  .top-nav.is-solid { background: #050507; }
+  .top-nav.is-hidden:not(:focus-within) { transform: translateY(-100%); }
+  .top-nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 12px 24px;
+  }
+  .top-nav a { color: #F5ECE4; font-weight: 700; line-height: 1.2; text-decoration: none; white-space: nowrap; }
+  .top-nav-name { padding: 12px 0; font-size: 1.125rem; letter-spacing: -.03em; }
+  .top-nav .top-nav-cta {
+    padding: 13px 18px;
+    border-radius: 10px;
+    background: #FC6A0A;
+    color: #050507;
+    font-size: 1rem;
+    transition: background-color .2s ease;
+  }
+  .top-nav .top-nav-cta:hover { background: #FF8A3D; }
+  .top-nav a:focus-visible, .site-footer a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  @media (prefers-reduced-motion: reduce) { .top-nav { transition: none; } }
+
+  /* ===== Footer ===== */
+  .site-footer { background: #292929; color: #F5ECE4; }
+  .site-footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px 64px;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px 48px;
+  }
+  .site-footer-name { font-size: var(--fs-h3); font-weight: 700; line-height: 1.2; letter-spacing: -.04em; }
+  .site-footer-about { max-width: 420px; margin-top: 8px; color: #c6c1ba; font-size: var(--fs-small); line-height: 1.5; text-wrap: balance; }
+  .site-footer-side { display: grid; gap: 12px; justify-items: end; }
+  .site-footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; list-style: none; }
+  .site-footer a { display: block; padding: 10px 0; color: #F5ECE4; font-size: var(--fs-small); font-weight: 600; text-decoration: none; }
+  .site-footer a:hover { text-decoration: underline; text-decoration-color: #FC6A0A; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .site-footer-copy { color: #c6c1ba; font-size: var(--fs-caption); }
+  @media (max-width: 900px) { .site-footer-side { justify-items: start; } }
+
   /* ===== FAQ, sotto l'arco ===== */
   .faq-section {
     width: 100%;
@@ -1970,6 +2023,12 @@
 </head>
 <body>
   <div id="bgGlow" class="lp-bg-glow" aria-hidden="true"></div>
+  <header class="top-nav" id="topNav">
+    <div class="top-nav-inner">
+      <a class="top-nav-name" href="#top">Lorenzo Perassi</a>
+      <a class="top-nav-cta" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a>
+    </div>
+  </header>
   <main class="stage">
     <div class="horizon-fade" aria-hidden="true"></div>
     <div id="hero-react-root"></div>
@@ -2519,6 +2578,49 @@
       </div>
     </div>
   </section>
+
+  <footer class="site-footer">
+    <div class="site-footer-inner">
+      <div>
+        <p class="site-footer-name">Lorenzo Perassi</p>
+        <p class="site-footer-about">Landing page per aziende, attività, professionisti e creator.</p>
+      </div>
+      <div class="site-footer-side">
+        <ul class="site-footer-links">
+          <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a></li>
+          <li><a href="mailto:perassi.lorenzo1804@gmail.com">Email</a></li>
+          <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a></li>
+          <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a></li>
+        </ul>
+        <p class="site-footer-copy">© 2026 Lorenzo Perassi, Saluzzo (CN)</p>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Barra in alto: sparisce scendendo, torna risalendo
+    (() => {
+      const nav = document.getElementById('topNav');
+      // Qui titolo e carte sono già fissi in cima: la barra li coprirebbe
+      const pinned = ['s-perche', 's-scegli'].map((id) => document.getElementById(id));
+      let last = window.scrollY;
+      const update = () => {
+        const y = Math.max(0, window.scrollY);
+        const h = nav.offsetHeight;
+        const busy = pinned.some((el) => {
+          const r = el.getBoundingClientRect();
+          return r.top < h && r.bottom > h;
+        });
+        nav.classList.toggle('is-solid', y > 40);
+        if (y <= 40) nav.classList.remove('is-hidden');
+        else if (busy || y > last + 4) nav.classList.add('is-hidden');
+        else if (y < last - 4) nav.classList.remove('is-hidden');
+        if (Math.abs(y - last) > 4) last = y;
+      };
+      window.addEventListener('scroll', update, { passive: true });
+      update();
+    })();
+  </script>
 
   <script>
     (() => {
