@@ -169,9 +169,12 @@
     /* Griglia a 2 colonne: allineata ai bordi del container (max 800px) */
     .diff-row {
       display: grid;
-      grid-template-columns: minmax(250px, 320px) minmax(0, 1fr);
+      grid-template-columns: minmax(300px, 400px) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(20px, 3vw, 36px);
+      gap: clamp(24px, 3.5vw, 48px);
+    }
+    #s-differenza .container-wide {
+      max-width: 1080px;
     }
 
     .diff-copy {
@@ -182,7 +185,7 @@
     }
 
     .diff-copy p {
-      font-size: var(--fs-p); /* 16px */
+      font-size: clamp(1.25rem, 1.55vw, 1.5rem);
       line-height: var(--lh-body);
       font-weight: 400;
       color: #F5ECE4;
@@ -258,6 +261,9 @@
       align-items: center;
       gap: 20px;
     }
+    .social-head{
+      max-width: 900px;
+    }
     .social-title{
       margin: 0;
       font-size: var(--fs-h1);
@@ -267,9 +273,12 @@
       text-wrap: balance;
       color: var(--text);
     }
+    .social-title .social-title-line{
+      white-space: nowrap;
+    }
     .social-section p{
       margin: 0;
-      font-size: var(--fs-p);
+      font-size: clamp(1.25rem, 1.5vw, 1.5rem);
       line-height: var(--lh-body);
       font-weight: 400;
       color: #F5ECE4;
@@ -316,6 +325,7 @@
     @media(max-width:680px){.stat-inner{padding:0 22px}.stat-title{margin-bottom:42px}.stat-layout{grid-template-columns:1fr;gap:32px}.stat-visual{width:min(82vw,350px)}.stat-copy{text-align:center}.stat-copy-title{margin-bottom:10px}.stat-copy-body{max-width:560px;margin:0 auto}.stat-comparison{justify-content:center;margin-top:16px}.stat-source{margin-top:18px}}
     @media(prefers-reduced-motion:reduce){.stat-ring{transition:none}}
     @media (max-width: 640px) {
+      .social-title{ font-size: clamp(1.5rem, 7.2vw, 2.5rem); }
       .social-inner{ gap: 24px; }
       .social-copy{ gap: 16px; margin-top: 12px; }
       .social-section .social-visual img{ margin: 0 auto; }
@@ -862,8 +872,8 @@
 
   <section class="social-section" id="s-social">
     <div class="social-inner">
-      <div class="narrow-col">
-        <h2 class="social-title">Perché fai <u class="underline-clean">contenuti sui social</u>?</h2>
+      <div class="narrow-col social-head">
+        <h2 class="social-title">Perché fai<br /><span class="social-title-line"><u class="underline-clean">contenuti sui social</u>?</span></h2>
 
         <div class="social-copy">
           <p>Probabilmente per attirare persone interessate ai tuoi prodotti o servizi.</p>
