@@ -1,0 +1,65 @@
+@tailwind utilities;
+
+.lp-horizon-title {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  color: #fffaf6;
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+  font-size: var(--fs-display-wide, clamp(3.125rem, 13.2vw, 18.75rem));
+  font-weight: 700;
+  line-height: .96;
+  letter-spacing: -.055em;
+  text-align: center;
+  text-transform: uppercase;
+  text-wrap: balance;
+  -webkit-text-stroke: 0;
+}
+
+.lp-horizon-title__line {
+  display: block;
+  white-space: nowrap;
+}
+
+.lp-horizon-title > span:first-child .lp-horizon-title__line:first-child {
+  color: #fffaf6;
+  text-shadow: 0 0 10px rgba(255, 250, 246, .12);
+}
+
+.lp-horizon-title > span:first-child .lp-horizon-title__line:last-child {
+  color: #fc6a0a;
+  text-shadow: 0 0 10px rgba(252, 106, 10, .16);
+}
+
+.lp-horizon-title__liquid {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: transparent;
+  background: linear-gradient(180deg, #fff 0%, #fff7ef 28%, #f5ad74 50%, #fff8f1 72%, #fff 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  filter: drop-shadow(0 0 12px rgba(252, 106, 10, .32));
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,.1) 28%, rgba(0,0,0,.7) 38%, #000 46%, #000 56%, rgba(0,0,0,.7) 64%, rgba(0,0,0,.1) 74%, transparent 84%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 18%, rgba(0,0,0,.1) 28%, rgba(0,0,0,.7) 38%, #000 46%, #000 56%, rgba(0,0,0,.7) 64%, rgba(0,0,0,.1) 74%, transparent 84%, transparent 100%);
+  -webkit-mask-size: 100% 320%;
+  mask-size: 100% 320%;
+  animation: lp-liquid-pass 1.9s cubic-bezier(.16, 1, .3, 1) .25s both;
+  pointer-events: none;
+}
+
+.lp-horizon-title__liquid .lp-horizon-title__line { color: transparent; }
+
+@keyframes lp-liquid-pass {
+  0% { opacity: 0; -webkit-mask-position: 0 0%; mask-position: 0 0%; filter: blur(12px) drop-shadow(0 0 14px rgba(252,106,10,.38)); }
+  12%, 82% { opacity: 1; }
+  100% { opacity: 0; -webkit-mask-position: 0 100%; mask-position: 0 100%; filter: blur(0) drop-shadow(0 0 8px rgba(252,106,10,.18)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-horizon-title__liquid { animation: none; display: none; }
+}
+
+@media (max-width: 600px) {
+  .lp-horizon-title { font-size: clamp(2.5rem, 13.75vw, 5rem); }
+}
