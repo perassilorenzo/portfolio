@@ -554,6 +554,41 @@
       letter-spacing: 0.02em;
     }
 
+    /* ===== Sezione: spiegazione sotto bg-solution (sfondo chiaro) ===== */
+    .light-section{
+      width: 100%;
+      background: #F5ECE4;
+      color: #050507;
+      padding: clamp(64px, 8vw, 112px) 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .light-inner{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .light-title{
+      margin: 0;
+      font-family: Oswald, Impact, "Arial Black", sans-serif;
+      font-size: clamp(28px, 4.2vw, var(--fs-h2));
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: #050507;
+    }
+    .light-section p{
+      margin: 0;
+      font-size: var(--fs-p);
+      line-height: 1.75;
+      color: #1c1a17;
+    }
+    .light-section .underline-clean{
+      text-decoration-color: #050507;
+    }
+    .light-section .accent-bold{
+      color: #E74504;
+    }
+
     @media (prefers-reduced-motion:reduce){
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
       .title-wave{display:none!important}
@@ -727,6 +762,14 @@
       <p class="bg-solution-note">(sotto ti spiego)</p>
     </div>
   </div>
+
+  <section class="light-section" id="s-spiego">
+    <div class="narrow-col light-inner">
+      <h2 class="light-title">Una landing page non è un sito. È un <u class="underline-clean">percorso</u>.</h2>
+      <p>Dall'annuncio alla pagina, ogni elemento ha un solo compito: ridurre le distrazioni e accompagnare la persona verso il passo successivo.</p>
+      <p>Meno scelte, più chiarezza. È così che il traffico a pagamento smette di disperdersi e inizia a <span class="accent-bold">convertire</span>.</p>
+    </div>
+  </section>
   <script>
     // Anima la barra verticale in base allo scroll della sezione
     (function () {
