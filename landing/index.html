@@ -502,6 +502,50 @@
       }
     }
 
+    /* ===== Sezione: La soluzione (sfondo bg-solutions.jpg) ===== */
+    .solution-section{
+      position: relative;
+      width: 100%;
+      background-color: #292929;
+      background-image:
+        linear-gradient(180deg, rgba(5,5,7,0.72) 0%, rgba(5,5,7,0.64) 50%, rgba(5,5,7,0.76) 100%),
+        url("../landing-assets/bg-solutions.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      color: #F5ECE4;
+      padding: clamp(64px, 8vw, 112px) 0;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .solution-inner{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .solution-title{
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, var(--fs-h2));
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .solution-section p{
+      margin: 0;
+      font-size: var(--fs-p);
+      line-height: 1.75;
+      color: #F5ECE4;
+    }
+    .solution-closing{
+      margin-top: 8px;
+    }
+
+    @media (max-width: 640px) {
+      .solution-section{ padding: clamp(48px, 12vw, 72px) 0; }
+      .solution-inner{ gap: 20px; }
+    }
+
     @media (prefers-reduced-motion:reduce){
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
       .title-wave{display:none!important}
@@ -613,6 +657,15 @@
       <div class="narrow-col social-closing">
         <p><span class="accent-bold">Dove</span> lo mandi? <span class="accent-bold">Cosa</span> trova? E soprattutto, <u class="underline-clean">qual è il prossimo passo che dovrebbe compiere</u>?</p>
       </div>
+    </div>
+  </section>
+
+  <section class="solution-section" id="s-soluzione">
+    <div class="narrow-col solution-inner">
+      <h2 class="solution-title">La <u class="underline-clean">soluzione</u>? Una landing page dedicata.</h2>
+      <p>Un solo luogo, un solo obiettivo: accogliere chi arriva dall'annuncio e <span class="accent-bold">portarlo all'azione</span>.</p>
+      <p>Niente menù, niente pagine interlocutorie, niente vie di fuga. Solo il messaggio giusto al momento giusto, con una <u class="underline-clean">chiamata all'azione chiara</u>.</p>
+      <p class="solution-closing"><span class="accent-bold">Meno dispersioni, più conversioni</span>: è qui che il traffico diventa un contatto.</p>
     </div>
   </section>
 
