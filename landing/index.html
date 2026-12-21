@@ -1510,6 +1510,156 @@
     .flows { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 420px; }
   }
 
+  /* ===== Chiusura: ti ho convinto? ===== */
+  .final-section {
+    --c: .2; /* 0 = magari no, 1 = sì */
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    width: 100%;
+    min-height: 100vh;
+    padding: clamp(80px, 10vw, 140px) 0 clamp(200px, 32vh, 320px);
+    background: #050507;
+    color: #F5ECE4;
+    text-align: center;
+  }
+  .final-dawn { /* stesso arco luminoso della hero, dal basso */
+    position: absolute;
+    z-index: -1;
+    top: calc(100% - 30px);
+    left: 50%;
+    width: max(170vw, 1500px);
+    aspect-ratio: 2.6;
+    border-radius: 50%;
+    background: #050507;
+    box-shadow:
+      0 -3px 10px #fff0e4,
+      0 -10px 34px #FC6A0A,
+      0 -24px 80px rgba(252,106,10,.7),
+      inset 0 16px 46px rgba(252,106,10,.45);
+    opacity: calc(.4 + var(--c) * .6);
+    transform: translate(-50%, calc(var(--c) * clamp(-230px, -23vh, -140px)));
+    transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .4s ease;
+  }
+  .final-section::before { /* alone diffuso sopra l'arco */
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(ellipse 75% 62% at 50% 100%, rgba(231,69,4,.62) 0%, rgba(231,69,4,.3) 40%, rgba(231,69,4,.08) 72%, rgba(231,69,4,0) 100%);
+    opacity: calc(.25 + var(--c) * .75);
+    transition: opacity .4s ease;
+  }
+  .final-inner { padding: 0 24px; }
+  .final-title {
+    width: fit-content;
+    margin: 0 auto;
+    padding: .04em .06em;
+    font-size: clamp(3.25rem, 10.4vw, 12rem);
+    font-weight: 700;
+    line-height: .96;
+    letter-spacing: -.055em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, #FFFBEB 0%, #FFE7B0 14%, #FFC46B 30%, #FF952F 50%, #FC6A0A 74%, #E74504 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 8px rgba(255,138,43,.5)) drop-shadow(0 0 32px rgba(252,106,10,.4));
+  }
+  .final-meter {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 380px) 1fr;
+    align-items: center;
+    gap: 20px;
+    max-width: 680px;
+    margin: clamp(36px, 5vw, 60px) auto 0;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+  .final-meter span:first-child { text-align: right; opacity: calc(1 - var(--c) * .5); }
+  .final-meter span:last-child { text-align: left; opacity: calc(.5 + var(--c) * .5); }
+  .final-meter input {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 44px;
+    margin: 0;
+    background: linear-gradient(90deg, #FC6A0A calc(var(--c) * 100%), #3a3734 0) center / 100% 6px no-repeat;
+    cursor: grab;
+    touch-action: pan-y;
+  }
+  .final-meter input:active { cursor: grabbing; }
+  .final-meter input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 34px;
+    height: 34px;
+    border: 4px solid #050507;
+    border-radius: 50%;
+    background: #FC6A0A;
+    box-shadow: 0 0 0 2px #FC6A0A, 0 0 22px rgba(252,106,10,.7);
+  }
+  .final-meter input::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border: 4px solid #050507;
+    border-radius: 50%;
+    background: #FC6A0A;
+    box-shadow: 0 0 0 2px #FC6A0A, 0 0 22px rgba(252,106,10,.7);
+  }
+  .final-meter input:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; border-radius: 6px; }
+  .final-answer {
+    max-width: 620px;
+    min-height: 3.3em;
+    margin: 28px auto 0;
+    font-size: var(--fs-h4);
+    text-wrap: balance;
+  }
+  .final-arrows {
+    display: block;
+    margin: 14px auto 22px;
+    fill: none;
+    stroke: #FC6A0A;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .final-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+  .final-btn {
+    padding: 18px 32px;
+    border: 2px solid #FC6A0A;
+    border-radius: 10px;
+    background: #FC6A0A;
+    color: #050507;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .final-btn:hover { background: #FF8A3D; border-color: #FF8A3D; }
+  .final-btn--ghost { background: #050507; border-color: #F5ECE4; color: #F5ECE4; }
+  .final-btn--ghost:hover { background: #292929; border-color: #F5ECE4; }
+  .final-mail { margin-top: 20px; font-size: var(--fs-small); }
+  .final-mail a { color: inherit; font-weight: 600; text-decoration-color: #FC6A0A; text-underline-offset: 4px; }
+  .final-btn:focus-visible,
+  .final-mail a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  @media (prefers-reduced-motion: no-preference) {
+    .final-arrows { animation: final-nudge 1.5s ease-in-out infinite; }
+  }
+  @media (prefers-reduced-motion: reduce) { .final-dawn { transition: none; } }
+  @keyframes final-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
+  @media (max-width: 575px) {
+    .final-title { font-size: 14.5vw; }
+    .final-title span { display: block; }
+    .final-meter { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+    .final-actions { flex-direction: column; }
+  }
+
   </style>
 </head>
 <body>
@@ -1967,6 +2117,34 @@
     </figure>
   </section>
 
+  <div class="section-divider" aria-hidden="true">
+    <div class="container-wide section-divider-inner">
+      <span class="section-divider-line"></span>
+      <span class="section-divider-diamond"></span>
+      <span class="section-divider-line"></span>
+    </div>
+  </div>
+
+  <!-- Chiusura: il cursore fa sorgere l'alba e cambia la risposta -->
+  <section class="final-section" id="s-convinto">
+    <div class="final-dawn" aria-hidden="true"></div>
+    <div class="final-inner">
+      <h2 class="final-title">Ti ho <span>convinto?</span></h2>
+      <div class="final-meter">
+        <span aria-hidden="true">Magari no</span>
+        <input type="range" id="finalRange" min="0" max="100" value="20" aria-label="Quanto ti ho convinto?" aria-valuetext="Magari no" />
+        <span aria-hidden="true">Sì</span>
+      </div>
+      <p class="final-answer" id="finalAnswer" aria-live="polite"><strong>Magari no</strong>, per questo puoi sempre scrivermi o prenotare una call <strong class="accent-bold">GRATUITA</strong></p>
+      <svg class="final-arrows" viewBox="0 0 72 34" width="72" height="34" aria-hidden="true"><path d="M18 3v26M8 19l10 11 10-11"/><path d="M54 3v26M44 19l10 11 10-11"/></svg>
+      <div class="final-actions">
+        <a class="final-btn" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota una call gratuita</a>
+        <a class="final-btn final-btn--ghost" href="https://wa.me/393293360374" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+      </div>
+      <p class="final-mail">Preferisci l’email? <a href="mailto:perassi.lorenzo1804@gmail.com">Scrivimi qui</a></p>
+    </div>
+  </section>
+
   <script>
     (() => {
       const section = document.getElementById('s-stats');
@@ -2143,6 +2321,32 @@
       } else {
         video.controls = true;
       }
+    })();
+  </script>
+  <script>
+    // Chiusura: più trascini verso "Sì", più sorge l'alba
+    (() => {
+      const section = document.getElementById('s-convinto');
+      const range = document.getElementById('finalRange');
+      const answer = document.getElementById('finalAnswer');
+      if (!section || !range || !answer) return;
+      const free = '<strong class="accent-bold">GRATUITA</strong>';
+      const levels = [
+        { from: 0, label: 'Magari no', html: answer.innerHTML },
+        { from: 45, label: 'Quasi', html: `<strong>Ci siamo quasi.</strong> Scrivimi o prenota una call ${free} e togliamo gli ultimi dubbi` },
+        { from: 85, label: 'Sì', html: `<strong>Grande!</strong> Allora scrivimi o prenota una call ${free} e iniziamo` },
+      ];
+      let current = levels[0];
+      const update = () => {
+        section.style.setProperty('--c', range.value / 100);
+        const next = levels.filter((l) => range.value >= l.from).pop();
+        if (next === current) return;
+        current = next;
+        answer.innerHTML = next.html;
+        range.setAttribute('aria-valuetext', next.label);
+      };
+      range.addEventListener('input', update);
+      update();
     })();
   </script>
   <script>
