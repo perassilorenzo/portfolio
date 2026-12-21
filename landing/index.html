@@ -849,6 +849,16 @@
     }
   }
 
+  /* ===== Nuova sezione dopo le carte da gioco ===== */
+  .next-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    padding: clamp(64px, 8vw, 112px) 0;
+    background-color: #292929; /* stesso grigio di social/stats */
+    color: #F5ECE4;
+  }
+
   </style>
 </head>
 <body>
@@ -1107,6 +1117,12 @@
 
         </div>
       </div>
+    </div>
+  </section>
+
+  <!-- Nuova sezione (sfondo grigio): contenuto da inserire nel container -->
+  <section class="next-section" id="s-prossima">
+    <div class="container-wide">
     </div>
   </section>
 
