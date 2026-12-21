@@ -591,19 +591,19 @@
     font-weight: 700;
   }
 
-  /* Prospettiva 3D */
+  /* Prospettiva 3D — schermo curvo avvolgente (inverted coverflow) */
   .perspective-stage {
     width: 100%;
-    max-width: 1180px;
+    max-width: 1280px;
     margin: 0 auto;
-    perspective: 1100px;
+    perspective: 800px; /* Più basso = effetto 3D più forte */
   }
 
   .cards-3d-row {
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(14px, 2vw, 24px);
+    gap: 20px;
     transform-style: preserve-3d;
   }
 
@@ -628,30 +628,34 @@
                 box-shadow 0.3s ease;
   }
 
-  /* Prospettiva 3D sull'asse Y */
-  .p-card-left {
-    transform: rotateY(22deg) scale(0.94);
-    opacity: 0.82;
-  }
-
+  /* Card centrale: leggermente più piccola e in secondo piano */
   .p-card-center {
-    transform: translateZ(36px) scale(1.03);
-    border-color: rgba(252, 106, 10, 0.45);
-    box-shadow:
-      0 28px 60px rgba(0, 0, 0, 0.78),
-      0 0 28px rgba(252, 106, 10, 0.14);
+    transform: translateZ(-40px) scale(0.92);
+    border-color: rgba(252, 106, 10, 0.5);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.7);
     z-index: 2;
   }
 
-  .p-card-right {
-    transform: rotateY(-22deg) scale(0.94);
-    opacity: 0.82;
+  /* Card sinistra: il bordo ESTERNO (sinistro) viene avanti verso di te */
+  .p-card-left {
+    transform-origin: right center;
+    transform: rotateY(32deg) translateZ(10px) scale(1.04);
+    opacity: 0.9;
   }
 
+  /* Card destra: il bordo ESTERNO (destro) viene avanti verso di te */
+  .p-card-right {
+    transform-origin: left center;
+    transform: rotateY(-32deg) translateZ(10px) scale(1.04);
+    opacity: 0.9;
+  }
+
+  /* Al passaggio del mouse si raddrizza */
   .black-card:hover {
-    transform: rotateY(0deg) translateZ(48px) scale(1.04);
+    transform: rotateY(0deg) translateZ(30px) scale(1.02);
     opacity: 1;
     border-color: #FC6A0A;
+    z-index: 3;
   }
 
   /* Chip metallico EMV */
