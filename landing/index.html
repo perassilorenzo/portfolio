@@ -67,6 +67,27 @@
     p{font-size:var(--fs-p);line-height:var(--lh-body)}
     small{font-size:var(--fs-small);}
 
+    /* ===== Glow che segue il mouse (come nella index base) =====
+       Sta sopra le sezioni perché qui hanno sfondi opachi */
+    .lp-bg-glow{
+      position:fixed;
+      top:0;
+      left:0;
+      width:500px;
+      height:500px;
+      border-radius:50%;
+      background:radial-gradient(circle, rgba(255,107,26,0.16), rgba(255,107,26,0) 70%);
+      filter:blur(60px);
+      pointer-events:none;
+      z-index:50;
+      opacity:0;
+      transform:translate(-50%,-50%);
+      transition:opacity .5s ease;
+      will-change:left,top;
+    }
+    body.glow-active .lp-bg-glow{opacity:1}
+    @media (max-width:767px){.lp-bg-glow{display:none}}
+
     /* ===== HERO (glow horizon) ===== */
     .stage{
       position:relative;
@@ -831,6 +852,7 @@
   </style>
 </head>
 <body>
+  <div id="bgGlow" class="lp-bg-glow" aria-hidden="true"></div>
   <main class="stage">
     <div class="horizon-fade" aria-hidden="true"></div>
     <div id="hero-react-root"></div>
@@ -1235,6 +1257,18 @@
         reduced.addEventListener('change', measure);
         desktop.addEventListener('change', measure);
       }
+    })();
+  </script>
+  <script>
+    // Glow che segue il mouse
+    (() => {
+      const glow = document.getElementById('bgGlow');
+      if (!glow) return;
+      window.addEventListener('mousemove', (e) => {
+        glow.style.left = `${e.clientX}px`;
+        glow.style.top = `${e.clientY}px`;
+        document.body.classList.add('glow-active');
+      }, { passive: true });
     })();
   </script>
 
