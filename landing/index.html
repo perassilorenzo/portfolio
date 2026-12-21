@@ -216,66 +216,77 @@
     }
 
     /* ===== Layout editoriale ===== */
-    /* Divisore custom */
-    .section-divider{
-      width:min(92vw, 960px);
+    /* ===== Layout editoriale: sfondi full-bleed + container centrato stretto ===== */
+    .container {
+      width: 100%;
+      max-width: 720px;   /* colonna di lettura */
       margin: 0 auto;
-      display:flex;
-      align-items:center;
-      gap:14px;
-      padding: 10px 0;
-      background:transparent;
-      position:relative;
-      z-index:2;
+      padding-inline: 24px;
     }
-    .section-divider-line{
-      flex:1 1 0;
-      height:1px;
-      background:linear-gradient(90deg, rgba(252,106,10,0) 0%, rgba(252,106,10,0.75) 100%);
-      box-shadow:0 0 12px rgba(252,106,10,0.25);
-    }
-    .section-divider-line:last-child{
-      background:linear-gradient(90deg, rgba(252,106,10,0.75) 0%, rgba(252,106,10,0) 100%);
-    }
-    .section-divider-diamond{
-      width:7px;
-      height:7px;
-      background:var(--orange);
-      transform:rotate(45deg);
-      flex:0 0 auto;
-      box-shadow:0 0 10px rgba(252,106,10,0.8), 0 0 24px rgba(252,106,10,0.35);
+    .container-wide {
+      width: 100%;
+      max-width: 800px;   /* immagini, diagrammi, griglia a 2 colonne */
+      margin: 0 auto;
+      padding-inline: 24px;
     }
 
+    /* Divisore custom */
+    .section-divider{
+      width: 100%;          /* full-bleed */
+      padding: 10px 0;
+      background: transparent;
+    }
+    .section-divider-inner{
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .section-divider-line{
+      flex: 1 1 0;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(252,106,10,0) 0%, rgba(252,106,10,0.75) 100%);
+      box-shadow: 0 0 12px rgba(252,106,10,0.25);
+    }
+    .section-divider-line:last-child{
+      background: linear-gradient(90deg, rgba(252,106,10,0.75) 0%, rgba(252,106,10,0) 100%);
+    }
+    .section-divider-diamond{
+      width: 7px;
+      height: 7px;
+      background: var(--orange);
+      transform: rotate(45deg);
+      flex: 0 0 auto;
+      box-shadow: 0 0 10px rgba(252,106,10,0.8), 0 0 24px rgba(252,106,10,0.35);
+    }
+
+    /* Sezioni: sfondo full-bleed, contenuto dentro container */
     .editorial-section {
-      background: transparent; /* nessuno sfondo */
+      background: transparent; /* full-bleed, stessa tinta pagina */
       color: var(--text);
-      padding: clamp(40px, 6vw, 88px) clamp(20px, 6vw, 48px);
+      padding: clamp(48px, 6vw, 88px) 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
-    /* Colonna centrale stretta per copy */
+    /* Utilità colonne */
     .narrow-col {
-      width: min(92vw, 600px);
-      max-width: var(--col-narrow);
-      margin: 0 auto;
-    }
-
-    /* Colonna larga per immagini/diagrammi/tabelle-confronti/calendario */
-    .wide-col {
-      width: min(92vw, 920px);
-      max-width: var(--col-wide);
-      margin: 0 auto;
-    }
-
-    /* Contenuto centrato: colonna testo stretta a sinistra + immagine grande a destra */
-    .diff-row {
       width: 100%;
-      max-width: 960px;
+      max-width: 720px;
       margin: 0 auto;
+      padding-inline: 24px;
+    }
+    .wide-col {
+      width: 100%;
+      max-width: 800px;
+      margin: 0 auto;
+      padding-inline: 24px;
+    }
+
+    /* Griglia a 2 colonne: allineata ai bordi del container (max 800px) */
+    .diff-row {
       display: grid;
-      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(28px, 4vw, 64px);
+      gap: clamp(28px, 4vw, 56px);
     }
 
     .diff-copy {
@@ -314,6 +325,7 @@
       text-underline-offset: 4px;
     }
 
+    /* Immagini/diagrammi allineati al container */
     .diff-visual {
       min-width: 0;
       display: flex;
@@ -332,22 +344,15 @@
       box-shadow: none;
     }
 
-    @media (max-width: 860px) {
+    @media (max-width: 640px) {
       .diff-row {
-        max-width: 560px;
         grid-template-columns: 1fr;
         gap: clamp(24px, 5vw, 40px);
       }
       .diff-visual {
         width: 100%;
-        max-width: 420px;
-        margin: 0 auto;
-      }
-    }
-
-    @media (max-width: 520px) {
-      .diff-visual {
         max-width: 100%;
+        margin: 0 auto;
       }
     }
 
@@ -396,13 +401,16 @@
   </main>
 
   <div class="section-divider" aria-hidden="true">
-    <span class="section-divider-line"></span>
-    <span class="section-divider-diamond"></span>
-    <span class="section-divider-line"></span>
+    <div class="container-wide section-divider-inner">
+      <span class="section-divider-line"></span>
+      <span class="section-divider-diamond"></span>
+      <span class="section-divider-line"></span>
+    </div>
   </div>
 
   <section class="editorial-section" id="s-differenza">
-    <div class="diff-row">
+    <div class="container-wide">
+      <div class="diff-row">
       <!-- Testo a sinistra -->
       <div class="diff-copy">
         <p>
@@ -430,6 +438,7 @@
           width="2000"
           height="2000"
         />
+      </div>
       </div>
     </div>
   </section>
