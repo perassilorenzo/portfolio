@@ -982,6 +982,51 @@
     .lp-story-display { font-size: clamp(2.25rem, 11vw, 3.125rem); }
   }
 
+  /* ===== Sezione: prezzo + call ===== */
+  .price-section {
+    width: 100%;
+    padding: clamp(80px, 11vw, 160px) 0;
+    background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(252,106,10,.22) 0%, rgba(231,69,4,.08) 45%, rgba(5,5,7,0) 75%) #050507;
+    color: #F5ECE4;
+    text-align: center;
+  }
+  .price-inner {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .price-title {
+    margin-bottom: 36px;
+    font-size: var(--fs-display);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .price-inner p {
+    max-width: 640px;
+    margin: 0 auto 20px;
+    text-wrap: pretty;
+  }
+  .price-btn {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 18px 34px;
+    border-radius: 10px;
+    background: #FC6A0A;
+    color: #050507;
+    font-size: var(--fs-h5);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .2s ease;
+  }
+  .price-btn:hover { background: #FF8A3D; }
+  .price-btn:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  @media (max-width: 575px) {
+    .price-title { font-size: clamp(2.25rem, 11vw, 3.125rem); }
+  }
+
   </style>
 </head>
 <body>
@@ -1282,6 +1327,15 @@
       <p>Per questo, oltre al codice, sto seguendo Funnel Operator, un percorso dedicato proprio a questo: <strong>landing page, funnel, copywriting e ottimizzazione delle conversioni</strong>.</p>
       <p><strong>Oggi faccio <span class="accent-bold">landing page</span> per aziende, attività, professionisti e creator. <span class="underline-clean">Le progetto, le scrivo e le sviluppo io.</span></strong></p>
       <p>E se stai ancora leggendo questa, <strong class="underline-clean">qualcosa sta funzionando</strong>.</p>
+    </div>
+  </section>
+
+  <section class="price-section" id="s-prezzo">
+    <div class="price-inner">
+      <h2 class="price-title">“Ma <span class="accent-bold">quanto costa</span> un lavoro del genere?”</h2>
+      <p>Ogni progetto ha <strong>esigenze differenti</strong>. Il prezzo dipende dalla complessità, dalle funzionalità richieste e dal lavoro necessario.</p>
+      <p>Possiamo parlarne durante una <strong class="accent-bold">call gratuita</strong>: analizzeremo il tuo progetto e ti preparerò un <strong class="underline-clean">preventivo chiaro, senza alcun obbligo</strong>.</p>
+      <a class="price-btn" href="https://calendly.com/perassi-lorenzo1804/30min" target="_blank" rel="noopener">Prenota una call gratuita</a>
     </div>
   </section>
 
