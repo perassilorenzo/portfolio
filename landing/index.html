@@ -33,7 +33,7 @@
 
       /* Layout editoriale */
       --col-narrow: 520px; /* testo/paragrafi */
-      --col-wide: 800px;   /* immagini, diagrammi, tabelle/confronti, calendario */
+      --col-wide: 900px;   /* immagini, diagrammi, tabelle/confronti, calendario */
       --side-pad: clamp(24px, 10vw, 160px); /* molto spazio ai lati */
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -104,7 +104,7 @@
     }
     .container-wide {
       width: 100%;
-      max-width: 800px;   /* immagini, diagrammi, griglia a 2 colonne */
+      max-width: 900px;   /* immagini, diagrammi, griglia a 2 colonne */
       margin: 0 auto;
       padding-inline: 24px;
     }
@@ -163,7 +163,7 @@
     /* Griglia a 2 colonne: allineata ai bordi del container (max 800px) */
     .diff-row {
       display: grid;
-      grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+      grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
       align-items: center;
       gap: clamp(20px, 3vw, 36px);
     }
