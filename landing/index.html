@@ -333,16 +333,13 @@
     .cards-table-fade{
       width: 100%;
       height: clamp(96px, 12vw, 168px);
-      background:
-        linear-gradient(180deg,
-          #F5ECE4 0%,
-          rgba(245,236,228,0.92) 16%,
-          rgba(245,236,228,0.68) 36%,
-          rgba(245,236,228,0.38) 58%,
-          rgba(245,236,228,0.14) 80%,
-          rgba(245,236,228,0) 100%),
-        url("../landing-assets/bg-cards.jpg") center top / cover no-repeat,
-        #0b2e1f;
+      background: linear-gradient(180deg,
+        #F5ECE4 0%,
+        rgba(245,236,228,0.92) 16%,
+        rgba(245,236,228,0.66) 38%,
+        rgba(245,236,228,0.34) 60%,
+        rgba(245,236,228,0.12) 82%,
+        #08442a 100%);
       pointer-events: none;
     }
     .bg-solution-img{
@@ -610,7 +607,7 @@
   .choose-section {
     position: relative;
     width: 100%;
-    background: #0b2e1f;
+    background: #08442a;
     color: #050507;
     padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -643,7 +640,8 @@
     padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 40px) 0;
     background:
       linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-      url("../landing-assets/bg-cards.jpg") center top / cover no-repeat;
+      url("../landing-assets/bg-cards.jpg") center top / contain no-repeat,
+      #08442a;
   }
   .me-deck {
     width: 100%;
@@ -756,7 +754,8 @@
       padding: clamp(40px, 5vw, 64px) 0;
       background:
         linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-        url("../landing-assets/bg-cards.jpg") center top / cover no-repeat;
+        url("../landing-assets/bg-cards.jpg") center top / contain no-repeat,
+        #08442a;
     }
     .choose-stage {
       height: auto;
