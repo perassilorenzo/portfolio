@@ -31,8 +31,8 @@
       --fs-xs: 11.11px;
 
       /* Layout editoriale */
-      --col-narrow: 600px; /* testo/paragrafi */
-      --col-wide: 920px;   /* immagini, diagrammi, tabelle/confronti, calendario */
+      --col-narrow: 640px; /* testo/paragrafi */
+      --col-wide: 820px;   /* immagini, diagrammi, tabelle/confronti, calendario */
       --side-pad: clamp(24px, 10vw, 160px); /* molto spazio ai lati */
     }
     *,*::before,*::after{box-sizing:border-box}
@@ -270,13 +270,13 @@
     /* Utilità colonne */
     .narrow-col {
       width: 100%;
-      max-width: 720px;
+      max-width: var(--col-narrow);
       margin: 0 auto;
       padding-inline: 24px;
     }
     .wide-col {
       width: 100%;
-      max-width: 800px;
+      max-width: var(--col-wide);
       margin: 0 auto;
       padding-inline: 24px;
     }
@@ -344,7 +344,56 @@
       box-shadow: none;
     }
 
+    /* ===== Sezione: Perché fai contenuti sui social? ===== */
+    .social-section{
+      width: 100%;
+      background-color: #292929; /* full-bleed Jet */
+      color: var(--text);
+      padding: clamp(64px, 8vw, 112px) 0;
+      text-align: center;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .social-inner{
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+    }
+    .social-title{
+      margin: 0;
+      font-size: clamp(28px, 4.2vw, var(--fs-h2));
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .social-section p{
+      margin: 0;
+      font-size: var(--fs-p);
+      line-height: 1.75;
+      font-weight: 400;
+      color: #F5ECE4;
+    }
+    .social-copy{
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 24px;
+    }
+    .social-section .social-visual img{
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 40px auto;
+      border-radius: 8px;
+    }
+    .social-section .social-closing{
+      margin-top: 8px;
+    }
+
     @media (max-width: 640px) {
+      .social-inner{ gap: 24px; }
+      .social-copy{ gap: 20px; margin-top: 20px; }
+      .social-section .social-visual img{ margin: 28px auto; }
       .diff-row {
         grid-template-columns: 1fr;
         gap: clamp(24px, 5vw, 40px);
@@ -432,13 +481,40 @@
       <!-- Immagine a destra -->
       <div class="diff-visual">
         <img
-          src="../landing-assets/landing-completa.webp"
+          src="../landing-assets/landing.webp"
           alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
           loading="lazy"
           width="864"
           height="1152"
         />
       </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="social-section" id="s-social">
+    <div class="social-inner">
+      <div class="narrow-col">
+        <h2 class="social-title">Perché fai <u class="underline-clean">contenuti sui social</u>?</h2>
+
+        <div class="social-copy">
+          <p>Probabilmente per attirare persone interessate ai tuoi prodotti o servizi.</p>
+          <p>Ma cosa succede dopo che qualcuno vede <u class="underline-clean">un tuo video</u>, si interessa alla tua offerta e decide di saperne di più?</p>
+        </div>
+      </div>
+
+      <div class="wide-col social-visual">
+        <img
+          src="../landing-assets/landing-buona-brutta.webp"
+          alt="Traffico Ads: confronto tra sito web tradizionale e landing page dedicata"
+          loading="lazy"
+          width="1344"
+          height="756"
+        />
+      </div>
+
+      <div class="narrow-col social-closing">
+        <p><span class="accent-bold">Dove</span> lo mandi? <span class="accent-bold">Cosa</span> trova? E soprattutto, <u class="underline-clean">qual è il prossimo passo che dovrebbe compiere</u>?</p>
       </div>
     </div>
   </section>
