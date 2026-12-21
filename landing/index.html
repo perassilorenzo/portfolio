@@ -219,47 +219,45 @@
     .editorial-section {
       background: transparent; /* nessuno sfondo */
       color: var(--text);
-      padding: clamp(48px, 7vw, 88px) var(--side-pad);
+      padding: clamp(40px, 6vw, 72px) 0; /* niente padding laterale: spazio dato dai terzi */
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
     /* Colonna centrale stretta per copy */
     .narrow-col {
-      width: 100%;
+      width: min(92vw, 600px);
       max-width: var(--col-narrow);
       margin: 0 auto;
     }
 
     /* Colonna larga per immagini/diagrammi/tabelle-confronti/calendario */
     .wide-col {
-      width: 100%;
+      width: min(92vw, 920px);
       max-width: var(--col-wide);
       margin: 0 auto;
     }
 
-    /* Confronto: testo a sinistra, immagine a destra - piccolo e molto spazio ai lati */
+    /* Schermo diviso in 3: centro = contenuto, lati = vuoti uguali */
     .diff-row {
-      width: 100%;
-      max-width: 760px; /* stretto rispetto alla pagina = tanto spazio ai lati */
+      width: min(92vw, 33.333vw); /* terzo centrale, lati vuoti uguali */
       margin: 0 auto;
       display: flex;
       flex-direction: row;
       align-items: center;
-      justify-content: space-between;
-      gap: clamp(20px, 4vw, 48px);
+      justify-content: center;
+      gap: clamp(14px, 1.8vw, 28px);
     }
 
     .diff-copy {
-      flex: 1 1 320px;
+      flex: 1 1 0;
       min-width: 0;
-      max-width: 420px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 14px;
     }
 
     .diff-copy p {
-      font-size: var(--fs-p); /* 16px, più piccolo */
+      font-size: var(--fs-small); /* 13.33px, più piccolo */
       line-height: 1.7;
       font-weight: 400;
       color: #F5ECE4;
@@ -288,8 +286,8 @@
     }
 
     .diff-visual {
-      flex: 0 0 auto;
-      width: min(280px, 38vw);
+      flex: 0 0 42%;
+      min-width: 0;
       display: flex;
       justify-content: center;
       align-items: center;
@@ -297,7 +295,7 @@
 
     .diff-visual img {
       width: 100%;
-      max-width: 280px; /* più piccolo */
+      max-width: 220px; /* piccolo */
       height: auto;
       display: block;
       background: transparent;
@@ -306,15 +304,21 @@
       box-shadow: none;
     }
 
-    @media (max-width: 760px) {
+    @media (max-width: 900px) {
       .diff-row {
+        width: min(92vw, 560px);
+      }
+    }
+
+    @media (max-width: 700px) {
+      .diff-row {
+        width: min(92vw, 420px);
         flex-direction: column;
         align-items: flex-start;
-        max-width: 520px;
       }
       .diff-visual {
         width: 100%;
-        max-width: 260px;
+        max-width: 200px;
         align-self: center;
       }
     }
@@ -386,7 +390,7 @@
       <!-- Immagine a destra -->
       <div class="diff-visual">
         <img
-          src="../landing-assets/landing.png"
+          src="../landing-assets/landing.webp"
           alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
           loading="lazy"
           width="2000"
