@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="hero.css?v=2" />
+  <link rel="stylesheet" href="hero.css?v=3" />
   <style>
     :root {
       --bg:#050507;
@@ -23,6 +23,7 @@
       /* Shared type scale: display, headings, body, labels */
       --font-sans:Inter,system-ui,-apple-system,sans-serif;
       --fs-display:clamp(2.5rem,5.6vw,4.5rem);
+      --fs-display-wide:clamp(2.5rem,11.5vw,10rem);
       --fs-h1:clamp(2rem,4.4vw,3.5rem);
       --fs-h2:clamp(1.75rem,3.2vw,2.5rem);
       --fs-h3:clamp(1.375rem,2.2vw,1.75rem);
@@ -361,33 +362,36 @@
       line-height: 1.2;
     }
     .bg-solution-kicker{
-      font-size: var(--fs-caption);
+      font-size: clamp(.875rem,1.5vw,1.25rem);
       font-weight: 400;
       letter-spacing: 0.06em;
     }
     .bg-solution-title{
       margin: 0;
       font-family: Inter, system-ui, -apple-system, sans-serif;
-      font-weight: 900;
-      font-size: var(--fs-display);
-      line-height: 1.02;
-      letter-spacing: -0.045em;
+      font-weight: 700;
+      font-size: var(--fs-display-wide);
+      line-height: .96;
+      letter-spacing: -.055em;
+      white-space: nowrap;
       text-transform: uppercase;
       color: #FF7A1A;
-      background: linear-gradient(180deg, #FFD08A 0%, #FF8A2B 32%, #FC6A0A 62%, #D84000 100%);
+      background: linear-gradient(180deg, #FFE4B0 0%, #FF9A3D 28%, #FC6A0A 60%, #D84000 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
       filter:
-        drop-shadow(0 0 6px rgba(252, 106, 10, 0.35))
-        drop-shadow(0 0 18px rgba(231, 69, 4, 0.2));
+        drop-shadow(0 0 8px rgba(255, 138, 43, 0.6))
+        drop-shadow(0 0 22px rgba(252, 106, 10, 0.5))
+        drop-shadow(0 0 48px rgba(231, 69, 4, 0.32));
     }
     .bg-solution-note{
-      font-size: var(--fs-micro);
+      font-size: var(--fs-caption);
       font-weight: 400;
       color: #cfc8c0;
       letter-spacing: 0.02em;
     }
+    @media(max-width:600px){.bg-solution-title{font-size:clamp(2rem,11vw,4rem)}}
 
     /* ===== Sezione: spiegazione sotto bg-solution (sfondo chiaro) ===== */
     .light-section{
@@ -725,15 +729,15 @@
   }
   .mc-content h3 {
     margin: 0;
-    font-size: clamp(15px, 1.35vw, 18px);
-    font-weight: 700;
-    line-height: 1.2;
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: var(--lh-heading);
     color: #050507;
   }
   .mc-content p {
     margin: 0;
-    font-size: clamp(11.5px, 1vw, 13px);
-    line-height: 1.45;
+    font-size: var(--fs-caption);
+    line-height: 1.5;
     color: rgba(5, 5, 7, 0.64);
   }
   .mc-watermark {
