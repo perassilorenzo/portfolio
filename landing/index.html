@@ -329,11 +329,14 @@
       background-color: #050507;
       overflow: hidden;
     }
-    /* Sfumatura bianca SOTTO l'immagine: stacca la fascia dalla sezione chiara delle carte */
-    .bg-solution-fade{
+    /* Sfumatura bianca tra le carte di credito e il tavolo verde sotto */
+    .cards-table-fade{
       width: 100%;
-      height: clamp(64px, 8vw, 112px);
-      background: linear-gradient(180deg, #4c4c4c 0%, #F5ECE4 100%);
+      height: clamp(72px, 9vw, 120px);
+      background:
+        linear-gradient(180deg, #F5ECE4 0%, rgba(245,236,228,0.7) 30%, rgba(245,236,228,0) 100%),
+        url("../landing-assets/bg-cards.jpg") center top / cover no-repeat,
+        #0b2e1f;
       pointer-events: none;
     }
     .bg-solution-img{
@@ -402,7 +405,7 @@
     z-index: 2; /* le ombre delle card restano sopra la sezione successiva */
     background-color: #F5ECE4; /* sezione bianca */
     color: #050507;
-    padding: clamp(32px, 4vw, 56px) var(--side-pad, 24px) clamp(88px, 10vw, 136px);
+    padding: clamp(56px, 7vw, 96px) var(--side-pad, 24px) clamp(88px, 10vw, 136px);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow: visible;
   }
@@ -633,7 +636,7 @@
     padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 40px) 0;
     background:
       linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-      url("../landing-assets/bg-cards.jpg") center / cover no-repeat;
+      url("../landing-assets/bg-cards.jpg") center top / cover no-repeat;
   }
   .me-deck {
     width: 100%;
@@ -746,7 +749,7 @@
       padding: clamp(40px, 5vw, 64px) 0;
       background:
         linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-        url("../landing-assets/bg-cards.jpg") center / cover no-repeat;
+        url("../landing-assets/bg-cards.jpg") center top / cover no-repeat;
     }
     .choose-stage {
       height: auto;
@@ -892,7 +895,6 @@
       <p class="bg-solution-note">(sotto ti spiego)</p>
     </div>
   </div>
-  <div class="bg-solution-fade" aria-hidden="true"></div>
 
   <section class="why-3d-section" id="s-perche">
     <div class="narrow-col">
@@ -966,6 +968,7 @@
     </div>
   </section>
 
+  <div class="cards-table-fade" aria-hidden="true"></div>
 
   <section class="choose-section" id="s-scegli">
     <div class="choose-stage" id="chooseStage">
