@@ -11,7 +11,7 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23050507'/%3E%3Ctext y='.86em' x='.12em' font-size='72' font-family='Arial Black,Arial,sans-serif' fill='%23FC6A0A'%3EPL%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="hero.css?v=2" />
   <style>
     :root {
@@ -296,10 +296,10 @@
     .stat-ring-core{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:72%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 50% 44%,#222220 0%,#151514 75%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.035)}
     .stat-count-wrap{display:flex;align-items:baseline;gap:4px;font-family:Inter,system-ui,sans-serif;font-size:clamp(57px,8vw,76px);font-weight:700;line-height:.95;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#fff}
     .stat-count-wrap small{font-size:.46em;letter-spacing:-.04em}
-    .stat-ring-label{margin-top:8px;color:#FC6A0A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
+    .stat-ring-label{margin-top:8px;color:#FC6A0A;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
     .stat-copy-title{margin:0 0 12px;font-size:clamp(23px,3.2vw,31px);font-weight:600;line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
     .stat-copy-body{margin:0;color:#c6c1ba;font-size:14px;line-height:1.65}
-    .stat-comparison{display:flex;align-items:center;gap:10px;margin:19px 0 0;color:#a6a19a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em}
+    .stat-comparison{display:flex;align-items:center;gap:10px;margin:19px 0 0;color:#a6a19a;font-family:Inter,system-ui,-apple-system,sans-serif;font-size:11px;letter-spacing:.02em}
     .stat-comparison strong{color:#F5ECE4;font-size:13px;font-weight:600}
     .stat-comparison .stat-comparison-accent{color:#FC6A0A}
     .stat-source{margin:20px 0 0;color:#89847e;font-size:11px;line-height:1.5}
@@ -360,7 +360,8 @@
     }
     .bg-solution-title{
       margin: 0;
-      font-family: Oswald, Impact, "Arial Black", sans-serif;
+      font-family: Inter, system-ui, -apple-system, sans-serif;
+      font-weight: 700;
       font-size: clamp(34px, 7.4vw, 112px);
       line-height: 0.95;
       letter-spacing: -0.02em;
@@ -545,7 +546,7 @@
   }
 
   .bc-num {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-family: Inter, system-ui, -apple-system, sans-serif;
     font-size: 12px;
     letter-spacing: 0.1em;
     color: rgba(245, 236, 228, 0.45);
@@ -582,23 +583,24 @@
   }
 
 
-  /* ===== Sezione: Perché dovresti scegliere me? (carte da gioco allo scroll) ===== */
+  /* ===== Sezione: Perché dovresti scegliere me? (carte da gioco sul tavolo verde) ===== */
   .choose-section {
     position: relative;
     width: 100%;
-    background: #F5ECE4;
+    background: #0b2e1f;
     color: #050507;
-    padding: clamp(40px, 5vw, 64px) 0 0;
+    padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow: visible; /* le ombre delle carte non vengono tagliate */
   }
   .choose-title {
-    margin: 0 0 clamp(12px, 1.6vw, 18px);
+    margin: 0 0 clamp(10px, 1.4vw, 16px);
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 500;
     line-height: 1.2;
     text-align: center;
-    color: #050507;
+    color: #F5ECE4;
+    text-shadow: 0 2px 24px rgba(5, 5, 7, 0.55);
   }
   .choose-title .underline-clean {
     background-size: 22px 7px;
@@ -612,9 +614,13 @@
     top: 0;
     height: 100vh;
     display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
     padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 40px) 0;
+    background:
+      linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
+      url("../landing-assets/bg-cards.jpg") center / cover no-repeat;
   }
   .me-deck {
     width: 100%;
@@ -623,6 +629,7 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: clamp(12px, 1.8vw, 22px);
     perspective: 1500px;
+    flex: 0 0 auto;
   }
   .me-card {
     position: relative;
@@ -630,10 +637,11 @@
     max-width: 250px;
     justify-self: center;
     aspect-ratio: 2.5 / 3.5; /* proporzioni carta da gioco */
+    -webkit-transform-style: preserve-3d;
     transform-style: preserve-3d;
   }
   .me-deck--ready .me-card {
-    will-change: transform, opacity;
+    will-change: transform;
   }
   .mc-face {
     position: absolute;
@@ -641,12 +649,11 @@
     border-radius: 14px;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
-    box-shadow: 0 18px 40px rgba(5, 5, 7, 0.22);
+    box-shadow: 0 18px 40px rgba(5, 5, 7, 0.35);
   }
   /* Fronte: carta da gioco chiara, pulita */
   .mc-front {
     overflow: hidden;
-    transform: translateZ(0.6px);
     background: #FFFDF9;
     border: 1px solid rgba(5, 5, 7, 0.12);
     color: #050507;
@@ -712,7 +719,7 @@
   }
   /* Retro: illustrazione carta da gioco */
   .mc-back {
-    transform: rotateY(180deg) translateZ(0.6px);
+    transform: rotateY(180deg);
     background-color: #FFFDF9;
     background-image: url("../landing-assets/card-hide.jpg");
     background-position: center;
@@ -723,7 +730,10 @@
 
   @media (max-width: 900px) {
     .choose-section {
-      padding-bottom: clamp(40px, 8vw, 64px);
+      padding: clamp(40px, 5vw, 64px) 0;
+      background:
+        linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
+        url("../landing-assets/bg-cards.jpg") center / cover no-repeat;
     }
     .choose-stage {
       height: auto;
@@ -732,6 +742,7 @@
       position: static;
       height: auto;
       padding: 0 24px;
+      background: none;
     }
     .choose-title {
       margin-bottom: clamp(16px, 3vw, 24px);
@@ -943,15 +954,14 @@
 
 
   <section class="choose-section" id="s-scegli">
-    <div class="narrow-col">
-      <h2 class="choose-title">
-        Perché dovresti scegliere <span class="accent-bold">me</span> per questo
-        <u class="underline-clean">IMPORTANTISSIMO</u> compito?
-      </h2>
-    </div>
-
     <div class="choose-stage" id="chooseStage">
       <div class="choose-sticky">
+        <div class="narrow-col">
+          <h2 class="choose-title">
+            Perché dovresti scegliere <span class="accent-bold">me</span> per questo
+            <u class="underline-clean">IMPORTANTISSIMO</u> compito?
+          </h2>
+        </div>
         <div class="me-deck" id="meDeck">
 
           <article class="me-card">
@@ -1063,7 +1073,7 @@
       let rafId = 0;
 
       const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-      const ease = (t) => 1 - Math.pow(1 - t, 3);
+      const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
       const easeIn = (t) => t * t * t;
 
       function reset() {
@@ -1082,18 +1092,19 @@
         const travel = rect.height - window.innerHeight;
         const p = clamp(-rect.top / Math.max(1, travel), 0, 1);
         const n = cards.length;
-        const stagger = 0.13;
-        const dur = 0.28;
-        const exitStart = 0.66;
-        const exitStagger = 0.055;
-        const exitDur = 0.21;
+        const flipStart = 0.05;
+        const stagger = 0.10;
+        const dur = 0.26;
+        const exitStart = 0.72;
+        const exitStagger = 0.045;
+        const exitDur = 0.17;
 
         cards.forEach((card, i) => {
           const o = offsets[i] || { dx: 0, dy: 0 };
           const dir = i % 2 === 0 ? -1 : 1;
 
           // Fase 1: uscita dal mazzo e girata
-          const t = clamp((p - i * stagger) / dur, 0, 1);
+          const t = clamp((p - flipStart - i * stagger) / dur, 0, 1);
           const e = ease(t);
           const rest = 1 - e;
           const tx = o.dx * rest;
