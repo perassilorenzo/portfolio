@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="hero.css?v=10" />
+  <link rel="stylesheet" href="hero.css?v=11" />
   <style>
     :root {
       --bg:#050507;
@@ -1034,6 +1034,88 @@
   }
   .results-copy p + p { margin-top: 24px; }
 
+  /* Grafico: percorso dei visitatori, passaggio per passaggio */
+  .funnel {
+    max-width: 1180px;
+    margin: clamp(64px, 8vw, 104px) auto 0;
+    padding: 0 24px;
+  }
+  .funnel-hint {
+    margin-top: 8px;
+    color: #c6c1ba;
+    font-size: var(--fs-small);
+  }
+  .funnel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+    align-items: center;
+    gap: clamp(32px, 6vw, 88px);
+    margin-top: 32px;
+  }
+  .funnel-steps { list-style: none; }
+  .funnel-step {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: baseline;
+    gap: 10px 16px;
+    width: 100%;
+    padding: 14px 0;
+    border: 0;
+    background: none;
+    color: #c6c1ba;
+    font: inherit;
+    font-size: var(--fs-small);
+    line-height: 1.3;
+    text-align: left;
+    cursor: pointer;
+  }
+  .funnel-value {
+    color: #F5ECE4;
+    font-size: var(--fs-h4);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .funnel-track {
+    grid-column: 1 / -1;
+    height: 16px;
+    border-radius: 0 4px 4px 0;
+    background: rgba(245, 236, 228, .08);
+  }
+  .funnel-bar {
+    display: block;
+    width: calc(var(--v) * 1%);
+    height: 100%;
+    border-radius: 0 4px 4px 0;
+    background: #8f8880;
+    transition: width 1.1s cubic-bezier(.16,1,.3,1), background-color .2s ease;
+  }
+  .funnel--wait .funnel-bar { width: 0; }
+  .funnel-step:hover { color: #F5ECE4; }
+  .funnel-step:hover .funnel-bar { background: #b5ada3; }
+  .funnel-step[aria-pressed="true"] { color: #F5ECE4; font-weight: 600; }
+  .funnel-step[aria-pressed="true"] .funnel-bar { background: #FC6A0A; }
+  .funnel-step:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  .funnel-detail { min-height: 11.5rem; }
+  .funnel-detail-title {
+    margin-bottom: 12px;
+    font-size: var(--fs-h3);
+    font-weight: 600;
+    line-height: var(--lh-heading);
+    letter-spacing: -.025em;
+    text-wrap: balance;
+  }
+  .funnel-note {
+    margin-top: 28px;
+    color: #a6a19a;
+    font-size: var(--fs-caption);
+  }
+  @media (max-width: 900px) {
+    .funnel-layout { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .funnel-bar { transition: none; }
+  }
+
   /* Ticket verticale: due metà con gli incavi sulla linea di strappo */
   .ticket {
     --notch: 16px;
@@ -1180,6 +1262,254 @@
     .price-title { font-size: clamp(2.25rem, 11vw, 3.125rem); }
   }
 
+  /* ===== Schema sito / landing (misure in unità dell'immagine originale) ===== */
+  .diff-visual { container-type: inline-size; }
+  .sitemap {
+    --u: calc(100cqw / 720);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: calc(var(--u) * 20);
+    width: 100%;
+    padding: calc(var(--u) * 24) 0 calc(var(--u) * 40);
+    list-style: none;
+  }
+  .win {
+    position: relative;
+    width: calc(var(--u) * 298);
+    transition: opacity .35s ease, transform .5s cubic-bezier(.16,1,.3,1);
+  }
+  .win-frame {
+    position: relative;
+    display: block;
+    height: calc(var(--u) * 155);
+    overflow: hidden;
+    border: 1px solid #55524e;
+    border-radius: calc(var(--u) * 11);
+    background: #212121;
+    text-decoration: none;
+    transition: border-color .3s ease, box-shadow .4s ease;
+  }
+  .win-art { position: absolute; inset: 0; }
+  .win-bar { /* barra con i tre punti e la scheda */
+    position: absolute;
+    inset: 0 0 auto;
+    height: calc(var(--u) * 27);
+    border-bottom: 1px solid #4a4744;
+    color: #6b6763;
+    background:
+      radial-gradient(circle at calc(var(--u) * 15) 50%, currentColor calc(var(--u) * 4), transparent calc(var(--u) * 4.6)),
+      radial-gradient(circle at calc(var(--u) * 27.5) 50%, currentColor calc(var(--u) * 4), transparent calc(var(--u) * 4.6)),
+      radial-gradient(circle at calc(var(--u) * 40) 50%, currentColor calc(var(--u) * 4), transparent calc(var(--u) * 4.6));
+  }
+  .win-bar::after {
+    content: "";
+    position: absolute;
+    top: calc(var(--u) * 5);
+    left: calc(var(--u) * 54);
+    width: calc(var(--u) * 33);
+    height: calc(var(--u) * 17);
+    border: 1px solid #5c5955;
+    border-radius: calc(var(--u) * 4);
+    background: #333;
+  }
+  .win-strip {
+    position: absolute;
+    top: calc(var(--u) * 27);
+    left: 0;
+    right: 0;
+    height: calc(var(--u) * 28);
+    border-bottom: 1px solid #3b3937;
+    background: linear-gradient(#333 calc(var(--u) * 10), #212121 0);
+  }
+  .wb {
+    position: absolute;
+    top: calc(var(--u) * var(--y));
+    left: calc(var(--u) * var(--x));
+    width: calc(var(--u) * var(--w));
+    height: calc(var(--u) * var(--h));
+    border-radius: calc(var(--u) * 5);
+    background: #474543;
+    transition: background-color .3s ease;
+  }
+  .wb--box { border: 1px solid #494745; background: #2e2e2e; }
+  .wb--field { background: #1a1a1a; }
+  .wb-text {
+    position: absolute;
+    top: calc(var(--u) * var(--y));
+    left: calc(var(--u) * var(--x));
+    color: #514e4b;
+    font: 700 calc(var(--u) * 14)/1.15 Georgia, serif;
+    white-space: nowrap;
+  }
+  .win-name {
+    position: absolute;
+    top: 58.5%;
+    left: 50%;
+    padding: calc(var(--u) * 9) calc(var(--u) * 18);
+    border: 1px solid #66625e;
+    border-radius: calc(var(--u) * 12);
+    background: #212121;
+    color: #F5ECE4;
+    font-size: calc(var(--u) * 23);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -.02em;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+    transition: transform .4s cubic-bezier(.16,1,.3,1), background-color .3s ease;
+  }
+  .win-tag {
+    --gap: 45;
+    position: absolute;
+    top: 58.5%;
+    padding: calc(var(--u) * 8) calc(var(--u) * 11);
+    border: 1px solid #55524e;
+    border-radius: calc(var(--u) * 7);
+    background: #212121;
+    color: #F5ECE4;
+    font-size: calc(var(--u) * 14.5);
+    line-height: 1.3;
+    white-space: nowrap;
+    transform: translateY(-50%);
+    transition: translate .4s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+  }
+  .win--right .win-tag { left: calc(100% + var(--u) * var(--gap)); }
+  .win--left .win-tag { right: calc(100% + var(--u) * var(--gap)); }
+  .win-tag::before { /* linea */
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(var(--u) * 36);
+    border-top: 1px solid #8f8880;
+  }
+  .win-tag::after { /* punta */
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(var(--u) * 7);
+    height: calc(var(--u) * 7);
+    border: solid #8f8880;
+    border-width: 1px 1px 0 0;
+  }
+  .win--right .win-tag::before { right: calc(100% + var(--u) * 9); }
+  .win--right .win-tag::after { right: calc(100% + var(--u) * 9); transform: translateY(-50%) rotate(45deg); }
+  .win--left .win-tag::before { left: calc(100% + var(--u) * 9); }
+  .win--left .win-tag::after { left: calc(100% + var(--u) * 9); transform: translateY(-50%) rotate(-135deg); }
+  .win:not(.win--landing)::after { /* pallino sul bordo della finestra */
+    content: "";
+    position: absolute;
+    top: 58.5%;
+    width: calc(var(--u) * 10);
+    height: calc(var(--u) * 10);
+    border: 1px solid #8f8880;
+    border-radius: 50%;
+    background: #212121;
+    transform: translate(-50%, -50%);
+  }
+  .win--right::after { left: 100%; }
+  .win--left::after { left: 0; }
+
+  .win--landing { width: calc(var(--u) * 378); margin-top: calc(var(--u) * 22); }
+  .win--landing .win-frame {
+    height: calc(var(--u) * 190);
+    border: 2px solid #FC6A0A;
+    box-shadow: 0 0 0 4px rgba(252,106,10,.28), 0 0 34px rgba(252,106,10,.42);
+  }
+  .win--landing .win-bar { border-color: #FC6A0A; color: #FC6A0A; }
+  .win--landing .win-bar::after { border-color: #FC6A0A; background: #5b2f17; }
+  .win--landing .win-strip { height: calc(var(--u) * 36); background: linear-gradient(#333 calc(var(--u) * 15), #212121 0); }
+  .win--landing .win-name {
+    border-color: #ff9a57;
+    background: #FC6A0A;
+    color: #050507;
+    font-size: calc(var(--u) * 30);
+    font-weight: 700;
+    box-shadow: 0 0 26px rgba(252,106,10,.45);
+  }
+  .win--landing .win-frame:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 8px; }
+
+  /* Interazione */
+  @media (hover: hover) {
+    .sitemap:has(.win:hover) .win:not(:hover) { opacity: .4; }
+    .win:not(.win--landing):hover .win-frame { border-color: #a39c93; }
+    .win:not(.win--landing):hover .wb--link { background: #F5ECE4; }
+    .win:not(.win--landing):hover .win-tag { border-color: #a39c93; }
+    .win--right:hover .win-tag { translate: calc(var(--u) * 8) 0; }
+    .win--left:hover .win-tag { translate: calc(var(--u) * -8) 0; }
+    .win--landing:hover .win-frame { box-shadow: 0 0 0 6px rgba(252,106,10,.34), 0 0 70px rgba(252,106,10,.62); }
+    .win--landing:hover .win-name { background: #FF8A3D; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .win:hover { transform: scale(1.03); }
+    .win--landing:hover { transform: scale(1.05); }
+    .win--landing:hover .win-name { transform: translate(-50%, -50%) scale(1.06); }
+    .sitemap:has(.win--landing:hover) .win:not(.win--landing) { transform: scale(.94); }
+    .sitemap--wait .win { opacity: 0; transform: translateY(26px); }
+    .sitemap--in .win { transition-delay: calc(var(--i, 0) * 110ms); }
+  }
+  /* Schermi stretti: finestre più grandi, etichette agganciate sotto */
+  @container (max-width: 520px) {
+    .sitemap { --u: calc(100cqw / 400); gap: calc(var(--u) * 30); }
+    .win-tag { top: 100%; }
+    .win--right .win-tag { left: auto; right: calc(var(--u) * -28); }
+    .win--left .win-tag { right: auto; left: calc(var(--u) * -28); }
+    .win-tag::before,
+    .win-tag::after,
+    .win:not(.win--landing)::after { display: none; }
+  }
+
+  /* ===== Schema traffico ads: sito tradizionale / landing ===== */
+  .flows {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 7vw, 96px);
+    max-width: 1000px;
+    margin: 28px auto;
+  }
+  .flow {
+    --line: #66727f;
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    font-family: var(--font-sans);
+    text-anchor: middle;
+  }
+  .flow--good { --line: #FC6A0A; }
+  .flow-label { fill: #c6c1ba; font-size: 19px; font-weight: 600; }
+  .flow-line { fill: none; stroke: var(--line); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .flow-dot { fill: #F5ECE4; }
+  .flow--good .flow-dot { fill: #FFC46B; }
+  .flow-ad rect { fill: #36414d; stroke: #66727f; stroke-width: 2; }
+  .flow-ad text { fill: #d5d9dd; font-size: 17px; font-weight: 700; }
+  .flow-icon { fill: none; stroke: #c3c9cf; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .flow-ad .flow-icon { stroke-width: 2.6; }
+  .flow-card > rect { fill: #36414d; stroke: #66727f; stroke-width: 2.5; }
+  .flow-title { fill: #fff; font-size: 24px; font-weight: 600; letter-spacing: -.02em; }
+  .flow-sub { fill: #c3c9cf; font-size: 17px; }
+  .flow-result { fill: #ff8a80; font-size: 18px; font-weight: 600; }
+  .flow-mark circle { fill: #e5484d; }
+  .flow-mark path { fill: none; stroke: #050507; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+  .flow--good .flow-ad rect { fill: #FC6A0A; stroke: #ff9a57; }
+  .flow--good .flow-ad text { fill: #050507; }
+  .flow--good .flow-ad .flow-icon { stroke: #050507; }
+  .flow--good .flow-ad,
+  .flow--good .flow-card > rect { filter: drop-shadow(0 0 12px rgba(252,106,10,.5)); }
+  .flow--good .flow-card > rect { fill: #1d1b1a; stroke: #FC6A0A; }
+  .flow--good .flow-card .flow-icon { stroke: #FFE7D3; }
+  .flow--good .flow-sub { fill: #ff9a57; }
+  .flow--good .flow-result { fill: #5fd99a; }
+  .flow--good .flow-mark circle { fill: #3ecf8e; }
+  @media (prefers-reduced-motion: no-preference) {
+    .flows--run .flow--good .flow-mark { animation: flow-pop 1s ease-in-out infinite; }
+  }
+  @keyframes flow-pop { 0%, 100% { transform: scale(1); } 45% { transform: scale(1.14); } }
+  @media (prefers-reduced-motion: reduce) { .flow-dot { display: none; } }
+  @media (max-width: 700px) {
+    .flows { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 420px; }
+  }
+
   </style>
 </head>
 <body>
@@ -1219,15 +1549,44 @@
         </p>
       </div>
 
-      <!-- Immagine a destra -->
+      <!-- Schema a destra: ex landing.webp, ricostruito in HTML -->
       <div class="diff-visual">
-        <img
-          src="../landing-assets/landing.webp"
-          alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
-          loading="lazy"
-          width="864"
-          height="1152"
-        />
+        <ul class="sitemap" id="sitemap" aria-label="Pagine di un sito web tradizionale e, in evidenza, una landing page">
+          <li class="win win--right">
+            <div class="win-frame">
+              <span class="win-art" aria-hidden="true"><i class="win-bar"></i><i class="win-strip"></i><i class="wb wb--link" style="--x:15;--y:43;--w:5;--h:5"></i><i class="wb wb--link" style="--x:24;--y:43;--w:27;--h:5"></i><i class="wb wb--link" style="--x:114;--y:43;--w:10;--h:5"></i><i class="wb wb--link" style="--x:131;--y:43;--w:24;--h:5"></i><i class="wb wb--link" style="--x:163;--y:43;--w:19;--h:5"></i><i class="wb wb--link" style="--x:188;--y:43;--w:15;--h:5"></i><i class="wb wb--link" style="--x:268;--y:43;--w:6;--h:6"></i><i class="wb wb--link" style="--x:279;--y:43;--w:6;--h:6"></i><i class="wb wb--box" style="--x:14;--y:125;--w:270;--h:60"></i></span>
+              <span class="win-name">Pagina chi siamo</span>
+            </div>
+            <span class="win-tag">decorativa / pratica</span>
+          </li>
+          <li class="win win--left">
+            <div class="win-frame">
+              <span class="win-art" aria-hidden="true"><i class="win-bar"></i><i class="win-strip"></i><i class="wb wb--link" style="--x:15;--y:43;--w:5;--h:5"></i><i class="wb wb--link" style="--x:24;--y:43;--w:27;--h:5"></i><i class="wb wb--link" style="--x:114;--y:43;--w:10;--h:5"></i><i class="wb wb--link" style="--x:131;--y:43;--w:24;--h:5"></i><i class="wb wb--link" style="--x:163;--y:43;--w:19;--h:5"></i><i class="wb wb--link" style="--x:188;--y:43;--w:15;--h:5"></i><i class="wb wb--link" style="--x:268;--y:43;--w:6;--h:6"></i><i class="wb wb--link" style="--x:279;--y:43;--w:6;--h:6"></i><b class="wb-text" style="--x:15;--y:82">Caffè torrefatto<br>lentamente dal<br>1987.</b><i class="wb wb--line" style="--x:15;--y:137;--w:98;--h:5"></i><i class="wb wb--line" style="--x:15;--y:145;--w:110;--h:5"></i><i class="wb wb--box" style="--x:154;--y:70;--w:130;--h:120"></i></span>
+              <span class="win-name">Homepage</span>
+            </div>
+            <span class="win-tag">decorativa / pratica</span>
+          </li>
+          <li class="win win--right">
+            <div class="win-frame">
+              <span class="win-art" aria-hidden="true"><i class="win-bar"></i><i class="win-strip"></i><i class="wb wb--link" style="--x:15;--y:43;--w:5;--h:5"></i><i class="wb wb--link" style="--x:24;--y:43;--w:27;--h:5"></i><i class="wb wb--link" style="--x:114;--y:43;--w:10;--h:5"></i><i class="wb wb--link" style="--x:131;--y:43;--w:24;--h:5"></i><i class="wb wb--link" style="--x:163;--y:43;--w:19;--h:5"></i><i class="wb wb--link" style="--x:188;--y:43;--w:15;--h:5"></i><i class="wb wb--link" style="--x:268;--y:43;--w:6;--h:6"></i><i class="wb wb--link" style="--x:279;--y:43;--w:6;--h:6"></i><i class="wb wb--box" style="--x:16;--y:122;--w:127;--h:60"></i><i class="wb wb--field" style="--x:22;--y:134;--w:114;--h:14"></i><i class="wb wb--box" style="--x:154;--y:120;--w:130;--h:60"></i></span>
+              <span class="win-name">Contattaci.</span>
+            </div>
+            <span class="win-tag">decorativa / pratica</span>
+          </li>
+          <li class="win win--left">
+            <div class="win-frame">
+              <span class="win-art" aria-hidden="true"><i class="win-bar"></i><i class="win-strip"></i><i class="wb wb--link" style="--x:15;--y:43;--w:5;--h:5"></i><i class="wb wb--link" style="--x:24;--y:43;--w:27;--h:5"></i><i class="wb wb--link" style="--x:114;--y:43;--w:10;--h:5"></i><i class="wb wb--link" style="--x:131;--y:43;--w:24;--h:5"></i><i class="wb wb--link" style="--x:163;--y:43;--w:19;--h:5"></i><i class="wb wb--link" style="--x:188;--y:43;--w:15;--h:5"></i><i class="wb wb--link" style="--x:268;--y:43;--w:6;--h:6"></i><i class="wb wb--link" style="--x:279;--y:43;--w:6;--h:6"></i><b class="wb-text" style="--x:15;--y:78">Tutti i prodotti</b><i class="wb wb--line" style="--x:15;--y:102;--w:15;--h:10"></i><i class="wb wb--line" style="--x:35;--y:105;--w:15;--h:5"></i><i class="wb wb--line" style="--x:250;--y:105;--w:32;--h:5"></i><i class="wb wb--box" style="--x:16;--y:130;--w:82;--h:60"></i><i class="wb wb--box" style="--x:108;--y:130;--w:82;--h:60"></i><i class="wb wb--box" style="--x:200;--y:130;--w:82;--h:60"></i></span>
+              <span class="win-name">lista prodotti.</span>
+            </div>
+            <span class="win-tag">decorativa / pratica</span>
+          </li>
+          <li class="win win--landing">
+            <a class="win-frame" href="#s-prezzo" aria-label="Landing page: vai alla prenotazione della call">
+              <span class="win-art" aria-hidden="true"><i class="win-bar"></i><i class="win-strip"></i><i class="wb wb--line" style="--x:165;--y:48;--w:47;--h:8"></i><i class="wb wb--line" style="--x:18;--y:82;--w:120;--h:6"></i><i class="wb wb--box" style="--x:18;--y:94;--w:90;--h:57"></i><i class="wb wb--box" style="--x:196;--y:86;--w:162;--h:130"></i><i class="wb wb--line" style="--x:18;--y:163;--w:141;--h:6"></i><i class="wb wb--line" style="--x:18;--y:173;--w:120;--h:6"></i></span>
+              <span class="win-name">landing page.</span>
+            </a>
+          </li>
+        </ul>
       </div>
       </div>
     </div>
@@ -1245,13 +1604,51 @@
       </div>
 
       <div class="wide-col social-visual">
-        <img
-          src="../landing-assets/landing-buona-brutta.webp"
-          alt="Traffico Ads: confronto tra sito web tradizionale e landing page dedicata"
-          loading="lazy"
-          width="1344"
-          height="756"
-        />
+        <!-- Ex landing-buona-brutta.webp, ricostruita in SVG animato -->
+        <div class="flows" id="flows">
+          <svg class="flow flow--bad" viewBox="0 0 462 590" role="img" aria-label="Traffico ads verso un sito web tradizionale: tante distrazioni, visitatori dispersi">
+            <text class="flow-label" x="231" y="26">Traffico ads</text>
+            <path class="flow-line" d="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M223 259L231 268L239 259"/>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M110 330Q40 320 14 268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M350 400Q424 410 448 470"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M110 420Q50 440 20 510"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M350 330Q420 310 446 250"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <g class="flow-ad" transform="translate(16 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(131 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(247 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(362 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-card"><rect x="72" y="272" width="318" height="196" rx="14"/><g class="flow-icon" transform="translate(194 303)"><rect width="74" height="68" rx="6"/><path d="M0 14h74M8 7h1M15 7h1M22 7h1"/><path d="M10 22h18v14H10zM36 24h28M36 30h28M36 36h20M10 44h28M10 51h28M10 58h22M46 46h18v14H46z"/></g><text class="flow-title" x="231" y="410">Sito Web Tradizionale</text><text class="flow-sub" x="231" y="440">Home page / 10+ distrazioni</text></g>
+            <g transform="translate(231 530)"><g class="flow-mark"><circle r="20"/><path d="M-7 -7L7 7M7 -7L-7 7"/></g></g><text class="flow-result" x="231" y="577">Dispersione (3x meno conversioni)</text></svg>
+          <svg class="flow flow--good" viewBox="0 0 462 590" role="img" aria-label="Traffico ads verso una landing page dedicata: unico obiettivo, conversione fino a 3 volte">
+            <text class="flow-label" x="231" y="26">Traffico ads</text>
+            <path class="flow-line" d="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M223 259L231 268L239 259"/>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <g class="flow-ad" transform="translate(16 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(131 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(247 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(362 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-card"><rect x="72" y="272" width="318" height="196" rx="14"/><g class="flow-icon" transform="translate(194 303)"><rect width="74" height="68" rx="6"/><path d="M0 14h74M8 7h1M15 7h1M22 7h1"/><path d="M10 22h54v16H10zM10 46h28M10 53h22M10 60h28M46 46h18v14H46z"/></g><text class="flow-title" x="231" y="410">Landing Page Dedicata</text><text class="flow-sub" x="231" y="440">Unico obiettivo / 100% focus</text></g>
+            <g transform="translate(231 530)"><g class="flow-mark"><circle r="20"/><path d="M-8 0L-2 6L8 -6"/></g></g><text class="flow-result" x="231" y="577">Conversione (fino a 3x di performance)</text></svg>
+        </div>
       </div>
 
       <div class="narrow-col social-closing">
@@ -1534,6 +1931,40 @@
         <p>E una volta pubblicata, possiamo <strong>monitorare i dati</strong> e capire <strong class="underline-clean">dove migliorare</strong>.</p>
       </div>
     </div>
+
+    <figure class="funnel" id="funnel">
+      <h3 class="funnel-title">Dove si fermano le persone?</h3>
+      <p class="funnel-hint">Scegli un passaggio e guarda cosa farei.</p>
+      <div class="funnel-layout">
+        <ol class="funnel-steps">
+          <li><button type="button" class="funnel-step" style="--v:100" aria-pressed="false" data-title="Se se ne vanno subito" data-text="Controllo che la pagina continui il discorso dell’annuncio o del video da cui arrivano.">
+            <span class="funnel-name">Arrivano sulla pagina</span>
+            <span class="funnel-value">100</span>
+            <span class="funnel-track" aria-hidden="true"><span class="funnel-bar"></span></span>
+          </button></li>
+          <li><button type="button" class="funnel-step" style="--v:58" aria-pressed="false" data-title="Se si fermano prima" data-text="Riscrivo il titolo e la parte iniziale: è lì che si decide se restare.">
+            <span class="funnel-name">Scorrono fino all’offerta</span>
+            <span class="funnel-value">58</span>
+            <span class="funnel-track" aria-hidden="true"><span class="funnel-bar"></span></span>
+          </button></li>
+          <li><button type="button" class="funnel-step" style="--v:14" aria-pressed="true" data-title="Se leggono ma non cliccano" data-text="Lavoro sull’offerta, sul testo e sulla posizione del pulsante.">
+            <span class="funnel-name">Cliccano il pulsante</span>
+            <span class="funnel-value">14</span>
+            <span class="funnel-track" aria-hidden="true"><span class="funnel-bar"></span></span>
+          </button></li>
+          <li><button type="button" class="funnel-step" style="--v:5" aria-pressed="false" data-title="Se cliccano ma non finiscono" data-text="Semplifico l’ultimo passaggio: meno campi, meno dubbi.">
+            <span class="funnel-name">Prenotano o comprano</span>
+            <span class="funnel-value">5</span>
+            <span class="funnel-track" aria-hidden="true"><span class="funnel-bar"></span></span>
+          </button></li>
+        </ol>
+        <div class="funnel-detail" aria-live="polite">
+          <p class="funnel-detail-title" id="funnelTitle">Se leggono ma non cliccano</p>
+          <p id="funnelText">Lavoro sull’offerta, sul testo e sulla posizione del pulsante.</p>
+        </div>
+      </div>
+      <figcaption class="funnel-note">Esempio illustrativo su 100 visitatori: non sono dati di un cliente.</figcaption>
+    </figure>
   </section>
 
   <script>
@@ -1712,6 +2143,61 @@
       } else {
         video.controls = true;
       }
+    })();
+  </script>
+  <script>
+    // Schema traffico ads: i punti scorrono solo quando è visibile
+    (() => {
+      const flows = document.getElementById('flows');
+      if (!flows || !('IntersectionObserver' in window)) return;
+      const svgs = [...flows.querySelectorAll('svg')];
+      new IntersectionObserver(([entry]) => {
+        flows.classList.toggle('flows--run', entry.isIntersecting);
+        svgs.forEach((svg) => (entry.isIntersecting ? svg.unpauseAnimations() : svg.pauseAnimations()));
+      }).observe(flows);
+    })();
+  </script>
+  <script>
+    // Schema sito / landing: le finestre entrano una dopo l'altra
+    (() => {
+      const map = document.getElementById('sitemap');
+      if (!map || !('IntersectionObserver' in window)) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      map.querySelectorAll('.win').forEach((win, i) => win.style.setProperty('--i', i));
+      map.classList.add('sitemap--wait');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        map.classList.add('sitemap--in');
+        map.classList.remove('sitemap--wait');
+        setTimeout(() => map.classList.remove('sitemap--in'), 1200); // hover senza ritardi
+      }, { threshold: 0.2 });
+      observer.observe(map);
+    })();
+  </script>
+  <script>
+    // Grafico del percorso: barre animate allo scroll, dettaglio al click
+    (() => {
+      const funnel = document.getElementById('funnel');
+      if (!funnel) return;
+      const steps = [...funnel.querySelectorAll('.funnel-step')];
+      const title = document.getElementById('funnelTitle');
+      const text = document.getElementById('funnelText');
+      steps.forEach((step) => step.addEventListener('click', () => {
+        steps.forEach((el) => el.setAttribute('aria-pressed', String(el === step)));
+        title.textContent = step.dataset.title;
+        text.textContent = step.dataset.text;
+      }));
+
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduced || !('IntersectionObserver' in window)) return;
+      funnel.classList.add('funnel--wait');
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        funnel.classList.remove('funnel--wait');
+        observer.disconnect();
+      }, { threshold: 0.35 });
+      observer.observe(funnel.querySelector('.funnel-steps'));
     })();
   </script>
   <script>

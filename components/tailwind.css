@@ -35,8 +35,16 @@
 }
 
 .lp-horizon-title > span:first-child .lp-horizon-title__line:last-child {
-  color: #fc6a0a;
-  text-shadow: 0 0 10px rgba(252, 106, 10, .16);
+  /* stesso effetto di .bg-solution-title in landing/index.html */
+  width: fit-content;
+  margin-inline: auto;
+  color: #ff7a1a;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FFE7B0 10%, #FFC46B 22%, #FF952F 36%, #FC6A0A 52%, #E74504 68%, #B62F00 84%, #6B1600 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+  filter: drop-shadow(0 0 8px rgba(255, 138, 43, .6)) drop-shadow(0 0 22px rgba(252, 106, 10, .5)) drop-shadow(0 0 48px rgba(231, 69, 4, .32));
 }
 
 .lp-horizon-title__liquid {
