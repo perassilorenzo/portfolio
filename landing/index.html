@@ -849,14 +849,94 @@
     }
   }
 
-  /* ===== Nuova sezione dopo le carte da gioco ===== */
-  .next-section {
+  /* ===== Sezione: obiezioni ===== */
+  .objections-section {
     position: relative;
+    display: flex;
+    align-items: center;
     width: 100%;
     min-height: 100vh;
     padding: clamp(64px, 8vw, 112px) 0;
     background-color: #292929; /* stesso grigio di social/stats */
     color: #F5ECE4;
+  }
+  .objection {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 88px);
+  }
+  .objection + .objection {
+    margin-top: clamp(72px, 9vw, 128px);
+  }
+  .objection-quote {
+    font-size: var(--fs-h1);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+  }
+  .objection-lead {
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .objection-answer p + p {
+    margin-top: 10px;
+  }
+  .objection-answer .objection-step {
+    margin-top: 32px;
+  }
+  .objection-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-top: 10px;
+    list-style: none;
+  }
+  .objection-links a {
+    display: inline-block;
+    padding: 8px 0;
+    color: #F5ECE4;
+    font-size: var(--fs-small);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: #FC6A0A;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 6px;
+    transition: color .2s ease;
+  }
+  .objection-links a:hover {
+    color: #FC6A0A;
+  }
+  .objection-btn {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 16px 30px;
+    border-radius: 10px;
+    background: #FC6A0A;
+    color: #050507;
+    font-size: var(--fs-small);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    transition: background-color .2s ease;
+  }
+  .objection-btn:hover {
+    background: #FF8A3D;
+  }
+  .objection-links a:focus-visible,
+  .objection-btn:focus-visible {
+    outline: 2px solid #F5ECE4;
+    outline-offset: 4px;
+  }
+  @media (max-width: 900px) {
+    .objections-section {
+      min-height: 0;
+    }
+    .objection {
+      grid-template-columns: minmax(0, 1fr);
+    }
   }
 
   </style>
@@ -1120,9 +1200,32 @@
     </div>
   </section>
 
-  <!-- Nuova sezione (sfondo grigio): contenuto da inserire nel container -->
-  <section class="next-section" id="s-prossima">
+  <!-- Obiezioni: per aggiungerne una, duplicare un <article class="objection"> -->
+  <section class="objections-section" id="s-obiezioni">
     <div class="container-wide">
+
+      <article class="objection">
+        <h2 class="objection-quote">“E ma io <span class="accent-bold">non mi fido</span>, non ti conosco…”</h2>
+        <div class="objection-answer">
+          <p class="objection-lead">Certo, è normale essere scettici</p>
+          <p>Per questo puoi cercarmi sui social o guardare per intero il mio sito</p>
+          <ul class="objection-links">
+            <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a></li>
+            <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a></li>
+            <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="https://www.linkedin.com/in/perassilorenzo" target="_blank" rel="noopener">LinkedIn</a></li>
+            <li><a href="/" target="_blank" rel="noopener">Il mio sito</a></li>
+          </ul>
+          <p class="objection-step">Puoi anche scrivermi:</p>
+          <ul class="objection-links">
+            <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="mailto:perassi.lorenzo1804@gmail.com">Email</a></li>
+          </ul>
+          <p class="objection-step">O, ancora meglio, prenotare una call conoscitiva senza impegno</p>
+          <a class="objection-btn" href="https://calendly.com/perassi-lorenzo1804/30min" target="_blank" rel="noopener">Prenota una call</a>
+        </div>
+      </article>
+
     </div>
   </section>
 
