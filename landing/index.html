@@ -329,17 +329,12 @@
       background-color: #050507;
       overflow: hidden;
     }
-    /* Sfumatura bianca in basso: fonde l'immagine nella sezione chiara delle carte */
-    .bg-solution::after{
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: clamp(72px, 11vw, 168px);
-      background: linear-gradient(180deg, rgba(245,236,228,0) 0%, rgba(245,236,228,0.5) 55%, #F5ECE4 100%);
+    /* Sfumatura bianca SOTTO l'immagine: stacca la fascia dalla sezione chiara delle carte */
+    .bg-solution-fade{
+      width: 100%;
+      height: clamp(64px, 8vw, 112px);
+      background: linear-gradient(180deg, #4c4c4c 0%, #F5ECE4 100%);
       pointer-events: none;
-      z-index: 1;
     }
     .bg-solution-img{
       width: 100%;
@@ -350,7 +345,6 @@
     .bg-solution-overlay{
       position: absolute;
       inset: 0;
-      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -402,7 +396,7 @@
     z-index: 2; /* le ombre delle card restano sopra la sezione successiva */
     background-color: #F5ECE4; /* sezione bianca */
     color: #050507;
-    padding: clamp(72px, 9vw, 120px) var(--side-pad, 24px) clamp(88px, 10vw, 136px);
+    padding: clamp(32px, 4vw, 56px) var(--side-pad, 24px) clamp(88px, 10vw, 136px);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     overflow: visible;
   }
@@ -892,6 +886,7 @@
       <p class="bg-solution-note">(sotto ti spiego)</p>
     </div>
   </div>
+  <div class="bg-solution-fade" aria-hidden="true"></div>
 
   <section class="why-3d-section" id="s-perche">
     <div class="narrow-col">
