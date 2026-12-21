@@ -637,11 +637,11 @@
   }
 
 
-  /* ===== Sezione: Perché dovresti scegliere me? (carte da gioco sul tavolo verde) ===== */
+  /* ===== Sezione: Perché dovresti scegliere me? (carte da gioco sul tavolo arancione) ===== */
   .choose-section {
     position: relative;
     width: 100%;
-    background-color: #08442a;
+    background-color: #050507;
     background-image:
       linear-gradient(180deg,
         #050507 0%,
@@ -649,14 +649,14 @@
         rgba(5,5,7,0.62) 42%,
         rgba(5,5,7,0.28) 70%,
         rgba(5,5,7,0) 100%),
-      linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-      linear-gradient(90deg, #050507 0%, rgba(5, 5, 7, 0.7) 45%, rgba(5, 5, 7, 0) 100%),
-      linear-gradient(270deg, #050507 0%, rgba(5, 5, 7, 0.7) 45%, rgba(5, 5, 7, 0) 100%),
-      url("../landing-assets/bg-cards.jpg");
+      linear-gradient(180deg, rgba(5, 5, 7, 0.5) 0%, rgba(5, 5, 7, 0) 45%, rgba(5, 5, 7, 0.3) 100%),
+      /* sfuma sui bordi del tavolo: immagine 4:3 alta 100vh */
+      linear-gradient(90deg, #050507 calc(50vw - 65vh), rgba(5,5,7,0) calc(50vw - 28vh), rgba(5,5,7,0) calc(50vw + 28vh), #050507 calc(50vw + 65vh)),
+      url("../landing-assets/bg-cards-orange.jpg");
     background-repeat: no-repeat;
-    background-position: center top, center top, left top, right top, center top;
-    background-size: 100% clamp(96px, 12vw, 168px), 100% 100vh, clamp(560px, 80vw, 1280px) 100vh, clamp(560px, 80vw, 1280px) 100vh, contain;
-    background-attachment: scroll, fixed, fixed, fixed, fixed;
+    background-position: center top;
+    background-size: 100% clamp(96px, 12vw, 168px), 100% 100vh, 100vw 100vh, contain;
+    background-attachment: scroll, fixed, fixed, fixed;
     color: #050507;
     padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -667,7 +667,7 @@
   }
   .choose-title {
     margin: 0 0 clamp(44px, 5.5vw, 80px);
-    font-size: var(--fs-h1);
+    font-size: min(var(--fs-h1), 5vw); /* le righe non vanno a capo */
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.045em;
@@ -819,7 +819,7 @@
   @media (max-width: 900px) {
     .choose-section {
       padding: clamp(40px, 5vw, 64px) 0;
-      background-color: #08442a;
+      background-color: #4e1d02;
       background-image:
         linear-gradient(180deg,
           #050507 0%,
@@ -827,10 +827,10 @@
           rgba(5,5,7,0.62) 42%,
           rgba(5,5,7,0.28) 70%,
           rgba(5,5,7,0) 100%),
-        linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-        linear-gradient(90deg, #050507 0%, rgba(5, 5, 7, 0.7) 45%, rgba(5, 5, 7, 0) 100%),
-        linear-gradient(270deg, #050507 0%, rgba(5, 5, 7, 0.7) 45%, rgba(5, 5, 7, 0) 100%),
-        url("../landing-assets/bg-cards.jpg");
+        linear-gradient(180deg, rgba(5, 5, 7, 0.5) 0%, rgba(5, 5, 7, 0) 45%, rgba(5, 5, 7, 0.3) 100%),
+        linear-gradient(90deg, #050507 0%, #050507 10%, rgba(5, 5, 7, 0.3) 42%, rgba(5, 5, 7, 0) 70%),
+        linear-gradient(270deg, #050507 0%, #050507 10%, rgba(5, 5, 7, 0.3) 42%, rgba(5, 5, 7, 0) 70%),
+        url("../landing-assets/bg-cards-orange.jpg");
       background-repeat: no-repeat;
       background-position: center top, center top, left top, right top, center top;
       background-size: 100% clamp(80px, 16vw, 130px), 100% 100%, clamp(360px, 100vw, 720px) 100%, clamp(360px, 100vw, 720px) 100%, contain;
@@ -950,6 +950,92 @@
     text-align: center;
   }
   .lp-story-trio-side { display: none; }
+
+  /* Intro della storia: testo a sinistra, badge appeso a destra */
+  .story-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: clamp(40px, 7vw, 110px);
+    max-width: 1128px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .story-intro-copy { padding-top: clamp(16px, 3vw, 44px); }
+  .story-intro-copy .lp-story-kicker,
+  .story-intro-copy .lp-story-display,
+  .story-intro-copy .lp-story-lead { margin-inline: 0; padding: 0; text-align: left; }
+  .story-intro-copy .lp-story-display { font-size: var(--fs-h1); }
+  .story-intro-copy .lp-story-lead { margin-bottom: 32px; font-size: var(--fs-h4); font-weight: 600; }
+  .story-intro-copy > p:not([class]) { max-width: 620px; margin-bottom: 20px; }
+  .badge-stage {
+    --cord: 150px;
+    position: relative;
+    height: 610px;
+    margin-top: calc(clamp(40px, 5vw, 64px) * -1); /* il cordino parte dal bordo della sezione */
+  }
+  .badge-cord { position: absolute; top: 0; left: 0; overflow: visible; }
+  .badge-cord path { fill: none; stroke: #FC6A0A; stroke-width: 17; }
+  .badge-cord #cordBack { stroke: #b84a03; }
+  .badge {
+    position: absolute;
+    top: var(--cord);
+    left: 14px;
+    width: 272px;
+    transform-origin: 50% 0;
+    cursor: grab;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    will-change: transform;
+  }
+  .badge.is-held { cursor: grabbing; }
+  .badge-clip { /* moschettone */
+    position: absolute;
+    z-index: 1;
+    top: -20px;
+    left: 50%;
+    width: 26px;
+    height: 48px;
+    margin-left: -13px;
+    border: 5px solid #c9c4bd;
+    border-radius: 13px;
+    box-shadow: inset 0 0 0 1px #77726c, 0 2px 5px rgba(0,0,0,.4);
+  }
+  .badge-card {
+    overflow: hidden;
+    padding: 0 0 18px;
+    border-radius: 22px;
+    background:
+      radial-gradient(ellipse 27px 7px at 50% 21px, #292929 96%, transparent) no-repeat,
+      #F5ECE4;
+    color: #050507;
+    box-shadow: 0 24px 44px rgba(0,0,0,.42);
+  }
+  .badge-top {
+    margin-top: 40px;
+    padding: 9px 20px;
+    background: #FC6A0A;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -.01em;
+  }
+  .badge-card img { width: 100%; height: 218px; object-fit: cover; object-position: 50% 20%; pointer-events: none; }
+  .badge-name {
+    padding: 14px 20px 0;
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.05em;
+  }
+  .badge-data { display: flex; justify-content: space-between; margin-top: 14px; padding: 0 20px; line-height: 1.3; }
+  .badge-data dt { color: rgba(5,5,7,.68); font-size: 12.5px; }
+  .badge-data dd { font-size: 15px; font-weight: 700; }
+  @media (max-width: 900px) {
+    .story-intro { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .badge-stage { order: -1; width: 300px; height: 590px; margin-inline: auto; }
+  }
 
   /* Comparsa allo scroll: attiva solo se il JS gira */
   @media (prefers-reduced-motion: no-preference) {
@@ -2197,17 +2283,37 @@
 
   <!-- Chi sono: copiata da #story della index base -->
   <section class="lp-story" id="s-chi-sono">
-    <p class="lp-story-kicker">Chi sono</p>
-    <h2 class="lp-story-display">“E ma io <span class="accent-bold">non mi fido</span>, non ti conosco…”</h2>
-    <p class="lp-story-lead lp-text-secondary">Totalmente comprensibile, mi presento.</p>
+    <div class="story-intro">
+      <div class="story-intro-copy">
+        <p class="lp-story-kicker">Chi sono</p>
+        <h2 class="lp-story-display">“E ma io <span class="accent-bold">non mi fido</span>, non ti conosco…”</h2>
+        <p class="lp-story-lead lp-text-secondary">Totalmente comprensibile, mi presento.</p>
+        <p>Sono Lorenzo, <strong>ho 17 anni</strong> e vivo a Saluzzo, in provincia di Cuneo. Quella qui sotto è la mia scrivania: <strong>niente ufficio in centro, niente team alle spalle</strong>.</p>
+        <p>Studio Informatica all’<a href="http://www.vallauri.edu/public/ita/pagina.asp" target="_blank" rel="noopener">IIS Vallauri</a> e, quando esco da scuola, <strong>costruisco cose mie</strong>.</p>
+        <p>Sì, 17. Potevo anche non dirtelo, ma se il problema è la fiducia tanto vale <strong class="underline-clean">partire dalle cose vere</strong>.</p>
+      </div>
+      <div class="badge-stage" id="badgeStage">
+        <svg class="badge-cord" viewBox="0 0 300 150" width="300" height="150" aria-hidden="true"><path id="cordBack" d="M176 0L150 138"/><path id="cordFront" d="M124 0L150 138"/></svg>
+        <div class="badge" id="badge">
+          <span class="badge-clip" aria-hidden="true"></span>
+          <div class="badge-card">
+            <p class="badge-top">Landing page</p>
+            <img src="../landing-assets/badge-lorenzo.webp" alt="Lorenzo Perassi" width="592" height="560" loading="lazy" draggable="false" />
+            <p class="badge-name">Lorenzo</p>
+            <dl class="badge-data">
+              <div><dt>Età</dt><dd>17 anni</dd></div>
+              <div><dt>Base</dt><dd>Saluzzo</dd></div>
+              <div><dt>Team</dt><dd>Solo io</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
     <div class="lp-story-col">
       <figure class="lp-story-figure lp-reveal lp-story-first">
         <img src="../assets/personal/setup-scrivania.jpg" alt="La postazione di Lorenzo Perassi" loading="lazy" />
         <figcaption class="lp-text-secondary">La mia postazione — dove nascono i progetti.</figcaption>
       </figure>
-      <p>Sono Lorenzo, <strong>ho 17 anni</strong> e vivo a Saluzzo, in provincia di Cuneo. Quella qui sopra è la mia scrivania: <strong>niente ufficio in centro, niente team alle spalle</strong>.</p>
-      <p>Studio Informatica all’<a href="http://www.vallauri.edu/public/ita/pagina.asp" target="_blank" rel="noopener">IIS Vallauri</a> e, quando esco da scuola, <strong>costruisco cose mie</strong>.</p>
-      <p>Sì, 17. Potevo anche non dirtelo, ma se il problema è la fiducia tanto vale <strong class="underline-clean">partire dalle cose vere</strong>.</p>
       <h3 class="lp-story-sub">Non sono partito dalle landing page</h3>
       <p>Sono partito dall’abbigliamento. Sto costruendo <a href="https://customly.it" target="_blank" rel="noopener">Customly</a>, una piattaforma per capi personalizzati: al momento è in standby, ma ci ho messo le mani <strong>partendo da zero</strong>.</p>
       <p>Nel frattempo ho iniziato a fare video, e <strong>li faccio ancora</strong>: su <a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a> e <a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a>. Solo su YouTube sono <strong class="accent-bold">più di 220</strong>, e su TikTok hanno raccolto <strong class="accent-bold">più di 56.000 mi piace</strong>. Ho lavorato anche ai contenuti social di <a href="https://omnia4web.com" target="_blank" rel="noopener">Omnia4Web</a>. Quando fai video impari in fretta quanto poco basta per <strong class="underline-clean">perdere l’attenzione di qualcuno</strong>.</p>
@@ -2590,6 +2696,95 @@
       } else {
         video.controls = true;
       }
+    })();
+  </script>
+  <script>
+    // Badge appeso: pendolo con cordino elastico, trascinabile
+    (() => {
+      const stage = document.getElementById('badgeStage');
+      const badge = document.getElementById('badge');
+      const back = document.getElementById('cordBack');
+      const front = document.getElementById('cordFront');
+      if (!stage || !badge || !back || !front) return;
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+      const LEN = 150, GRAVITY = 2200, STIFF = 260, DRAG = 1.1, DRAG_CORD = 9;
+      const STEP = 1 / 240, MAX_STRETCH = 80;
+      const SAG = GRAVITY / STIFF; // allungamento a riposo, da non mostrare
+      let x = 0, y = LEN + SAG, vx = 0, vy = 0; // rispetto al punto di aggancio
+      let held = null, raf = 0, last = 0, acc = 0;
+
+      const draw = () => {
+        const py = y - SAG;
+        const angle = -Math.atan2(x, Math.max(y, 1)) * 180 / Math.PI;
+        badge.style.transform = `translate(${x.toFixed(2)}px, ${(py - LEN).toFixed(2)}px) rotate(${angle.toFixed(2)}deg)`;
+        const end = `${(150 + x).toFixed(1)} ${(py - 12).toFixed(1)}`;
+        back.setAttribute('d', `M176 0L${end}`);
+        front.setAttribute('d', `M124 0L${end}`);
+      };
+      const physics = () => {
+        const d = Math.hypot(x, y) || 1;
+        const nx = x / d, ny = y / d;
+        const pull = Math.max(0, d - LEN) * STIFF; // il cordino tira, non spinge
+        const vr = vx * nx + vy * ny;
+        vx += (-pull * nx - vr * nx * DRAG_CORD - vx * DRAG) * STEP;
+        vy += (GRAVITY - pull * ny - vr * ny * DRAG_CORD - vy * DRAG) * STEP;
+        x += vx * STEP;
+        y += vy * STEP;
+      };
+      const tick = (now) => {
+        acc += Math.min(0.05, (now - last) / 1000);
+        last = now;
+        while (acc >= STEP) { if (!held) physics(); acc -= STEP; }
+        draw();
+        const still = !held && Math.hypot(vx, vy) < 1.5 && Math.abs(x) < 0.3;
+        raf = still ? 0 : requestAnimationFrame(tick);
+      };
+      const wake = () => {
+        if (raf) return;
+        last = performance.now();
+        acc = 0;
+        raf = requestAnimationFrame(tick);
+      };
+
+      badge.addEventListener('pointerdown', (e) => {
+        if (e.button) return;
+        held = { dx: e.clientX - x, dy: e.clientY - y, t: e.timeStamp };
+        vx = vy = 0;
+        badge.setPointerCapture(e.pointerId);
+        badge.classList.add('is-held');
+        wake();
+      });
+      badge.addEventListener('pointermove', (e) => {
+        if (!held) return;
+        let nx = e.clientX - held.dx, ny = Math.max(30, e.clientY - held.dy);
+        const d = Math.hypot(nx, ny), max = LEN + SAG + MAX_STRETCH;
+        if (d > max) { nx *= max / d; ny *= max / d; }
+        const dt = Math.max(0.008, (e.timeStamp - held.t) / 1000);
+        vx = vx * 0.5 + ((nx - x) / dt) * 0.5;
+        vy = vy * 0.5 + ((ny - y) / dt) * 0.5;
+        x = nx; y = ny; held.t = e.timeStamp;
+      });
+      const release = (e) => {
+        if (!held) return;
+        if (e.timeStamp - held.t > 90) vx = vy = 0; // fermo in mano: nessun lancio
+        const v = Math.hypot(vx, vy), cap = 1800;
+        if (v > cap) { vx *= cap / v; vy *= cap / v; }
+        held = null;
+        badge.classList.remove('is-held');
+        wake();
+      };
+      badge.addEventListener('pointerup', release);
+      badge.addEventListener('pointercancel', release);
+
+      // Quando entra in vista arriva già oscillando
+      if (!('IntersectionObserver' in window)) return;
+      const observer = new IntersectionObserver(([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (!held) { vx = 260; wake(); }
+      }, { threshold: 0.35 });
+      observer.observe(stage);
     })();
   </script>
   <script>
