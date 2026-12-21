@@ -684,10 +684,6 @@
     position: relative;
     height: 220vh; /* scroll più corto = carte più rapide */
   }
-  /* 120vh di scroll per le carte + 70vh per la discesa del titolo */
-  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
-    .choose-stage { height: 290vh; }
-  }
   .choose-sticky {
     position: sticky;
     top: 0;
@@ -707,6 +703,19 @@
     gap: clamp(12px, 1.8vw, 22px);
     perspective: 1500px;
     flex: 0 0 auto;
+  }
+  /* Il blocco fisso è alto quanto il titolo (carte fuori dal flusso):
+     così il titolo resta in cima finché non finisce l'immagine */
+  @media (min-width: 901px) and (prefers-reduced-motion: no-preference) {
+    .choose-sticky { height: auto; }
+    .me-deck {
+      position: absolute;
+      top: 100%;
+      left: clamp(16px, 4vw, 40px);
+      right: clamp(16px, 4vw, 40px);
+      width: auto;
+      margin-inline: auto;
+    }
   }
   .me-card {
     position: relative;
@@ -1279,11 +1288,6 @@
       const deck = document.getElementById('meDeck');
       if (!stage || !deck) return;
       const cards = [...deck.querySelectorAll('.me-card')];
-      const sticky = stage.querySelector('.choose-sticky');
-      const title = stage.querySelector('.choose-title');
-      const CARDS_TRAVEL = 1.2; // scroll dedicato alle carte, in altezze schermo
-      const CARDS_END = 1.03;   // progresso a cui anche l'ultima carta è uscita
-      let titleDrop = 0;
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
       const desktop = window.matchMedia('(min-width: 901px)');
       let offsets = [];
@@ -1295,7 +1299,6 @@
 
       function reset() {
         deck.classList.remove('me-deck--ready');
-        title.style.transform = '';
         cards.forEach((card) => {
           card.style.transform = '';
           card.style.zIndex = '';
@@ -1308,8 +1311,7 @@
         if (!deck.classList.contains('me-deck--ready')) return;
         const rect = stage.getBoundingClientRect();
         const travel = rect.height - window.innerHeight;
-        const cardsTravel = window.innerHeight * CARDS_TRAVEL;
-        const p = clamp(-rect.top / cardsTravel, 0, CARDS_END);
+        const p = clamp(-rect.top / Math.max(1, travel), 0, 1.03); // oltre 1: anche l'ultima carta esce del tutto
         const n = cards.length;
         const flipStart = 0.05;
         const stagger = 0.10;
@@ -1348,12 +1350,6 @@
           card.style.opacity = eo >= 1 ? '0' : '1';
           card.style.zIndex = eo > 0 ? '1' : String(20 - i);
         });
-
-        // Fase 3: carte uscite -> il titolo scende fino in fondo all'immagine
-        const dropStart = cardsTravel * CARDS_END;
-        const d = clamp((-rect.top - dropStart) / Math.max(1, travel - dropStart), 0, 1);
-        const drop = titleDrop * d * d * (3 - 2 * d);
-        title.style.transform = `translate3d(0, ${drop.toFixed(2)}px, 0)`;
       }
 
       function measure() {
@@ -1373,9 +1369,6 @@
         });
         // salviamo gli offset in px assoluti (ix/iy); dx/dy sopra restano 0
         offsets = offsets.map((o) => ({ dx: o.ix, dy: o.iy }));
-        // spazio tra il titolo e il fondo, con lo stesso margine che ha in alto
-        const titleTop = title.getBoundingClientRect().top - sticky.getBoundingClientRect().top;
-        titleDrop = Math.max(0, sticky.clientHeight - title.offsetHeight - titleTop * 2);
         deck.classList.add('me-deck--ready');
         update();
       }
@@ -1386,7 +1379,6 @@
       }
 
       measure();
-      if (document.fonts) document.fonts.ready.then(measure);
       window.addEventListener('scroll', onScroll, { passive: true });
       let resizeTimer = 0;
       window.addEventListener('resize', () => {
