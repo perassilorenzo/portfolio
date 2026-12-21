@@ -218,7 +218,7 @@
     /* ===== Layout editoriale ===== */
     /* Divisore custom */
     .section-divider{
-      width:min(92vw, 33.333vw);
+      width:min(92vw, 44vw);
       margin: 0 auto;
       display:flex;
       align-items:center;
@@ -267,15 +267,15 @@
       margin: 0 auto;
     }
 
-    /* Schermo diviso in 3: centro = contenuto, lati = vuoti uguali */
+    /* Centro contenuto con ampi margini vuoti ai lati */
     .diff-row {
-      width: min(92vw, 33.333vw); /* terzo centrale, lati vuoti uguali */
+      width: min(92vw, 44vw); /* contenuto centrale, lati vuoti ampi */
       margin: 0 auto;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: clamp(14px, 1.8vw, 28px);
+      gap: clamp(16px, 2vw, 32px);
     }
 
     .diff-copy {
@@ -316,7 +316,7 @@
     }
 
     .diff-visual {
-      flex: 0 0 52%;
+      flex: 0 0 60%;
       min-width: 0;
       display: flex;
       justify-content: center;
@@ -325,7 +325,7 @@
 
     .diff-visual img {
       width: 100%;
-      max-width: 340px; /* più grande */
+      max-width: 100%;
       height: auto;
       display: block;
       background: transparent;
@@ -352,7 +352,7 @@
       }
       .diff-visual {
         width: 100%;
-        max-width: 280px;
+        max-width: 360px;
         align-self: center;
       }
     }
