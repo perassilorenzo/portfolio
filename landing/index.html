@@ -20,16 +20,21 @@
       --orange:#FC6A0A;
       --orange-deep:#E74504;
 
-      /* Type scale */
-      --fs-h1: 47.78px;
-      --fs-h2: 39.81px;
-      --fs-h3: 33.18px;
-      --fs-h4: 27.65px;
-      --fs-h5: 23.04px;
-      --fs-h6: 19.2px;
-      --fs-p: 18px;
-      --fs-small: 14.5px;
-      --fs-xs: 11.11px;
+      /* Shared type scale: display, headings, body, labels */
+      --font-sans:Inter,system-ui,-apple-system,sans-serif;
+      --fs-display:clamp(2.5rem,5.6vw,4.5rem);
+      --fs-h1:clamp(2rem,4.4vw,3.5rem);
+      --fs-h2:clamp(1.75rem,3.2vw,2.5rem);
+      --fs-h3:clamp(1.375rem,2.2vw,1.75rem);
+      --fs-h4:1.125rem;
+      --fs-h5:1rem;
+      --fs-h6:.875rem;
+      --fs-p:1rem;
+      --fs-small:.875rem;
+      --fs-caption:.75rem;
+      --fs-micro:.6875rem;
+      --lh-heading:1.2;
+      --lh-body:1.65;
 
       /* Layout editoriale */
       --col-narrow: 520px; /* testo/paragrafi */
@@ -46,19 +51,19 @@
       overflow-x:hidden;
       overflow-y:auto;
       -webkit-font-smoothing:antialiased;
-      font-family:Inter,system-ui,-apple-system,sans-serif;
+      font-family:var(--font-sans);
       font-size:var(--fs-p);
-      line-height:1.5;
+      line-height:var(--lh-body);
     }
     img{max-width:100%;height:auto;display:block}
 
-    h1{font-size:var(--fs-h1); line-height:1.1;}
-    h2{font-size:var(--fs-h2); line-height:1.15;}
-    h3{font-size:var(--fs-h3); line-height:1.2;}
-    h4{font-size:var(--fs-h4); line-height:1.25;}
-    h5{font-size:var(--fs-h5); line-height:1.3;}
-    h6{font-size:var(--fs-h6); line-height:1.35;}
-    p{font-size:var(--fs-p); line-height:1.6;}
+    h1{font-size:var(--fs-h1);font-weight:700;line-height:1.08;letter-spacing:-.04em}
+    h2{font-size:var(--fs-h2);font-weight:600;line-height:var(--lh-heading);letter-spacing:-.035em}
+    h3{font-size:var(--fs-h3);font-weight:600;line-height:var(--lh-heading);letter-spacing:-.025em}
+    h4{font-size:var(--fs-h4);font-weight:600;line-height:var(--lh-heading)}
+    h5{font-size:var(--fs-h5);font-weight:600;line-height:var(--lh-heading)}
+    h6{font-size:var(--fs-h6);font-weight:600;line-height:var(--lh-heading)}
+    p{font-size:var(--fs-p);line-height:var(--lh-body)}
     small{font-size:var(--fs-small);}
 
     /* ===== HERO (glow horizon) ===== */
@@ -329,23 +334,7 @@
       background-color: #050507;
       overflow: hidden;
     }
-    /* Sfumatura bianca SOPRA l'immagine del tavolo: collega la sezione carte al tavolo */
-    .choose-section::before{
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: clamp(96px, 12vw, 168px);
-      background: linear-gradient(180deg,
-        #F5ECE4 0%,
-        rgba(245,236,228,0.9) 18%,
-        rgba(245,236,228,0.62) 42%,
-        rgba(245,236,228,0.3) 68%,
-        rgba(245,236,228,0) 100%);
-      pointer-events: none;
-      z-index: 3;
-    }
+
     .bg-solution-img{
       width: 100%;
       height: auto;
@@ -611,7 +600,20 @@
   .choose-section {
     position: relative;
     width: 100%;
-    background: #08442a;
+    background-color: #08442a;
+    background-image:
+      linear-gradient(180deg,
+        #F5ECE4 0%,
+        rgba(245,236,228,0.92) 18%,
+        rgba(245,236,228,0.62) 42%,
+        rgba(245,236,228,0.28) 70%,
+        rgba(245,236,228,0) 100%),
+      linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
+      url("../landing-assets/bg-cards.jpg");
+    background-repeat: no-repeat;
+    background-position: center top, center top, center top;
+    background-size: 100% clamp(96px, 12vw, 168px), 100% 100vh, contain;
+    background-attachment: scroll, fixed, fixed;
     color: #050507;
     padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -642,10 +644,7 @@
     align-items: center;
     justify-content: flex-start;
     padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 40px) 0;
-    background:
-      linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-      url("../landing-assets/bg-cards.jpg") center top / contain no-repeat,
-      #08442a;
+    background: transparent;
   }
   .me-deck {
     width: 100%;
@@ -756,10 +755,20 @@
   @media (max-width: 900px) {
     .choose-section {
       padding: clamp(40px, 5vw, 64px) 0;
-      background:
+      background-color: #08442a;
+      background-image:
+        linear-gradient(180deg,
+          #F5ECE4 0%,
+          rgba(245,236,228,0.92) 18%,
+          rgba(245,236,228,0.62) 42%,
+          rgba(245,236,228,0.28) 70%,
+          rgba(245,236,228,0) 100%),
         linear-gradient(180deg, rgba(5, 5, 7, 0.55) 0%, rgba(5, 5, 7, 0.18) 45%, rgba(5, 5, 7, 0.45) 100%),
-        url("../landing-assets/bg-cards.jpg") center top / contain no-repeat,
-        #08442a;
+        url("../landing-assets/bg-cards.jpg");
+      background-repeat: no-repeat;
+      background-position: center top, center top, center top;
+      background-size: 100% clamp(80px, 16vw, 130px), 100% 100%, contain;
+      background-attachment: scroll;
     }
     .choose-stage {
       height: auto;
@@ -768,7 +777,6 @@
       position: static;
       height: auto;
       padding: 0 24px;
-      background: none;
     }
     .choose-title {
       margin-bottom: clamp(16px, 3vw, 24px);
