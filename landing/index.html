@@ -384,11 +384,13 @@
     }
 
   .why-3d-section {
+    position: relative;
+    z-index: 2; /* le ombre delle card restano sopra la sezione successiva */
     background-color: #F5ECE4; /* sezione bianca */
     color: #050507;
-    padding: clamp(40px, 5vw, 64px) var(--side-pad, 24px);
+    padding: clamp(40px, 5vw, 64px) var(--side-pad, 24px) clamp(88px, 10vw, 136px);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow: hidden;
+    overflow: visible;
   }
 
   .why-3d-title {
@@ -637,13 +639,14 @@
     position: absolute;
     inset: 0;
     border-radius: 14px;
-    overflow: hidden;
     -webkit-backface-visibility: hidden;
     backface-visibility: hidden;
     box-shadow: 0 18px 40px rgba(5, 5, 7, 0.22);
   }
   /* Fronte: carta da gioco chiara, pulita */
   .mc-front {
+    overflow: hidden;
+    transform: translateZ(0.6px);
     background: #FFFDF9;
     border: 1px solid rgba(5, 5, 7, 0.12);
     color: #050507;
@@ -709,8 +712,12 @@
   }
   /* Retro: illustrazione carta da gioco */
   .mc-back {
-    transform: rotateY(180deg);
-    background: #FFFDF9 url("../landing-assets/card-hide.jpg") center / cover no-repeat;
+    transform: rotateY(180deg) translateZ(0.6px);
+    background-color: #FFFDF9;
+    background-image: url("../landing-assets/card-hide.jpg");
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
     border: 1px solid rgba(5, 5, 7, 0.12);
   }
 
