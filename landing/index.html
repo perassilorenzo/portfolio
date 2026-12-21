@@ -396,6 +396,97 @@
       margin-top: 8px;
     }
 
+    /* ===== Sezione: Cosa succede quando cambi pagina? (barra verticale allo scroll) ===== */
+    .stat-scroll-section{
+      background: #292929;
+      color: #F5ECE4;
+      padding: clamp(64px, 9vw, 120px) 0;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+    .stat-title{
+      font-size: clamp(26px, 4vw, 36px);
+      line-height: 1.2;
+      margin: 0 0 12px;
+      text-align: center;
+    }
+    .stat-subtitle{
+      font-size: 16px;
+      color: #c8c0b8;
+      text-align: center;
+      margin: 0 0 48px;
+    }
+    .vertical-bar-widget{
+      display: flex;
+      gap: clamp(20px, 4vw, 36px);
+      align-items: stretch;
+      max-width: 560px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .bar-track{
+      width: 14px;
+      min-height: 360px;
+      background: #3d3c3c;
+      border-radius: 999px;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .bar-fill{
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 22%; /* altezza iniziale "No Landing" */
+      background: linear-gradient(180deg, #585757 0%, #FC6A0A 65%, #E74504 100%);
+      border-radius: 999px;
+      transition: height 0.15s linear;
+    }
+    .bar-steps{
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 96px;
+      padding: 8px 0;
+      width: 100%;
+    }
+    .step-label{
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #a39d96;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .step-label.accent,
+    .step-number.accent{
+      color: #FC6A0A;
+    }
+    .step-number{
+      font-size: clamp(36px, 6vw, 52px);
+      font-weight: 800;
+      line-height: 1;
+      color: #F5ECE4;
+      margin-bottom: 8px;
+    }
+    .step-desc{
+      font-size: 15px;
+      line-height: 1.5;
+      color: #d6cec6;
+      margin: 0;
+    }
+    .stat-source{
+      text-align: center;
+      font-size: 13px;
+      color: #8f8a84;
+      margin-top: 40px;
+    }
+    .stat-source a{
+      color: #FC6A0A;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
     @media (max-width: 640px) {
       .social-inner{ gap: 24px; }
       .social-copy{ gap: 20px; margin-top: 20px; }
@@ -525,6 +616,47 @@
     </div>
   </section>
 
+  <section class="stat-scroll-section" id="s-stats">
+    <div class="narrow-col">
+      <h2 class="stat-title">Cosa succede quando <span class="accent-bold">cambi pagina</span>?</h2>
+      <p class="stat-subtitle">
+        Dati dal test A/B su campagne branded search di Instapage: stesso traffico, risultati opposti.
+      </p>
+
+      <div class="vertical-bar-widget">
+        <!-- Binario verticale della barra -->
+        <div class="bar-track">
+          <div class="bar-fill" id="barFill"></div>
+        </div>
+
+        <!-- I due step: in alto No Landing, in basso Con Landing -->
+        <div class="bar-steps">
+          <!-- Step 1: No Landing -->
+          <div class="bar-step step-low" data-percent="35">
+            <span class="step-label">SENZA LANDING PAGE</span>
+            <div class="step-number">
+              <span class="num-value">[X]</span>%
+            </div>
+            <p class="step-desc">Traffico mandato sulla homepage tradizionale: più distrazioni, meno conversioni.</p>
+          </div>
+
+          <!-- Step 2: Con Landing -->
+          <div class="bar-step step-high" data-percent="100">
+            <span class="step-label accent">CON LANDING PAGE DEDICATA</span>
+            <div class="step-number accent">
+              <span class="num-value">[Y]</span>%
+            </div>
+            <p class="step-desc">Un solo obiettivo, zero vie di fuga: crescita netta del tasso di conversione.</p>
+          </div>
+        </div>
+      </div>
+
+      <p class="stat-source">
+        Fonte: <a href="https://instapage.com/blog/branded-paid-search-ab-test" target="_blank" rel="noopener">Instapage – Branded Paid Search A/B Test</a>
+      </p>
+    </div>
+  </section>
+
   <div class="social-continuation">
     <div class="section-divider" aria-hidden="true">
       <div class="container-wide section-divider-inner">
@@ -534,5 +666,30 @@
       </div>
     </div>
   </div>
+  <script>
+    // Anima la barra verticale in base allo scroll della sezione
+    (function () {
+      const statSection = document.getElementById('s-stats');
+      const barFill = document.getElementById('barFill');
+      if (!statSection || !barFill) return;
+
+      function updateBar() {
+        const rect = statSection.getBoundingClientRect();
+        const windowH = window.innerHeight;
+
+        // 0 quando la sezione entra dal basso, 1 quando è stata scorsa quasi tutta
+        const rawProgress = (windowH * 0.65 - rect.top) / (rect.height * 0.8);
+        const clamped = Math.max(0, Math.min(1, rawProgress));
+
+        // Da 22% (no landing) fino a 100% (con landing)
+        const fillHeight = 22 + clamped * 78;
+        barFill.style.height = `${fillHeight}%`;
+      }
+
+      window.addEventListener('scroll', updateBar, { passive: true });
+      window.addEventListener('resize', updateBar, { passive: true });
+      updateBar();
+    })();
+  </script>
 </body>
 </html>
