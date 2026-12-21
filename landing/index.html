@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; }
+    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; --orange-deep:#E74504; }
     *,*::before,*::after{box-sizing:border-box}
     *{margin:0;padding:0}
     html,body{height:100%}
@@ -23,6 +23,7 @@
       color:var(--text);
       overflow:hidden;
       -webkit-font-smoothing:antialiased;
+      font-family:Oswald,Impact,"Arial Black",sans-serif;
     }
     .stage{
       position:relative;
@@ -33,19 +34,40 @@
       background:#050507;
     }
 
-    /* Onda/glow arancione */
+    /* Gradient sotto l'onda (sfondo) */
+    .horizon-fade{
+      position:absolute;
+      left:-12%;
+      right:-12%;
+      top:10%;
+      height:90%;
+      z-index:0;
+      pointer-events:none;
+      background:
+        radial-gradient(ellipse 62% 34% at 50% 18%, rgba(252,106,10,0.72) 0%, rgba(231,69,4,0.36) 24%, rgba(252,106,10,0.14) 44%, rgba(0,0,0,0) 72%),
+        linear-gradient(180deg,
+          rgba(252,106,10,0.00) 0%,
+          rgba(252,106,10,0.18) 16%,
+          rgba(231,69,4,0.26) 28%,
+          rgba(252,106,10,0.10) 46%,
+          rgba(0,0,0,0.00) 74%);
+      filter: blur(2px);
+      opacity: 0.95;
+    }
+
+    /* Onda/glow arancione: passa sopra il testo */
     .glow{
       position:absolute;
       inset:0;
       width:100%;
       height:100%;
       pointer-events:none;
-      z-index:2;
+      z-index:3;
       transform:translateY(-50%) scaleY(1);
-      animation:glow-enter 2s cubic-bezier(.16,1,.3,1) both;
+      animation:glow-enter 2.1s cubic-bezier(.16,1,.3,1) both;
     }
     @keyframes glow-enter{
-      from{transform:translateY(-100%) scaleY(1.5);opacity:0;filter:blur(15px)}
+      from{transform:translateY(-115%) scaleY(1.5);opacity:0;filter:blur(15px)}
       to{transform:translateY(-50%) scaleY(1);opacity:1;filter:blur(0px)}
     }
     .arc{position:absolute;inset:0;border-radius:100%}
@@ -64,8 +86,13 @@
       justify-content:center;
       text-align:center;
       padding:0 24px;
-      z-index:1;
+      z-index:2;
       pointer-events:none;
+    }
+
+    .title-wrap{
+      position:relative;
+      max-width:1100px;
     }
 
     .title{
@@ -75,16 +102,110 @@
       line-height:.9;
       letter-spacing:-.02em;
       text-transform:uppercase;
-      color:#F5ECE4;
+      color:var(--text);
+      display:block;
+      white-space:normal;
+    }
+
+    /* Testo base: fisso, sempre visibile, mai modificato */
+    .title-base{
+      position:relative;
+      color:var(--text);
+      opacity:1;
+    }
+
+    /*
+      Overlay: stessa scritta, ma visibile SOLO in una fascia orizzontale
+      che scende insieme al passaggio dell'onda. In quella fascia il testo
+      viene distorto (effetto ondulato) e sfocato, come se l'onda gli passasse
+      attraverso. Fuori dalla fascia non si vede (rimane il testo base nitido).
+    */
+    .title-wave{
+      position:absolute;
+      inset:0;
+      color:var(--text);
+      opacity:0;
+      filter:url(#text-wave);
+      will-change:-webkit-mask-position,mask-position,opacity;
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 18%,
+        rgba(0,0,0,0.10) 28%,
+        rgba(0,0,0,0.70) 38%,
+        rgba(0,0,0,1) 46%,
+        rgba(0,0,0,1) 56%,
+        rgba(0,0,0,0.70) 64%,
+        rgba(0,0,0,0.10) 74%,
+        transparent 84%,
+        transparent 100%
+      );
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 18%,
+        rgba(0,0,0,0.10) 28%,
+        rgba(0,0,0,0.70) 38%,
+        rgba(0,0,0,1) 46%,
+        rgba(0,0,0,1) 56%,
+        rgba(0,0,0,0.70) 64%,
+        rgba(0,0,0,0.10) 74%,
+        transparent 84%,
+        transparent 100%
+      );
+      -webkit-mask-size: 100% 320%;
+      mask-size: 100% 320%;
+      -webkit-mask-position: 0 0%;
+      mask-position: 0 0%;
+      /* passa una volta, in sincrono con l'ingresso dell'onda */
+      animation: wave-pass 1.9s cubic-bezier(.16,1,.3,1) 0.25s both;
+      mix-blend-mode: normal;
+      text-shadow: 0 0 18px rgba(252,106,10,0.18);
+    }
+
+    @keyframes wave-pass{
+      0%{
+        opacity:0;
+        -webkit-mask-position: 0 0%;
+        mask-position: 0 0%;
+      }
+      10%{ opacity:1; }
+      85%{ opacity:1; }
+      100%{
+        opacity:0;
+        -webkit-mask-position: 0 100%;
+        mask-position: 0 100%;
+      }
     }
 
     @media (prefers-reduced-motion:reduce){
-      .glow,.arc-white,.arc-orange,.arc-deep,.arc-black{animation:none!important}
+      .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
+      .title-wave{display:none!important}
     }
   </style>
 </head>
 <body>
+  <!-- Filtro SVG: distorsione ondulata + blur, applicato SOLO all'overlay mascherato -->
+  <svg width="0" height="0" style="position:absolute;left:-9999px;overflow:hidden" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="text-wave" x="-15%" y="-30%" width="130%" height="170%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.004 0.16" numOctaves="2" seed="6" result="noise">
+          <animate attributeName="baseFrequency" dur="1.9s" values="0.003 0.22; 0.012 0.10; 0.006 0.16; 0.003 0.12" keyTimes="0;0.35;0.7;1" fill="freeze" />
+          <animate attributeName="seed" dur="1.9s" values="6;9;12;6" fill="freeze" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="55" xChannelSelector="R" yChannelSelector="G" result="distorted">
+          <animate attributeName="scale" dur="1.9s" values="0;55;35;15;0" keyTimes="0;0.18;0.45;0.75;1" fill="freeze" />
+        </feDisplacementMap>
+        <feGaussianBlur in="distorted" stdDeviation="0 0" result="blurred">
+          <animate attributeName="stdDeviation" dur="1.9s" values="0 0; 1.2 5; 0.8 3.5; 0.4 1.5; 0 0" keyTimes="0;0.18;0.45;0.75;1" fill="freeze" />
+        </feGaussianBlur>
+      </filter>
+    </defs>
+  </svg>
+
   <main class="stage">
+    <div class="horizon-fade" aria-hidden="true"></div>
+
     <div class="glow" aria-hidden="true">
       <div class="arc arc-white"></div>
       <div class="arc arc-orange"></div>
@@ -93,7 +214,11 @@
     </div>
 
     <div class="content">
-      <h1 class="title">QUESTA E’ UNA<br>LANDING PAGE</h1>
+      <h1 class="title-wrap" aria-label="QUESTA E’ UNA LANDING PAGE">
+        <span class="title title-base">QUESTA E’ UNA<br>LANDING PAGE</span>
+        <!-- Solo la fascia di contatto dell'onda: ondulato + sfocato -->
+        <span class="title title-wave" aria-hidden="true">QUESTA E’ UNA<br>LANDING PAGE</span>
+      </h1>
     </div>
   </main>
 </body>
