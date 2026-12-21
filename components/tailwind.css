@@ -22,11 +22,11 @@
 }
 
 .lp-horizon-title__line:first-child {
-  font-size: clamp(2.5rem, 6.5vw, 5.25rem);
+  font-size: clamp(2.8rem, 7.2vw, 5.75rem);
 }
 
 .lp-horizon-title__line:last-child {
-  font-size: clamp(4.05rem, 11.2vw, 10rem);
+  font-size: clamp(4.5rem, 12.4vw, 11rem);
 }
 
 .lp-horizon-title > span:first-child .lp-horizon-title__line:first-child {
@@ -69,6 +69,6 @@
 }
 
 @media (max-width: 600px) {
-  .lp-horizon-title__line:first-child { font-size: clamp(2rem, 8.4vw, 3rem); }
-  .lp-horizon-title__line:last-child { font-size: clamp(3.7rem, 16.5vw, 5.5rem); }
+  .lp-horizon-title__line:first-child { font-size: clamp(2.2rem, 9.2vw, 3.3rem); }
+  .lp-horizon-title__line:last-child { font-size: clamp(4.05rem, 18vw, 6rem); }
 }
