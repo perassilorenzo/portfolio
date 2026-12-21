@@ -4,30 +4,45 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>QUESTA E’ UNA LANDING PAGE</title>
-  <meta name="description" content="QUESTA E’ UNA LANDING PAGE" />
+  <meta name="description" content="Questa pagina ha un solo obiettivo: convincerti a fare un'azione." />
   <meta name="theme-color" content="#050507" />
   <meta name="robots" content="noindex, nofollow" />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23050507'/%3E%3Ctext y='.86em' x='.12em' font-size='72' font-family='Arial Black,Arial,sans-serif' fill='%23FC6A0A'%3EPL%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#050507; --text:#F5ECE4; --orange:#FC6A0A; --orange-deep:#E74504; }
+    :root {
+      --bg:#050507;
+      --text:#F5ECE4;
+      --orange:#FC6A0A;
+      --orange-deep:#E74504;
+      --section-bg:#292929;
+      /* Layout editoriale: colonna stretta + ampia */
+      --col-narrow: 600px; /* testo/paragrafi: ampi margini laterali su desktop */
+      --col-wide: 920px;   /* immagini, diagrammi, tabelle/confronti, calendario */
+      --side-pad: clamp(20px, 6vw, 48px);
+    }
     *,*::before,*::after{box-sizing:border-box}
     *{margin:0;padding:0}
-    html,body{height:100%}
+    html{scroll-behavior:smooth}
     body{
       min-height:100vh;
       background:var(--bg);
       color:var(--text);
-      overflow:hidden;
+      overflow-x:hidden;
+      overflow-y:auto;
       -webkit-font-smoothing:antialiased;
-      font-family:Oswald,Impact,"Arial Black",sans-serif;
+      font-family:Inter,system-ui,-apple-system,sans-serif;
     }
+    img{max-width:100%;height:auto;display:block}
+
+    /* ===== HERO (glow horizon) ===== */
     .stage{
       position:relative;
       width:100%;
+      min-height:100vh;
       height:100vh;
       overflow:hidden;
       isolation:isolate;
@@ -178,6 +193,85 @@
       }
     }
 
+    /* ===== Layout editoriale (intero sito) ===== */
+    .editorial-section {
+      background-color: var(--section-bg); /* #292929 Jet */
+      color: var(--text);                  /* #F5ECE4 Linen */
+      padding: clamp(64px, 9vw, 120px) var(--side-pad);
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Colonna centrale stretta per tutto il copy */
+    .narrow-col {
+      width: 100%;
+      max-width: var(--col-narrow);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .narrow-col p {
+      font-size: clamp(19px, 2.2vw, 24px);
+      line-height: 1.5;
+      font-weight: 400;
+      color: #F5ECE4;
+      margin: 0;
+    }
+
+    .accent-bold {
+      color: #FC6A0A; /* Pumpkin */
+      font-weight: 700;
+    }
+
+    .underline-clean {
+      text-decoration: underline;
+      text-decoration-color: #F5ECE4;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    .accent-underline {
+      color: #FC6A0A;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-color: #FC6A0A;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    /* Blocco più largo: immagini, diagrammi, tabelle/confronti, calendario */
+    .wide-col {
+      width: 100%;
+      max-width: var(--col-wide);
+      margin: clamp(36px, 5vw, 56px) auto 0;
+    }
+
+    .wide-col img {
+      width: 100%;
+      max-width: 480px; /* immagine verticale centrata senza ingigantirla */
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 8px;
+    }
+
+    /* Utilità per futuri blocchi larghi (tabelle/confronti/calendario) */
+    .wide-col .wide-block {
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    @media (max-width: 600px) {
+      .narrow-col p {
+        font-size: 19px;
+        line-height: 1.55;
+      }
+      .wide-col img {
+        max-width: 100%;
+      }
+    }
+
     @media (prefers-reduced-motion:reduce){
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
       .title-wave{display:none!important}
@@ -221,5 +315,36 @@
       </h1>
     </div>
   </main>
+
+  <section class="editorial-section" id="s-differenza">
+    <!-- Contenitore stretto per il testo (tanti margini ai lati su desktop) -->
+    <div class="narrow-col">
+      <p>
+        Sì, siamo su un <span class="accent-bold">sito web</span>.
+        Ma c'è una differenza: questa pagina ha <u class="underline-clean">un solo obiettivo</u>.
+      </p>
+
+      <p>
+        Convincerti a fare <span class="accent-bold">un'azione</span>.
+      </p>
+
+      <p>
+        <u class="underline-clean">Non</u> ci sono decine di pagine, menù e percorsi alternativi.
+        Tutto quello che trovi qui è pensato per
+        <span class="accent-underline">accompagnarti verso una decisione</span>.
+      </p>
+    </div>
+
+    <!-- Contenitore più largo per l'immagine/diagramma -->
+    <div class="wide-col">
+      <img
+        src="../landing-assets/website-landing.png"
+        alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
+        loading="lazy"
+        width="2000"
+        height="2000"
+      />
+    </div>
+  </section>
 </body>
 </html>
