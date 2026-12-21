@@ -986,39 +986,35 @@
   .price-section {
     width: 100%;
     padding: clamp(80px, 11vw, 160px) 0;
-    background: radial-gradient(ellipse 70% 55% at 50% 100%, rgba(252,106,10,.22) 0%, rgba(231,69,4,.08) 45%, rgba(5,5,7,0) 75%) #050507;
+    background: radial-gradient(ellipse 70% 55% at 75% 100%, rgba(252,106,10,.22) 0%, rgba(231,69,4,.08) 45%, rgba(5,5,7,0) 75%) #050507;
     color: #F5ECE4;
-    text-align: center;
   }
-  .price-inner {
-    max-width: 900px;
+  .price-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
+    align-items: center;
+    gap: clamp(40px, 6vw, 88px);
+    max-width: 1180px;
     margin: 0 auto;
     padding: 0 24px;
   }
   .price-title {
-    margin-bottom: 36px;
-    font-size: var(--fs-display);
+    margin-bottom: 32px;
+    font-size: var(--fs-h1);
     font-weight: 700;
     line-height: 1.08;
     letter-spacing: -.045em;
     text-wrap: balance;
   }
   .price-inner p {
-    max-width: 640px;
-    margin: 0 auto 20px;
+    max-width: 560px;
     text-wrap: pretty;
   }
-  /* Ticket: due metà con gli incavi sulla linea di strappo */
-  .ticket-wrap {
-    max-width: 948px;
-    margin: clamp(44px, 5vw, 64px) auto 0;
-    padding: 0 24px;
-  }
+  .price-inner p + p { margin-top: 20px; }
+  /* Ticket verticale: due metà con gli incavi sulla linea di strappo */
   .ticket {
     --notch: 16px;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
-    text-align: left;
+    width: 100%;
     filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .5));
   }
   .ticket-main,
@@ -1027,12 +1023,12 @@
     mask-composite: intersect;
   }
   .ticket-main {
-    padding: clamp(28px, 4vw, 44px);
-    border-radius: 20px 0 0 20px;
+    padding: clamp(28px, 3vw, 36px);
+    border-radius: 20px 20px 0 0;
     background: #F5ECE4;
     color: #050507;
-    -webkit-mask-image: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
-    mask-image: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+    -webkit-mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+    mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
   }
   .ticket-stub {
     position: relative;
@@ -1041,20 +1037,20 @@
     align-items: center;
     justify-content: center;
     padding: 32px 28px;
-    border-radius: 0 20px 20px 0;
+    border-radius: 0 0 20px 20px;
     background: #FC6A0A;
     color: #050507;
     text-align: center;
-    -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000);
-    mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000);
+    -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
+    mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
   }
   .ticket-stub::before { /* linea di strappo */
     content: "";
     position: absolute;
-    top: 24px;
-    bottom: 24px;
-    left: -1px;
-    border-left: 2px dashed #050507;
+    top: -1px;
+    left: 24px;
+    right: 24px;
+    border-top: 2px dashed #050507;
   }
   .ticket-title {
     font-size: var(--fs-h2);
@@ -1094,7 +1090,7 @@
   .ticket-info {
     display: flex;
     flex-wrap: wrap;
-    gap: 16px 36px;
+    gap: 16px 28px;
     margin-top: 28px;
     padding-top: 22px;
     border-top: 1px solid rgba(5, 5, 7, .18);
@@ -1114,7 +1110,7 @@
     line-height: 1.2;
   }
   .ticket-price {
-    margin: 4px 0 24px;
+    margin: 2px 0 20px;
     font-size: clamp(5.5rem, 10vw, 7rem);
     font-weight: 800;
     line-height: 1;
@@ -1136,26 +1132,25 @@
   }
   .ticket-btn:hover { background: #292929; }
   .ticket-btn:focus-visible { outline: 3px solid #050507; outline-offset: 3px; }
-  @media (max-width: 767px) {
-    .ticket { grid-template-columns: minmax(0, 1fr); }
-    .ticket-main {
-      border-radius: 20px 20px 0 0;
-      -webkit-mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
-      mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+  /* Interazione: inclinazione col mouse, tagliando che si stacca */
+  @media (prefers-reduced-motion: no-preference) {
+    .ticket {
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+      transition: transform .25s ease-out;
     }
     .ticket-stub {
-      border-radius: 0 0 20px 20px;
-      -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
-      mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
+      transform-origin: 0 0;
+      transition: transform .45s cubic-bezier(.16,1,.3,1);
     }
-    .ticket-stub::before {
-      top: -1px;
-      right: 24px;
-      bottom: auto;
-      left: 24px;
-      border-top: 2px dashed #050507;
-      border-left: 0;
+    @media (hover: hover) {
+      .ticket:hover .ticket-stub { transform: translateY(8px) rotate(1.5deg); }
     }
+    .ticket:has(.ticket-btn:focus-visible) .ticket-stub { transform: translateY(8px) rotate(1.5deg); }
+    .ticket.is-torn .ticket-stub { transform: translate(10px, 30px) rotate(5deg); }
+  }
+  @media (max-width: 900px) {
+    .price-grid { grid-template-columns: minmax(0, 1fr); }
+    .ticket { max-width: 460px; margin: 0 auto; }
   }
   @media (max-width: 575px) {
     .price-title { font-size: clamp(2.25rem, 11vw, 3.125rem); }
@@ -1465,13 +1460,13 @@
   </section>
 
   <section class="price-section" id="s-prezzo">
-    <div class="price-inner">
-      <h2 class="price-title">“Ma <span class="accent-bold">quanto costa</span> un lavoro del genere?”</h2>
-      <p>Ogni progetto ha <strong>esigenze differenti</strong>. Il prezzo dipende dalla complessità, dalle funzionalità richieste e dal lavoro necessario.</p>
-      <p>Possiamo parlarne durante una <strong class="accent-bold">call gratuita</strong>: analizzeremo il tuo progetto e ti preparerò un <strong class="underline-clean">preventivo chiaro, senza alcun obbligo</strong>.</p>
-    </div>
+    <div class="price-grid">
+      <div class="price-inner">
+        <h2 class="price-title">“Ma <span class="accent-bold">quanto costa</span> un lavoro del genere?”</h2>
+        <p>Ogni progetto ha <strong>esigenze differenti</strong>. Il prezzo dipende dalla complessità, dalle funzionalità richieste e dal lavoro necessario.</p>
+        <p>Possiamo parlarne durante una <strong class="accent-bold">call gratuita</strong>: analizzeremo il tuo progetto e ti preparerò un <strong class="underline-clean">preventivo chiaro, senza alcun obbligo</strong>.</p>
+      </div>
 
-    <div class="ticket-wrap">
       <article class="ticket">
         <div class="ticket-main">
           <h3 class="ticket-title">Call conoscitiva</h3>
@@ -1673,6 +1668,33 @@
       } else {
         video.controls = true;
       }
+    })();
+  </script>
+  <script>
+    // Ticket: si inclina seguendo il mouse, al click il tagliando si strappa
+    (() => {
+      const ticket = document.querySelector('.ticket');
+      if (!ticket) return;
+      const MAX_TILT = 6; // gradi
+      if (window.matchMedia('(hover: hover)').matches) {
+        ticket.addEventListener('mousemove', (e) => {
+          const r = ticket.getBoundingClientRect();
+          const x = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) - 0.5;
+          const y = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) - 0.5;
+          ticket.style.setProperty('--ry', `${(x * 2 * MAX_TILT).toFixed(2)}deg`);
+          ticket.style.setProperty('--rx', `${(-y * 2 * MAX_TILT).toFixed(2)}deg`);
+        }, { passive: true });
+        ticket.addEventListener('mouseleave', () => {
+          ticket.style.removeProperty('--rx');
+          ticket.style.removeProperty('--ry');
+        });
+      }
+      let timer = 0;
+      ticket.querySelector('.ticket-btn').addEventListener('click', () => {
+        ticket.classList.add('is-torn');
+        clearTimeout(timer);
+        timer = setTimeout(() => ticket.classList.remove('is-torn'), 1400);
+      });
     })();
   </script>
   <script>
