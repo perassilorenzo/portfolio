@@ -567,6 +567,148 @@
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
       .title-wave{display:none!important}
     }
+
+  .why-cards-section {
+    background-color: #292929; /* Jet */
+    color: #F5ECE4;            /* Linen */
+    padding: clamp(64px, 9vw, 120px) var(--side-pad, 24px);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+  }
+
+  .why-title {
+    font-size: clamp(26px, 4vw, 38px);
+    line-height: 1.2;
+    text-align: center;
+    margin: 0 0 48px;
+  }
+
+  .credit-deck {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0;
+    padding: 28px 0 40px;
+  }
+
+  /* Stile base credit card */
+  .credit-card {
+    position: relative;
+    width: 100%;
+    max-width: 310px;
+    min-height: 215px;
+    padding: 22px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #333232 0%, #242424 100%);
+    border: 1px solid #585757;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, z-index 0s;
+    cursor: default;
+  }
+
+  /* Card centrale dritta e in primo piano */
+  .card-center {
+    z-index: 2;
+    transform: translateY(-10px) scale(1.04);
+    border-color: #FC6A0A;
+    box-shadow:
+      0 24px 50px rgba(0, 0, 0, 0.6),
+      0 0 28px rgba(252, 106, 10, 0.16);
+  }
+
+  /* Card laterali inclinate */
+  .card-left {
+    z-index: 1;
+    margin-right: -24px;
+    transform: rotate(-7deg) translateY(14px);
+  }
+
+  .card-right {
+    z-index: 1;
+    margin-left: -24px;
+    transform: rotate(7deg) translateY(14px);
+  }
+
+  /* Effetto hover: si raddrizzano leggermente e passano davanti */
+  .credit-card:hover {
+    z-index: 3;
+    transform: rotate(0deg) translateY(-14px) scale(1.04);
+    border-color: #FC6A0A;
+    box-shadow: 0 26px 56px rgba(0, 0, 0, 0.65);
+  }
+
+  /* Parte alta stile credit card (chip + codice) */
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .card-chip {
+    width: 36px;
+    height: 26px;
+    border-radius: 5px;
+    border: 1px solid #6f6d6d;
+    background: linear-gradient(135deg, #585757 0%, #3a3939 100%);
+  }
+
+  .card-chip.chip-accent {
+    border-color: #FC6A0A;
+    background: linear-gradient(135deg, #FC6A0A 0%, #E74504 100%);
+  }
+
+  .card-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    color: #9e9891;
+  }
+
+  .card-code.accent {
+    color: #FC6A0A;
+    font-weight: 700;
+  }
+
+  /* Titolo e testo in basso */
+  .card-body h3 {
+    font-size: 19px;
+    font-weight: 700;
+    color: #F5ECE4;
+    margin: 0 0 8px;
+    line-height: 1.25;
+  }
+
+  .card-body p {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #d6cec6;
+    margin: 0;
+  }
+
+  /* Su mobile si impilano pulite e dritte */
+  @media (max-width: 820px) {
+    .credit-deck {
+      flex-direction: column;
+      gap: 20px;
+      padding: 12px 0;
+    }
+
+    .card-left,
+    .card-center,
+    .card-right {
+      margin: 0;
+      max-width: 360px;
+      transform: none;
+    }
+
+    .credit-card:hover {
+      transform: translateY(-4px);
+    }
+  }
   </style>
 </head>
 <body>
@@ -738,6 +880,58 @@
   </div>
 
   <section class="light-section" id="s-spiego"></section>
+
+  <section class="why-cards-section" id="s-perche">
+    <!-- Titolo nella colonna stretta -->
+    <div class="narrow-col">
+      <h2 class="why-title">
+        Perché proprio <span class="accent-bold">questa soluzione</span>?
+      </h2>
+    </div>
+
+    <!-- 3 Credit Card nella colonna larga -->
+    <div class="wide-col">
+      <div class="credit-deck">
+
+        <!-- Card 1 (sinistra, inclinata) -->
+        <article class="credit-card card-left">
+          <div class="card-top">
+            <div class="card-chip"></div>
+            <span class="card-code">01 / CONV</span>
+          </div>
+          <div class="card-body">
+            <h3>Più conversioni</h3>
+            <p>Un percorso progettato intorno a un unico obiettivo, invece di lasciare il visitatore libero di perdersi</p>
+          </div>
+        </article>
+
+        <!-- Card 2 (centrale, dritta e in evidenza) -->
+        <article class="credit-card card-center">
+          <div class="card-top">
+            <div class="card-chip chip-accent"></div>
+            <span class="card-code accent">02 / MATCH</span>
+          </div>
+          <div class="card-body">
+            <h3>Coerenza con le inserzioni</h3>
+            <p>Il messaggio dell’annuncio continua nella pagina. L’utente trova esattamente ciò che si aspettava</p>
+          </div>
+        </article>
+
+        <!-- Card 3 (destra, inclinata) -->
+        <article class="credit-card card-right">
+          <div class="card-top">
+            <div class="card-chip"></div>
+            <span class="card-code">03 / FLOW</span>
+          </div>
+          <div class="card-body">
+            <h3>Comunicazione più efficace</h3>
+            <p>Il possibile cliente viene accompagnato dall’annuncio al sito, mostrando servizi, vantaggi e prezzi</p>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
   <script>
     // Anima la barra verticale in base allo scroll della sezione
     (function () {
