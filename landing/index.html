@@ -515,9 +515,20 @@
       display: block;
       filter: grayscale(1) brightness(0.27);
     }
+    .bg-solution-band{
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      height: clamp(96px, 18vw, 240px);
+      background: #ffffff;
+      z-index: 1;
+    }
     .bg-solution-overlay{
       position: absolute;
       inset: 0;
+      z-index: 2;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -525,13 +536,12 @@
       gap: clamp(8px, 1.6vw, 24px);
       padding: 0 24px;
       text-align: center;
-      background: rgba(41,41,41,0.12);
     }
     .bg-solution-kicker,
     .bg-solution-note{
       margin: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      color: #F5ECE4;
+      color: #050507;
       line-height: 1.2;
     }
     .bg-solution-kicker{
@@ -546,22 +556,13 @@
       line-height: 0.95;
       letter-spacing: -0.02em;
       text-transform: uppercase;
-      color: #F5ECE4;
+      color: #050507;
     }
     .bg-solution-note{
       font-size: clamp(9px, 1vw, 13px);
       font-weight: 400;
-      color: #cfc8c0;
+      color: #050507;
       letter-spacing: 0.02em;
-    }
-    /* Banda bianca full-bleed sotto la scritta, solo sulla fascia centrale dell'immagine */
-    .bg-solution-band{
-      display: block;
-      flex: 0 0 auto;
-      width: 100vw;
-      margin-left: calc(50% - 50vw);
-      height: clamp(10px, 1.8vw, 28px);
-      background: #ffffff;
     }
 
     @media (prefers-reduced-motion:reduce){
@@ -731,10 +732,10 @@
 
   <div class="bg-solution">
     <img class="bg-solution-img" src="../landing-assets/bg-solutions.jpg" alt="" width="1199" height="487" loading="lazy" decoding="async" />
+    <span class="bg-solution-band" aria-hidden="true"></span>
     <div class="bg-solution-overlay">
       <p class="bg-solution-kicker">Ma perché una</p>
       <p class="bg-solution-title">LANDING PAGE</p>
-      <span class="bg-solution-band" aria-hidden="true"></span>
       <p class="bg-solution-note">(sotto ti spiego)</p>
     </div>
   </div>
