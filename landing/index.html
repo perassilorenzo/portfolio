@@ -559,7 +559,7 @@
       width: 100%;
       background: #F5ECE4;
       color: #050507;
-      padding: clamp(64px, 8vw, 112px) 0;
+      padding: 0;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
     }
 
@@ -569,7 +569,7 @@
     }
 
   .why-cards-section {
-    background-color: #292929; /* Jet */
+    background-color: transparent; /* dentro la parte bianca */
     color: #F5ECE4;            /* Linen */
     padding: clamp(64px, 9vw, 120px) var(--side-pad, 24px);
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -581,6 +581,7 @@
     line-height: 1.2;
     text-align: center;
     margin: 0 0 48px;
+    color: #050507;
   }
 
   .credit-deck {
@@ -879,9 +880,8 @@
     </div>
   </div>
 
-  <section class="light-section" id="s-spiego"></section>
-
-  <section class="why-cards-section" id="s-perche">
+  <section class="light-section" id="s-spiego">
+    <div class="why-cards-section" id="s-perche">
     <!-- Titolo nella colonna stretta -->
     <div class="narrow-col">
       <h2 class="why-title">
@@ -931,6 +931,7 @@
 
       </div>
     </div>
+      </div>
   </section>
   <script>
     // Anima la barra verticale in base allo scroll della sezione
