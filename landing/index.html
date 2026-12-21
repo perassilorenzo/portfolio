@@ -584,10 +584,16 @@
     margin: 0 0 56px;
   }
 
-  /* La chiave dell'effetto dell'immagine: perspective sul contenitore padre */
+  .accent-bold,
+  .accent {
+    color: #FC6A0A;
+    font-weight: 700;
+  }
+
+  /* Prospettiva 3D */
   .perspective-stage {
     width: 100%;
-    max-width: 1120px;
+    max-width: 1180px;
     margin: 0 auto;
     perspective: 1100px;
   }
@@ -596,132 +602,142 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    gap: clamp(16px, 2.5vw, 28px);
+    gap: clamp(14px, 2vw, 24px);
     transform-style: preserve-3d;
   }
 
-  /* Card quadrata / credit-card in stile glass scuro */
-  .p-card {
+  /* Proporzioni reali da carta di credito (Black Card opaca) */
+  .black-card {
+    position: relative;
     width: 100%;
-    max-width: 330px;
-    min-height: 330px;
-    padding: 22px;
-    border-radius: 18px;
-    background: rgba(32, 31, 30, 0.88);
-    border: 1px solid rgba(245, 236, 228, 0.14);
-    backdrop-filter: blur(10px);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    max-width: 360px;
+    aspect-ratio: 1.586 / 1;
+    padding: 22px 24px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, #141414 0%, #050505 100%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    text-align: center;
+    text-align: left;
     transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
                 border-color 0.3s ease,
-                opacity 0.3s ease;
+                opacity 0.3s ease,
+                box-shadow 0.3s ease;
   }
 
-  /* Prospettiva 3D sull'asse Y (effetto curvo avvolgente) */
+  /* Prospettiva 3D sull'asse Y */
   .p-card-left {
-    transform: rotateY(22deg) scale(0.95);
-    opacity: 0.78;
+    transform: rotateY(22deg) scale(0.94);
+    opacity: 0.82;
   }
 
   .p-card-center {
-    transform: translateZ(36px) scale(1.02);
-    border-color: rgba(252, 106, 10, 0.55);
+    transform: translateZ(36px) scale(1.03);
+    border-color: rgba(252, 106, 10, 0.45);
     box-shadow:
-      0 28px 60px rgba(0, 0, 0, 0.65),
-      0 0 32px rgba(252, 106, 10, 0.14);
+      0 28px 60px rgba(0, 0, 0, 0.78),
+      0 0 28px rgba(252, 106, 10, 0.14);
     z-index: 2;
   }
 
   .p-card-right {
-    transform: rotateY(-22deg) scale(0.95);
-    opacity: 0.78;
+    transform: rotateY(-22deg) scale(0.94);
+    opacity: 0.82;
   }
 
-  /* Al passaggio del mouse la card laterale si raddrizza e viene avanti */
-  .p-card:hover {
-    transform: rotateY(0deg) translateZ(48px) scale(1.03);
+  .black-card:hover {
+    transform: rotateY(0deg) translateZ(48px) scale(1.04);
     opacity: 1;
     border-color: #FC6A0A;
   }
 
-  /* Top bar (chip + codice) */
-  .p-card-top,
-  .p-card-bottom {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: rgba(245, 236, 228, 0.5);
-  }
-
-  .p-chip {
-    width: 28px;
-    height: 18px;
-    border-radius: 4px;
-    border: 1px solid #585757;
-    background: #3d3c3c;
-  }
-
-  .p-chip.chip-accent {
-    border-color: #FC6A0A;
-    background: linear-gradient(135deg, #FC6A0A 0%, #E74504 100%);
-  }
-
-  .accent {
-    color: #FC6A0A;
-    font-weight: 700;
-  }
-
-  /* Corpo centrale con icona, titolo e testo */
-  .p-card-center {
+  /* Chip metallico EMV */
+  .bc-middle {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    padding: 16px 0;
+    gap: 14px;
+    margin-top: 8px;
   }
 
-  .p-icon {
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: rgba(245, 236, 228, 0.07);
-    border: 1px solid rgba(245, 236, 228, 0.14);
-    display: grid;
-    place-items: center;
-    font-size: 22px;
-    color: #F5ECE4;
-    margin-bottom: 4px;
+  .bc-chip {
+    width: 44px;
+    height: 32px;
+    border-radius: 6px;
+    position: relative;
+    background: linear-gradient(135deg, #c9c3b8 0%, #8e887f 50%, #5c5852 100%);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    overflow: hidden;
   }
 
-  .p-icon.icon-accent {
-    background: rgba(252, 106, 10, 0.15);
-    border-color: #FC6A0A;
-    color: #FC6A0A;
+  .bc-chip.chip-gold {
+    background: linear-gradient(135deg, #f3d27a 0%, #d4a13b 50%, #a6781f 100%);
+    border-color: rgba(255, 232, 163, 0.5);
   }
 
-  .p-card h3 {
-    font-size: 20px;
+  /* Linee interne del chip */
+  .bc-chip::before,
+  .bc-chip::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(0, 0, 0, 0.28);
+  }
+
+  .bc-chip::before {
+    inset: 9px -1px;
+    border-left: none;
+    border-right: none;
+  }
+
+  .bc-chip::after {
+    top: -1px;
+    bottom: -1px;
+    left: 14px;
+    right: 14px;
+    border-top: none;
+    border-bottom: none;
+  }
+
+  /* Testo interno */
+  .bc-text h3 {
+    font-size: 18px;
     font-weight: 700;
     color: #F5ECE4;
-    margin: 0;
-    line-height: 1.25;
+    margin: 0 0 6px;
+    line-height: 1.2;
   }
 
-  .p-card p {
-    font-size: 14px;
-    line-height: 1.5;
+  .bc-text p {
+    font-size: 12.5px;
+    line-height: 1.45;
     color: rgba(245, 236, 228, 0.72);
     margin: 0;
   }
 
+  /* Footer della carta: codice a sinistra, icona NFC a destra */
+  .bc-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .bc-num {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    color: rgba(245, 236, 228, 0.45);
+  }
+
+  .bc-nfc {
+    width: 22px;
+    height: 22px;
+    color: rgba(245, 236, 228, 0.55);
+    transform: rotate(180deg); /* Onde orientate verso destra come nella Black Card */
+  }
+
   /* Su mobile si impilano dritte in verticale */
-  @media (max-width: 860px) {
+  @media (max-width: 900px) {
     .perspective-stage {
       perspective: none;
     }
@@ -731,13 +747,15 @@
       gap: 20px;
     }
 
+    .black-card {
+      max-width: 380px;
+    }
+
     .p-card-left,
     .p-card-center,
     .p-card-right {
       transform: none;
       opacity: 1;
-      max-width: 380px;
-      min-height: 260px;
     }
   }
 
@@ -924,54 +942,60 @@
     <div class="perspective-stage">
       <div class="cards-3d-row">
 
-        <!-- Card Sinistra (inclinata in prospettiva 3D verso l'interno) -->
-        <article class="p-card p-card-left">
-          <div class="p-card-top">
-            <span class="p-chip"></span>
-            <span class="p-meta">01 / CONV</span>
+        <!-- Card Sinistra (inclinata in prospettiva 3D) -->
+        <article class="black-card p-card-left">
+          <div class="bc-middle">
+            <div class="bc-chip"></div>
+            <div class="bc-text">
+              <h3>Più conversioni</h3>
+              <p>Un percorso progettato intorno a un unico obiettivo, invece di lasciare il visitatore libero di perdersi</p>
+            </div>
           </div>
-          <div class="p-card-center">
-            <div class="p-icon">↗</div>
-            <h3>Più conversioni</h3>
-            <p>Un percorso progettato intorno a un unico obiettivo, invece di lasciare il visitatore libero di perdersi</p>
-          </div>
-          <div class="p-card-bottom">
-            <span>FOCUS</span>
-            <span>100%</span>
-          </div>
-        </article>
-
-        <!-- Card Centrale (piatta, nitida, in primo piano) -->
-        <article class="p-card p-card-center">
-          <div class="p-card-top">
-            <span class="p-chip chip-accent"></span>
-            <span class="p-meta accent">02 / MATCH</span>
-          </div>
-          <div class="p-card-center">
-            <div class="p-icon icon-accent">◎</div>
-            <h3>Coerenza con le inserzioni</h3>
-            <p>Il messaggio dell’annuncio continua nella pagina. L’utente trova esattamente ciò che si aspettava</p>
-          </div>
-          <div class="p-card-bottom">
-            <span>ALLINEAMENTO</span>
-            <span class="accent">1:1</span>
+          <div class="bc-bottom">
+            <span class="bc-num">01 / CONV</span>
+            <svg class="bc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+              <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+              <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+            </svg>
           </div>
         </article>
 
-        <!-- Card Destra (inclinata in prospettiva 3D verso l'interno) -->
-        <article class="p-card p-card-right">
-          <div class="p-card-top">
-            <span class="p-chip"></span>
-            <span class="p-meta">03 / FLOW</span>
+        <!-- Card Centrale (piatta, nera opaca, in primo piano) -->
+        <article class="black-card p-card-center">
+          <div class="bc-middle">
+            <div class="bc-chip chip-gold"></div>
+            <div class="bc-text">
+              <h3>Coerenza con le inserzioni</h3>
+              <p>Il messaggio dell’annuncio continua nella pagina. L’utente trova esattamente ciò che si aspettava</p>
+            </div>
           </div>
-          <div class="p-card-center">
-            <div class="p-icon">→</div>
-            <h3>Comunicazione più efficace</h3>
-            <p>Il possibile cliente viene accompagnato dall’annuncio al sito, mostrando servizi, vantaggi e prezzi</p>
+          <div class="bc-bottom">
+            <span class="bc-num accent">02 / MATCH</span>
+            <svg class="bc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+              <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+              <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+            </svg>
           </div>
-          <div class="p-card-bottom">
-            <span>PERCORSO</span>
-            <span>LINEARE</span>
+        </article>
+
+        <!-- Card Destra (inclinata in prospettiva 3D) -->
+        <article class="black-card p-card-right">
+          <div class="bc-middle">
+            <div class="bc-chip"></div>
+            <div class="bc-text">
+              <h3>Comunicazione più efficace</h3>
+              <p>Il possibile cliente viene accompagnato dall’annuncio al sito, mostrando servizi, vantaggi e prezzi</p>
+            </div>
+          </div>
+          <div class="bc-bottom">
+            <span class="bc-num">03 / FLOW</span>
+            <svg class="bc-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M8.5 16.5a5 5 0 0 1 0-9" />
+              <path d="M12 19a8.5 8.5 0 0 1 0-14" />
+              <path d="M15.5 21.5a12 12 0 0 1 0-19" />
+            </svg>
           </div>
         </article>
 
