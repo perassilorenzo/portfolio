@@ -33,7 +33,7 @@
       /* Layout editoriale */
       --col-narrow: 600px; /* testo/paragrafi */
       --col-wide: 920px;   /* immagini, diagrammi, tabelle/confronti, calendario */
-      --side-pad: clamp(24px, 8vw, 96px);
+      --side-pad: clamp(24px, 10vw, 160px); /* molto spazio ai lati */
     }
     *,*::before,*::after{box-sizing:border-box}
     *{margin:0;padding:0}
@@ -217,7 +217,7 @@
 
     /* ===== Layout editoriale ===== */
     .editorial-section {
-      background-color: var(--bg); /* stesso sfondo dell'hero */
+      background: transparent; /* nessuno sfondo */
       color: var(--text);
       padding: clamp(48px, 7vw, 88px) var(--side-pad);
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -237,27 +237,30 @@
       margin: 0 auto;
     }
 
-    /* Sezione confronto: verticale, stretta, molto spazio ai lati */
+    /* Confronto: testo a sinistra, immagine a destra - piccolo e molto spazio ai lati */
     .diff-row {
       width: 100%;
-      max-width: 520px; /* stretto = margini laterali ampi su desktop */
+      max-width: 760px; /* stretto rispetto alla pagina = tanto spazio ai lati */
       margin: 0 auto;
       display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: clamp(28px, 4vw, 40px);
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(20px, 4vw, 48px);
     }
 
     .diff-copy {
-      width: 100%;
+      flex: 1 1 320px;
+      min-width: 0;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 18px;
     }
 
     .diff-copy p {
-      font-size: var(--fs-h6); /* 19.2px - scala tipografica */
-      line-height: 1.65;
+      font-size: var(--fs-p); /* 16px, più piccolo */
+      line-height: 1.7;
       font-weight: 400;
       color: #F5ECE4;
       margin: 0;
@@ -285,31 +288,34 @@
     }
 
     .diff-visual {
-      width: 100%;
+      flex: 0 0 auto;
+      width: min(280px, 38vw);
       display: flex;
       justify-content: center;
       align-items: center;
-      margin-top: 8px;
     }
 
     .diff-visual img {
       width: 100%;
-      max-width: 340px; /* più piccolo */
+      max-width: 280px; /* più piccolo */
       height: auto;
       display: block;
-      border-radius: 8px;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
     }
 
-    @media (max-width: 600px) {
+    @media (max-width: 760px) {
       .diff-row {
-        max-width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        max-width: 520px;
       }
-      .diff-copy p {
-        font-size: var(--fs-p); /* 16px su mobile, sempre in scala */
-        line-height: 1.7;
-      }
-      .diff-visual img {
-        max-width: 300px;
+      .diff-visual {
+        width: 100%;
+        max-width: 260px;
+        align-self: center;
       }
     }
 
@@ -359,7 +365,7 @@
 
   <section class="editorial-section" id="s-differenza">
     <div class="diff-row">
-      <!-- Testo -->
+      <!-- Testo a sinistra -->
       <div class="diff-copy">
         <p>
           Sì, siamo su un <span class="accent-bold">sito web</span>.
@@ -377,14 +383,14 @@
         </p>
       </div>
 
-      <!-- Immagine sotto (più piccola, colonna stretta) -->
+      <!-- Immagine a destra -->
       <div class="diff-visual">
         <img
           src="../landing-assets/website-landing.png"
           alt="Confronto tra pagine di un sito web tradizionale e una landing page dedicata"
           loading="lazy"
-          width="2000"
-          height="2000"
+          width="864"
+          height="1152"
         />
       </div>
     </div>
