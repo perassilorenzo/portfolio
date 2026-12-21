@@ -1897,118 +1897,110 @@
     .pass-cta b { font-size: 17px; }
   }
 
-  /* ===== Barra in alto: capsula sospesa, nome e una sola azione ===== */
+  /* ===== Barra in alto: nella hero solo un bottone in vetro, scorrendo compare il nome ===== */
   .top-nav {
     position: fixed;
     z-index: 40;
-    top: 16px;
-    left: 50%;
+    inset: 0 0 auto;
+    border-bottom: 1px solid transparent;
+    transition: transform .4s cubic-bezier(.16,1,.3,1), background-color .3s ease, border-color .3s ease;
+  }
+  .top-nav.is-solid { background: #050507; border-color: rgba(245,236,228,.12); }
+  .top-nav.is-hidden:not(:focus-within) { transform: translateY(-101%); }
+  .top-nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    width: min(460px, calc(100% - 32px));
-    padding: 7px 7px 7px 10px;
-    border-radius: 99px;
-    background: #1b1918;
-    box-shadow: inset 0 0 0 1px rgba(245,236,228,.14), 0 14px 34px rgba(0,0,0,.45);
-    transform: translateX(-50%);
-    transition: transform .45s cubic-bezier(.16,1,.3,1);
+    max-width: 1180px;
+    height: 68px;
+    margin: 0 auto;
+    padding: 0 24px;
   }
-  .top-nav.is-hidden:not(:focus-within) { transform: translate(-50%, calc(-100% - 40px)); }
-  .top-nav a { font-weight: 600; line-height: 1.2; text-decoration: none; white-space: nowrap; }
-  .top-nav-name { display: flex; align-items: center; gap: 11px; padding: 4px 0; color: #F5ECE4; font-size: 1.0625rem; letter-spacing: -.025em; }
-  .top-nav-mark { /* l'arco della hero: si gira al passaggio */
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 50% 12%, #050507 26%, #E74504 50%, #FC6A0A 68%, #FFE7B0 80%, #050507 83%);
-    transition: transform .7s cubic-bezier(.16,1,.3,1);
-  }
+  .top-nav a { color: #F5ECE4; font-size: 1rem; font-weight: 600; line-height: 1.2; letter-spacing: -.015em; text-decoration: none; white-space: nowrap; }
+  .top-nav-name { padding: 12px 0; transition: opacity .3s ease, visibility .3s; }
+  .top-nav:not(.is-solid) .top-nav-name { visibility: hidden; opacity: 0; }
   .top-nav .top-nav-cta {
-    padding: 14px 20px;
+    padding: 12px 18px;
     border-radius: 99px;
-    background: #FC6A0A;
-    color: #050507;
-    font-size: 1rem;
-    font-weight: 700;
+    background: rgba(245,236,228,.1);
+    box-shadow: inset 0 0 0 1px rgba(245,236,228,.2);
     transition: background-color .2s ease;
   }
-  @media (hover: hover) {
-    .top-nav .top-nav-cta:hover { background: #FF8A3D; }
-    .top-nav-name:hover .top-nav-mark { transform: rotate(180deg); }
+  @media (hover: hover) { .top-nav .top-nav-cta:hover { background: rgba(245,236,228,.2); } }
+  .top-nav a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 3px; }
+  @media (min-width: 768px) { /* su telefono la sfocatura rallenta lo scroll */
+    .top-nav.is-solid { background: rgba(5,5,7,.88); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
   }
-  .top-nav a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 3px; border-radius: 99px; }
-  @media (max-width: 374px) { .top-nav-mark { display: none; } .top-nav { gap: 8px; padding-left: 16px; } .top-nav .top-nav-cta { padding-inline: 14px; } .top-nav-name, .top-nav .top-nav-cta { font-size: .9375rem; } }
-  @media (prefers-reduced-motion: reduce) { .top-nav, .top-nav-mark { transition: none; } }
+  @media (max-width: 575px) { .top-nav-inner { height: 62px; padding: 0 20px; } }
+  @media (prefers-reduced-motion: reduce) { .top-nav, .top-nav-name { transition: none; } }
 
-  /* ===== Footer: il tagliando del ticket, a tutta pagina ===== */
-  .site-footer {
-    --notch: clamp(18px, 2.6vw, 34px);
-    position: relative;
-    overflow: hidden;
-    padding: clamp(56px, 7vw, 96px) 24px 28px;
-    background:
-      radial-gradient(circle var(--notch) at 0 0, #050507 97%, transparent),
-      radial-gradient(circle var(--notch) at 100% 0, #050507 97%, transparent),
-      #FC6A0A;
-    color: #050507;
-  }
-  .site-footer::before { /* linea di strappo */
-    content: "";
-    position: absolute;
-    top: -3px;
-    left: calc(var(--notch) + 12px);
-    right: calc(var(--notch) + 12px);
-    border-top: 6px dashed #050507;
-  }
+  /* ===== Footer ===== */
+  .site-footer { overflow: hidden; background: #141414; color: #F5ECE4; }
+  .site-footer-inner { max-width: 1328px; margin: 0 auto; padding: clamp(56px, 6vw, 80px) 24px 0; }
   .site-footer-top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px 48px;
-  }
-  .site-footer-about { max-width: 21em; font-size: var(--fs-h3); font-weight: 600; line-height: 1.2; letter-spacing: -.035em; text-wrap: balance; }
-  .site-footer-links { display: flex; gap: 10px; list-style: none; }
-  .site-footer-links a {
     display: grid;
-    place-items: center;
-    width: 54px;
-    height: 54px;
-    border-radius: 50%;
-    background: #050507;
-    color: #F5ECE4;
-    transition: transform .35s cubic-bezier(.16,1,.3,1), color .2s ease;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 40px clamp(56px, 9vw, 136px);
+    padding-bottom: clamp(48px, 5vw, 72px);
   }
-  .site-footer-links svg { width: 22px; height: 22px; fill: currentColor; }
-  @media (hover: hover) { .site-footer-links a:hover { color: #FC6A0A; transform: translateY(-6px) rotate(-6deg); } }
-  .site-footer-name {
-    margin: clamp(48px, 7vw, 104px) 0 clamp(20px, 2.4vw, 36px) -.04em;
-    font-size: calc((100vw - 48px) / 8.36);
-    font-weight: 800;
-    line-height: .86;
-    letter-spacing: -.065em;
-    text-transform: uppercase;
-    white-space: nowrap;
-  }
-  .site-footer-end {
-    display: flex;
+  .site-footer-logo { font-size: 1.875rem; font-weight: 700; line-height: 1.1; letter-spacing: -.05em; }
+  .site-footer-logo span { color: #FC6A0A; }
+  .site-footer-about { margin-top: 20px; color: #a6a19a; font-size: 1rem; line-height: 1.55; }
+  .site-footer-label { margin-bottom: 10px; color: #a6a19a; font-size: var(--fs-micro); font-weight: 500; line-height: 1.4; }
+  .site-footer ul { list-style: none; }
+  .site-footer ul a {
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: var(--fs-caption);
+    gap: 6px;
+    padding: 9px 0;
+    color: #F5ECE4;
+    font-size: 1rem;
     font-weight: 500;
     line-height: 1.4;
+    text-decoration: none;
+    transition: color .2s ease;
   }
-  .site-footer-end a { padding: 12px 0; color: inherit; font-weight: 700; text-underline-offset: 4px; white-space: nowrap; }
-  .site-footer a:focus-visible { outline: 3px solid #050507; outline-offset: 3px; }
-  @media (max-width: 575px) {
-    .site-footer { padding-inline: 20px; }
-    .site-footer-name { font-size: calc((100vw - 40px) / 4.35); white-space: normal; }
-    .site-footer-links { width: 100%; justify-content: space-between; gap: 6px; } .site-footer-links a { width: min(54px, 15.5vw); height: min(54px, 15.5vw); }
+  .site-footer ul svg { width: 11px; height: 11px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform .3s cubic-bezier(.16,1,.3,1); }
+  @media (hover: hover) {
+    .site-footer ul a:hover { color: #FC6A0A; }
+    .site-footer ul a:hover svg { transform: translate(3px, -3px); }
   }
-  @media (prefers-reduced-motion: reduce) { .site-footer-links a { transition: none; } }
+  .site-footer a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  .site-footer-end {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(245,236,228,.22);
+    color: #a6a19a;
+    font-size: var(--fs-micro);
+    line-height: 1.4;
+  }
+  .site-footer-wide { container-type: inline-size; }
+  .site-footer-word { /* scritta gigante che si spegne verso il basso */
+    display: block;
+    width: max-content;
+    margin: clamp(12px, 2vw, 28px) 0 0 -.045em;
+    padding-bottom: .03em;
+    font-size: 28.7cqw;
+    font-weight: 700;
+    line-height: .98;
+    letter-spacing: -.055em;
+    white-space: nowrap;
+    color: #4d4a47;
+    -webkit-mask-image: linear-gradient(#000 35%, rgba(0,0,0,.12) 90%);
+    mask-image: linear-gradient(#000 35%, rgba(0,0,0,.12) 90%);
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .site-footer-word i { color: #FC6A0A; font-style: normal; }
+  @media (max-width: 699px) {
+    .site-footer-inner { padding-inline: 20px; }
+    .site-footer-top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 24px; }
+    .site-footer-top > :first-child { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) { .site-footer ul a, .site-footer ul svg { transition: none; } }
 
   /* ===== FAQ, sotto l'arco ===== */
   .faq-section {
@@ -2084,8 +2076,10 @@
 <body>
   <div id="bgGlow" class="lp-bg-glow" aria-hidden="true"></div>
   <header class="top-nav" id="topNav">
-    <a class="top-nav-name" href="#top"><span class="top-nav-mark" aria-hidden="true"></span>Lorenzo Perassi</a>
-    <a class="top-nav-cta" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a>
+    <div class="top-nav-inner">
+      <a class="top-nav-name" href="#top">Lorenzo Perassi</a>
+      <a class="top-nav-cta" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a>
+    </div>
   </header>
   <main class="stage">
     <div class="horizon-fade" aria-hidden="true"></div>
@@ -2638,20 +2632,30 @@
   </section>
 
   <footer class="site-footer">
-    <div class="site-footer-top">
-      <p class="site-footer-about">Landing page per aziende, attività, professionisti e creator</p>
-      <ul class="site-footer-links">
-        <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13.601 2.326A7.85 7.85 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.9 7.9 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.9 7.9 0 0 0 13.6 2.326zM7.994 14.521a6.6 6.6 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.56 6.56 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592m3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.73.73 0 0 0-.529.247c-.182.198-.691.677-.691 1.654s.71 1.916.81 2.049c.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232"/></svg></a></li>
-        <li><a href="mailto:perassi.lorenzo1804@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M.05 3.555A2 2 0 0 1 2 2h12a2 2 0 0 1 1.95 1.555L8 8.414zM0 4.697v7.104l5.803-3.558zM6.761 8.83l-6.57 4.027A2 2 0 0 0 2 14h12a2 2 0 0 0 1.808-1.144l-6.57-4.027L8 9.586zm3.436-.586L16 11.801V4.697z"/></svg></a></li>
-        <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.9 3.9 0 0 0-1.417.923A3.9 3.9 0 0 0 .42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.9 3.9 0 0 0 1.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.9 3.9 0 0 0-.923-1.417A3.9 3.9 0 0 0 13.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599s.453.546.598.92c.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.5 2.5 0 0 1-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.5 2.5 0 0 1-.92-.598 2.5 2.5 0 0 1-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233s.008-2.388.046-3.231c.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92s.546-.453.92-.598c.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045zm4.988 1.328a.96.96 0 1 0 0 1.92.96.96 0 0 0 0-1.92m-4.27 1.122a4.109 4.109 0 1 0 0 8.217 4.109 4.109 0 0 0 0-8.217m0 1.441a2.667 2.667 0 1 1 0 5.334 2.667 2.667 0 0 1 0-5.334"/></svg></a></li>
-        <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3z"/></svg></a></li>
-        <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8.051 1.999h.089c.822.003 4.987.033 6.11.335a2.01 2.01 0 0 1 1.415 1.42c.101.38.172.883.22 1.402l.01.104.022.26.008.104c.065.914.073 1.77.074 1.957v.075c-.001.194-.01 1.108-.082 2.06l-.008.105-.009.104c-.05.572-.124 1.14-.235 1.558a2.01 2.01 0 0 1-1.415 1.42c-1.16.312-5.569.334-6.18.335h-.142c-.309 0-1.587-.006-2.927-.052l-.17-.006-.087-.004-.171-.007-.171-.007c-1.11-.049-2.167-.128-2.654-.26a2.01 2.01 0 0 1-1.415-1.419c-.111-.417-.185-.986-.235-1.558L.09 9.82l-.008-.104A31 31 0 0 1 0 7.68v-.123c.002-.215.01-.958.064-1.778l.007-.103.003-.052.008-.104.022-.26.01-.104c.048-.519.119-1.023.22-1.402a2.01 2.01 0 0 1 1.415-1.42c.487-.13 1.544-.21 2.654-.26l.17-.007.172-.006.086-.003.171-.007A100 100 0 0 1 7.858 2zM6.4 5.209v4.818l4.157-2.408z"/></svg></a></li>
-      </ul>
-    </div>
-    <p class="site-footer-name">Lorenzo Perassi</p>
-    <div class="site-footer-end">
-      <span>© 2026, Saluzzo (CN)</span>
-      <a href="#top">Torna su</a>
+    <div class="site-footer-inner">
+      <div class="site-footer-top">
+        <div>
+          <p class="site-footer-logo">lorenzo perassi<span>.</span></p>
+          <p class="site-footer-about">Landing page per aziende, attività,<br />professionisti e creator.</p>
+        </div>
+        <div>
+          <p class="site-footer-label">Scrivimi</p>
+          <ul>
+          <li><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+          <li><a href="mailto:perassi.lorenzo1804@gmail.com">Email<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="site-footer-label">Seguimi</p>
+          <ul>
+          <li><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+          <li><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+          <li><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 10 10 2M3.5 2H10v6.5"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer-end"><span>© 2026 Lorenzo Perassi</span><span>Saluzzo (CN)</span></div>
+      <div class="site-footer-wide" aria-hidden="true"><span class="site-footer-word">lorenzo<i>.</i></span></div>
     </div>
   </footer>
   <script>
@@ -2663,7 +2667,8 @@
       let last = window.scrollY;
       const update = () => {
         const y = Math.max(0, window.scrollY);
-        const h = nav.offsetHeight + 24;
+        const h = nav.offsetHeight;
+        nav.classList.toggle('is-solid', y > 40);
         const busy = pinned.some((el) => {
           const r = el.getBoundingClientRect();
           return r.top < h && r.bottom > h;
