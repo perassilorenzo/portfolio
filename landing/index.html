@@ -554,6 +554,15 @@
       color: #cfc8c0;
       letter-spacing: 0.02em;
     }
+    /* Banda bianca full-bleed sotto la scritta, solo sulla fascia centrale dell'immagine */
+    .bg-solution-band{
+      display: block;
+      flex: 0 0 auto;
+      width: 100vw;
+      margin-left: calc(50% - 50vw);
+      height: clamp(10px, 1.8vw, 28px);
+      background: #ffffff;
+    }
 
     @media (prefers-reduced-motion:reduce){
       .glow,.arc-white,.arc-orange,.arc-deep,.arc-black,.title-wave{animation:none!important}
@@ -725,6 +734,7 @@
     <div class="bg-solution-overlay">
       <p class="bg-solution-kicker">Ma perché una</p>
       <p class="bg-solution-title">LANDING PAGE</p>
+      <span class="bg-solution-band" aria-hidden="true"></span>
       <p class="bg-solution-note">(sotto ti spiego)</p>
     </div>
   </div>
