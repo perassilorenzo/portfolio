@@ -284,7 +284,7 @@
     }
 
     /* ===== Dati: confronto visivo con anello di conversione ===== */
-    .stat-scroll-section{padding:clamp(54px,7vw,88px) 0;color:#F5ECE4;background:radial-gradient(ellipse at 50% 20%,#20201f 0%,#151514 72%);font-family:'Inter',system-ui,-apple-system,sans-serif;overflow:hidden}
+    .stat-scroll-section{padding:clamp(54px,7vw,88px) 0;color:#F5ECE4;background:#292929;font-family:'Inter',system-ui,-apple-system,sans-serif;overflow:hidden}
     .stat-inner{max-width:930px;margin:0 auto;padding:0 28px}
     .stat-title{max-width:820px;margin:0 auto clamp(40px,6vw,64px);font-size:clamp(35px,6.4vw,62px);font-weight:600;line-height:1.04;letter-spacing:-.055em;text-align:center;text-wrap:balance}
     .stat-title-accent{position:relative;color:#FC6A0A;white-space:nowrap}
@@ -297,7 +297,6 @@
     .stat-count-wrap{display:flex;align-items:baseline;gap:4px;font-family:Inter,system-ui,sans-serif;font-size:clamp(57px,8vw,76px);font-weight:700;line-height:.95;letter-spacing:-.07em;font-variant-numeric:tabular-nums;color:#fff}
     .stat-count-wrap small{font-size:.46em;letter-spacing:-.04em}
     .stat-ring-label{margin-top:8px;color:#FC6A0A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9px;letter-spacing:.22em;text-transform:uppercase}
-    .stat-copy-kicker{display:block;margin-bottom:12px;color:#FC6A0A;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase}
     .stat-copy-title{margin:0 0 12px;font-size:clamp(23px,3.2vw,31px);font-weight:600;line-height:1.15;letter-spacing:-.04em;text-wrap:balance}
     .stat-copy-body{margin:0;color:#c6c1ba;font-size:14px;line-height:1.65}
     .stat-comparison{display:flex;align-items:center;gap:10px;margin:19px 0 0;color:#a6a19a;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;letter-spacing:.06em}
@@ -306,7 +305,7 @@
     .stat-source{margin:20px 0 0;color:#89847e;font-size:11px;line-height:1.5}
     .stat-source a{color:#a9a39c;text-decoration:underline;text-underline-offset:3px}
     @property --ring-angle{syntax:'<angle>';inherits:false;initial-value:0deg}
-    @media(max-width:680px){.stat-inner{padding:0 22px}.stat-title{margin-bottom:34px}.stat-layout{grid-template-columns:1fr;gap:25px}.stat-visual{width:min(66vw,230px)}.stat-copy{text-align:center}.stat-copy-kicker{margin-bottom:8px}.stat-copy-title{margin-bottom:8px}.stat-copy-body{max-width:460px;margin:0 auto}.stat-comparison{justify-content:center;margin-top:13px}.stat-source{margin-top:14px}}
+    @media(max-width:680px){.stat-inner{padding:0 22px}.stat-title{margin-bottom:34px}.stat-layout{grid-template-columns:1fr;gap:25px}.stat-visual{width:min(66vw,230px)}.stat-copy{text-align:center}.stat-copy-title{margin-bottom:8px}.stat-copy-body{max-width:460px;margin:0 auto}.stat-comparison{justify-content:center;margin-top:13px}.stat-source{margin-top:14px}}
     @media(prefers-reduced-motion:reduce){.stat-ring{transition:none}}
     @media (max-width: 640px) {
       .social-inner{ gap: 24px; }
@@ -589,10 +588,10 @@
     color: #050507;
     padding: clamp(40px, 5vw, 64px) 0 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow: clip;
+    overflow: visible; /* le ombre delle carte non vengono tagliate */
   }
   .choose-title {
-    margin: 0 0 clamp(28px, 4vw, 44px);
+    margin: 0 0 clamp(12px, 1.6vw, 18px);
     font-size: clamp(28px, 4vw, 40px);
     font-weight: 500;
     line-height: 1.2;
@@ -611,9 +610,9 @@
     top: 0;
     height: 100vh;
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     justify-content: center;
-    padding: 0 clamp(16px, 4vw, 40px);
+    padding: clamp(16px, 3vh, 36px) clamp(16px, 4vw, 40px) 0;
   }
   .me-deck {
     width: 100%;
@@ -753,6 +752,9 @@
       height: auto;
       padding: 0 24px;
     }
+    .choose-title {
+      margin-bottom: clamp(16px, 3vw, 24px);
+    }
     .me-deck {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       max-width: 560px;
@@ -868,7 +870,6 @@
           </div>
         </div>
         <div class="stat-copy">
-          <span class="stat-copy-kicker">Test Google Ads · Instapage</span>
           <h3 class="stat-copy-title">La destinazione fa la differenza.</h3>
           <p class="stat-copy-body">Nel test riportato da Instapage, il traffico diretto a una landing page ha registrato un tasso di conversione pari a tre volte quello della home page.</p>
           <p class="stat-comparison"><strong>Home page&nbsp; 1×</strong><span aria-hidden="true">→</span><strong class="stat-comparison-accent">Landing page&nbsp; 3×</strong></p>
