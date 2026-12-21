@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="hero.css?v=11" />
+  <link rel="stylesheet" href="hero.css?v=12" />
   <style>
     :root {
       --bg:#050507;
@@ -56,6 +56,10 @@
       font-size:var(--fs-p);
       line-height:var(--lh-body);
     }
+    .stage .min-h-screen{min-height:100%}
+    @media (max-width:575px){
+      :root{--fs-p:1.125rem;--fs-small:1rem;--fs-h4:1.25rem;--side-pad:20px}
+    }
     img{max-width:100%;height:auto;display:block}
     /* Selezione testo come nella index base (text-fill: serve per i titoli in gradiente) */
     ::selection{background:#ff6b1a;color:#fff;-webkit-text-fill-color:#fff}
@@ -96,6 +100,8 @@
       width:100%;
       min-height:100vh;
       height:100vh;
+      min-height:100svh; /* telefono: senza la barra del browser */
+      height:100svh;
       overflow:hidden;
       isolation:isolate;
       background:var(--bg);
@@ -425,7 +431,7 @@
       color: #cfc8c0;
       letter-spacing: 0.02em;
     }
-    @media(max-width:600px){.bg-solution-title{font-size:clamp(2.5rem,13.75vw,5rem)}}
+    @media(max-width:600px){.bg-solution-title{font-size:12.6vw}}
 
     /* ===== Sezione: spiegazione sotto bg-solution (sfondo chiaro) ===== */
     .light-section{
@@ -624,16 +630,40 @@
       gap: 20px;
     }
 
-    .black-card {
-      max-width: 380px;
-    }
+    .why-3d-section { padding-bottom: 96px; }
 
-    .p-card-left,
-    .p-card-center,
-    .p-card-right {
+    /* si fermano una sull'altra lasciando leggibile il titolo */
+    .black-card,
+    .black-card:hover {
+      position: sticky;
+      top: calc(24px + var(--i, 0) * 74px);
+      z-index: auto;
+      max-width: 460px;
+      min-height: 250px;
+      aspect-ratio: auto;
+      gap: 24px;
       transform: none;
       opacity: 1;
+      box-shadow: 0 -10px 30px rgba(0, 0, 0, .45), 0 20px 36px rgba(0, 0, 0, .28);
     }
+    .p-card-center { --i: 1; }
+    .p-card-right { --i: 2; }
+    .bc-middle { margin-top: 0; }
+    .bc-chip { position: absolute; top: 22px; right: 22px; }
+    .bc-text h3 {
+      display: flex;
+      align-items: center;
+      min-height: 36px;
+      margin-bottom: 20px;
+      padding-right: 58px;
+      font-size: clamp(1.1rem, 5vw, 1.4rem);
+      line-height: 1.15;
+      letter-spacing: -.03em;
+    }
+    .bc-text p { font-size: 1.125rem; }
+  }
+  @media (max-width: 900px) and (max-height: 560px) {
+    .black-card, .black-card:hover { position: relative; top: 0; }
   }
 
 
@@ -660,7 +690,7 @@
     color: #050507;
     padding: 0;
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow: visible; /* le ombre delle carte non vengono tagliate */
+    overflow-x: clip; overflow-y: visible; /* le ombre delle carte non vengono tagliate */
   }
   .choose-head{
     max-width: 1360px;
@@ -816,24 +846,27 @@
     border: 1px solid rgba(5, 5, 7, 0.12);
   }
 
+  /* iPad e simili: lo sfondo fisso non è supportato */
+  @media (hover: none) {
+    .choose-section {
+      background-image:
+        linear-gradient(180deg, #050507 0%, rgba(5,5,7,.55) 45%, rgba(5,5,7,0) 100%),
+        linear-gradient(90deg, rgba(5,5,7,.75) 0%, rgba(5,5,7,0) 30%, rgba(5,5,7,0) 70%, rgba(5,5,7,.75) 100%),
+        url("../landing-assets/bg-cards-orange.jpg");
+      background-position: center top, center, center;
+      background-size: 100% 240px, 100% 100%, cover;
+      background-attachment: scroll;
+    }
+  }
   @media (max-width: 900px) {
     .choose-section {
-      padding: clamp(40px, 5vw, 64px) 0;
-      background-color: #4e1d02;
+      padding: clamp(56px, 9vw, 80px) 0;
       background-image:
-        linear-gradient(180deg,
-          #050507 0%,
-          rgba(5,5,7,0.92) 18%,
-          rgba(5,5,7,0.62) 42%,
-          rgba(5,5,7,0.28) 70%,
-          rgba(5,5,7,0) 100%),
-        linear-gradient(180deg, rgba(5, 5, 7, 0.5) 0%, rgba(5, 5, 7, 0) 45%, rgba(5, 5, 7, 0.3) 100%),
-        linear-gradient(90deg, #050507 0%, #050507 10%, rgba(5, 5, 7, 0.3) 42%, rgba(5, 5, 7, 0) 70%),
-        linear-gradient(270deg, #050507 0%, #050507 10%, rgba(5, 5, 7, 0.3) 42%, rgba(5, 5, 7, 0) 70%),
+        linear-gradient(180deg, #050507 0%, rgba(5,5,7,.55) 45%, rgba(5,5,7,0) 100%),
+        linear-gradient(90deg, rgba(5,5,7,.75) 0%, rgba(5,5,7,0) 30%, rgba(5,5,7,0) 70%, rgba(5,5,7,.75) 100%),
         url("../landing-assets/bg-cards-orange.jpg");
-      background-repeat: no-repeat;
-      background-position: center top, center top, left top, right top, center top;
-      background-size: 100% clamp(80px, 16vw, 130px), 100% 100%, clamp(360px, 100vw, 720px) 100%, clamp(360px, 100vw, 720px) 100%, contain;
+      background-position: center top, center, center;
+      background-size: 100% 240px, 100% 100%, cover;
       background-attachment: scroll;
     }
     .choose-stage {
@@ -858,10 +891,30 @@
     }
   }
   @media (max-width: 560px) {
+    /* mano di carte da sfogliare col dito */
+    .choose-sticky { padding: 0; }
+    .choose-section { padding-bottom: 40px; }
+    .choose-title { margin-bottom: 8px; padding: 0 20px; }
     .me-deck {
-      grid-template-columns: minmax(0, 1fr);
-    max-width: 320px;
+      display: flex;
+      gap: 16px;
+      max-width: none;
+      padding: 24px calc((100vw - min(68vw, 270px)) / 2) 44px;
+      overflow-x: auto;
+      overscroll-behavior-x: contain;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
     }
+    .me-deck::-webkit-scrollbar { display: none; }
+    .me-card {
+      flex: 0 0 min(68vw, 270px);
+      scroll-snap-align: center;
+    }
+    .mc-face { box-shadow: 0 14px 26px rgba(5, 5, 7, .4); }
+  }
+  @media (max-width: 900px) and (prefers-reduced-motion: no-preference) {
+    .me-card { transform: perspective(1100px) rotateY(0deg); transition: transform .75s cubic-bezier(.16,1,.3,1); }
+    .me-card.is-back { transform: perspective(1100px) rotateY(180deg); }
   }
 
   /* ===== Sezione: chi sono (da #story della index base) ===== */
@@ -1110,6 +1163,10 @@
     font-size: var(--fs-caption);
   }
   @media (max-width: 900px) {
+    .funnel-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 270px); }
+  }
+  @media (max-width: 699px) {
+    .funnel-detail { min-height: 0; }
     .funnel-layout { grid-template-columns: minmax(0, 1fr); }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -1254,6 +1311,10 @@
     .ticket.is-torn .ticket-stub { transform: translate(10px, 30px) rotate(5deg); }
   }
   @media (max-width: 900px) {
+    .price-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 350px); }
+    .price-title { font-size: clamp(2.25rem, 5.2vw, 2.9rem); }
+  }
+  @media (max-width: 699px) {
     .price-grid,
     .results-grid { grid-template-columns: minmax(0, 1fr); }
     .ticket { max-width: 460px; margin: 0 auto; }
@@ -1368,7 +1429,7 @@
     border-radius: calc(var(--u) * 7);
     background: #212121;
     color: #F5ECE4;
-    font-size: calc(var(--u) * 14.5);
+    font-size: max(12px, calc(var(--u) * 14.5));
     line-height: 1.3;
     white-space: nowrap;
     transform: translateY(-50%);
@@ -1632,7 +1693,7 @@
   /* Badge-pulsante appeso al pomello del cursore */
   .pass-stage {
     position: relative;
-    height: 440px;
+    height: 410px;
     margin-top: -22px; /* parte dal centro del pomello */
   }
   .pass-cord { position: absolute; top: 0; left: 0; overflow: visible; pointer-events: none; }
@@ -1677,10 +1738,11 @@
     background: radial-gradient(ellipse 25px 7px at 50% 18px, #1d120b 96%, transparent) no-repeat, #F5ECE4;
     box-shadow: 0 22px 44px rgba(0,0,0,.5), 0 0 40px rgba(252,106,10,.22);
   }
-  .pass-card img { width: 100%; height: auto; aspect-ratio: 3 / 2; pointer-events: none; }
-  .pass-name { display: flex; align-items: baseline; justify-content: space-between; padding: 13px 18px; line-height: 1.1; }
-  .pass-name b { font-size: 25px; font-weight: 800; letter-spacing: -.045em; }
-  .pass-name small { color: rgba(5,5,7,.7); font-size: 14px; }
+  .pass-name { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 20px 0; line-height: 1.1; }
+  .pass-name b { font-size: 20px; font-weight: 700; letter-spacing: -.035em; }
+  .pass-name small { color: rgba(5,5,7,.7); font-size: 15px; }
+  .pass-price { display: block; padding: 20px 18px 0; font-size: calc(var(--w) * .5); font-weight: 800; line-height: .84; letter-spacing: -.07em; }
+  .pass-time { display: block; padding: 16px 20px 22px; font-size: 16px; font-weight: 500; line-height: 1.2; }
   .pass-cta {
     display: flex;
     align-items: center;
@@ -1690,9 +1752,7 @@
     line-height: 1.25;
     transition: background-color .2s ease;
   }
-  .pass-cta > span { display: grid; }
   .pass-cta b { font-size: 21px; font-weight: 700; letter-spacing: -.025em; }
-  .pass-cta small { font-size: 14.5px; font-weight: 500; }
   .pass-cta svg { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.16,1,.3,1); }
   .pass:hover .pass-cta { background: #FF8A3D; }
   .pass:hover .pass-cta svg { transform: translateX(5px); }
@@ -1806,9 +1866,16 @@
     background: #FC6A0A;
     color: #050507;
   }
-  @media (max-width: 860px) {
+  @media (max-width: 1000px) {
+    .final-grid { grid-template-columns: minmax(0, 1fr) 270px; }
+    .final-meter { max-width: 370px; }
+    .pass { --w: 216px; }
+    .phone { height: 560px; }
+  }
+  @media (max-width: 699px) {
     .final-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 40px; }
     .final-copy { width: 100%; max-width: 520px; padding-top: 0; text-align: center; }
+    .final-meter { max-width: none; }
     .phone { width: 290px; }
   }
   @media (prefers-reduced-motion: no-preference) {
@@ -1820,15 +1887,14 @@
   @media (max-width: 575px) {
     .final-title { font-size: 14.5vw; }
     .final-title span { display: block; }
-    .final-meter { gap: 12px; }
-    .final-meter { grid-template-columns: auto 170px auto; justify-content: center; }
-    .pass { --w: 186px; }
-    .pass-stage { height: 350px; }
-    .pass-name, .pass-cta { padding-inline: 14px; }
-    .pass-name b { font-size: 19px; }
-    .pass-name small { font-size: 12.5px; }
+    /* cursore al centro: il badge resta nello schermo sia su "no" che su "sì" */
+    .final-meter { grid-template-columns: minmax(max-content, 1fr) 42vw minmax(max-content, 1fr); gap: 10px; font-size: var(--fs-caption); }
+    .pass { --w: 184px; }
+    .pass-stage { height: 336px; }
+    .pass-name, .pass-price, .pass-time, .pass-cta { padding-inline: 16px; }
+    .pass-name b { font-size: 17px; }
+    .pass-name small, .pass-time { font-size: 14px; }
     .pass-cta b { font-size: 17px; }
-    .pass-cta small { font-size: 13px; }
   }
 
   /* ===== FAQ, sotto l'arco ===== */
@@ -2383,10 +2449,11 @@
             <a class="pass" id="pass" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener" draggable="false" aria-label="Prenota la call: 15 minuti, 0€">
               <span class="pass-clip"></span>
               <span class="pass-card">
-                <img src="../landing-assets/badge-lorenzo.webp?v=2" alt="" width="690" height="460" loading="lazy" draggable="false" />
-                <span class="pass-name"><b>Call pass</b><small>con Lorenzo</small></span>
+                <span class="pass-name"><b>Call pass</b><small>Online</small></span>
+                <span class="pass-price">0€</span>
+                <span class="pass-time">15 minuti, solo io e te</span>
                 <span class="pass-cta">
-                  <span><b>Prenota la call</b><small>15 minuti, 0€</small></span>
+                  <b>Prenota la call</b>
                   <svg viewBox="0 0 24 24" width="26" height="26"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
                 </span>
               </span>
@@ -2670,6 +2737,22 @@
     })();
   </script>
   <script>
+    // Telefono e tablet: ogni carta si gira quando entra nello schermo
+    (() => {
+      if (!('IntersectionObserver' in window)) return;
+      if (!window.matchMedia('(max-width: 900px) and (prefers-reduced-motion: no-preference)').matches) return;
+      const cards = document.querySelectorAll('#meDeck .me-card');
+      const observer = new IntersectionObserver((entries) => entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        entry.target.classList.remove('is-back');
+      }), { threshold: 0.5 });
+      cards.forEach((card) => { card.classList.add('is-back'); observer.observe(card); });
+      // Se si passa al layout desktop decide lo scroll
+      window.matchMedia('(min-width: 901px)').addEventListener('change', () => cards.forEach((card) => card.classList.remove('is-back')));
+    })();
+  </script>
+  <script>
     // Badge-pulsante: pendolo appeso al pomello del cursore, trascinabile
     (() => {
       const stage = document.getElementById('passStage');
@@ -2684,6 +2767,7 @@
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       let x = 0, y = LEN + SAG, vx = 0, vy = 0; // rispetto al pomello
       let anchor = 0, target = 0, held = null, dragged = false, raf = 0, last = 0, acc = 0;
+      let sway = 1, damp = DRAG; // meno spazio = oscillazione più contenuta
 
       const knob = () => {
         const r = range.getBoundingClientRect();
@@ -2698,14 +2782,14 @@
       const physics = () => {
         const move = Math.max(-ANCHOR_SPEED * STEP, Math.min(ANCHOR_SPEED * STEP, target - anchor));
         anchor += move;
-        x -= move; // il badge resta indietro rispetto al pomello
+        x -= move * sway; // il badge resta indietro rispetto al pomello
         if (held) return;
         const d = Math.hypot(x, y) || 1;
         const nx = x / d, ny = y / d;
         const pull = Math.max(0, d - LEN) * STIFF; // il cordino tira, non spinge
         const vr = vx * nx + vy * ny;
-        vx += (-pull * nx - vr * nx * DRAG_CORD - vx * DRAG) * STEP;
-        vy += (GRAVITY - pull * ny - vr * ny * DRAG_CORD - vy * DRAG) * STEP;
+        vx += (-pull * nx - vr * nx * DRAG_CORD - vx * damp) * STEP;
+        vy += (GRAVITY - pull * ny - vr * ny * DRAG_CORD - vy * damp) * STEP;
         x += vx * STEP;
         y += vy * STEP;
       };
@@ -2723,7 +2807,7 @@
         acc = 0;
         raf = requestAnimationFrame(tick);
       };
-      const place = () => { anchor = target = knob(); draw(); };
+      const place = () => { sway = Math.min(1, Math.max(0.18, (stage.offsetWidth - 280) / 330)); damp = DRAG + 3 * (1 - sway); anchor = target = knob(); draw(); };
 
       place();
       window.addEventListener('resize', place, { passive: true });
@@ -2780,7 +2864,7 @@
       const observer = new IntersectionObserver(([entry]) => {
         if (!entry.isIntersecting) return;
         observer.disconnect();
-        if (!held) { vx = 260; wake(); }
+        if (!held) { vx = 40 + 220 * sway; wake(); }
       }, { threshold: 0.4 });
       observer.observe(stage);
     })();

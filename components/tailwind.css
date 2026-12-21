@@ -77,6 +77,6 @@
 }
 
 @media (max-width: 600px) {
-  .lp-horizon-title__line:first-child { font-size: clamp(2.2rem, 9.2vw, 3.3rem); }
-  .lp-horizon-title__line:last-child { font-size: clamp(4.05rem, 18vw, 6rem); }
+  .lp-horizon-title__line:first-child { font-size: 8vw; }
+  .lp-horizon-title__line:last-child { font-size: 12.6vw; }
 }
