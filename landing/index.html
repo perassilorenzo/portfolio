@@ -1517,40 +1517,53 @@
     overflow: hidden;
     isolation: isolate;
     width: 100%;
-    min-height: 100vh;
-    padding: clamp(80px, 10vw, 140px) 0 clamp(200px, 32vh, 320px);
+    padding: clamp(80px, 9vw, 130px) 0 90px;
     background: #050507;
     color: #F5ECE4;
     text-align: center;
   }
   .final-dawn { /* stesso arco luminoso della hero, dal basso */
     position: absolute;
-    z-index: -1;
-    top: calc(100% - 30px);
+    z-index: 0; /* davanti al telefono, dietro ai testi */
+    pointer-events: none;
+    top: calc(100% - 60px - 6vw); /* i bordi dell'arco restano dentro la sezione */
     left: 50%;
     width: max(170vw, 1500px);
     aspect-ratio: 2.6;
     border-radius: 50%;
     background: #050507;
     box-shadow:
-      0 -3px 10px #fff0e4,
-      0 -10px 34px #FC6A0A,
-      0 -24px 80px rgba(252,106,10,.7),
-      inset 0 16px 46px rgba(252,106,10,.45);
-    opacity: calc(.4 + var(--c) * .6);
-    transform: translate(-50%, calc(var(--c) * clamp(-230px, -23vh, -140px)));
-    transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .4s ease;
+      0 -3px 10px rgba(255,240,228,calc(.45 + var(--c) * .55)),
+      0 -10px 34px rgba(252,106,10,calc(.4 + var(--c) * .6)),
+      0 -24px 80px rgba(252,106,10,calc(.2 + var(--c) * .5)),
+      inset 0 16px 46px rgba(252,106,10,calc(.15 + var(--c) * .3));
+    transform: translate(-50%, calc(var(--c) * -110px));
+    transition: transform .5s cubic-bezier(.16,1,.3,1);
   }
   .final-section::before { /* alone diffuso sopra l'arco */
     content: "";
     position: absolute;
-    z-index: -1;
+    z-index: -2;
     inset: 0;
     background: radial-gradient(ellipse 75% 62% at 50% 100%, rgba(231,69,4,.62) 0%, rgba(231,69,4,.3) 40%, rgba(231,69,4,.08) 72%, rgba(231,69,4,0) 100%);
     opacity: calc(.25 + var(--c) * .75);
     transition: opacity .4s ease;
   }
   .final-inner { padding: 0 24px; }
+  .final-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    align-items: start;
+    gap: clamp(48px, 9vw, 140px);
+    max-width: 1060px;
+    margin: clamp(36px, 4.5vw, 64px) auto 0;
+  }
+  .final-copy {
+    position: relative;
+    z-index: 1;
+    padding-top: 48px;
+    text-align: left;
+  }
   .final-title {
     width: fit-content;
     margin: 0 auto;
@@ -1568,11 +1581,10 @@
   }
   .final-meter {
     display: grid;
-    grid-template-columns: 1fr minmax(0, 380px) 1fr;
+    grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: center;
     gap: 20px;
-    max-width: 680px;
-    margin: clamp(36px, 5vw, 60px) auto 0;
+    max-width: 520px;
     font-size: var(--fs-small);
     font-weight: 600;
   }
@@ -1608,15 +1620,15 @@
   }
   .final-meter input:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; border-radius: 6px; }
   .final-answer {
-    max-width: 620px;
+    max-width: 520px;
     min-height: 3.3em;
-    margin: 28px auto 0;
+    margin: 28px 0 0;
     font-size: var(--fs-h4);
     text-wrap: balance;
   }
   .final-arrows {
     display: block;
-    margin: 14px auto 22px;
+    margin: 14px 0 22px;
     fill: none;
     stroke: #FC6A0A;
     stroke-width: 4;
@@ -1626,7 +1638,6 @@
   .final-actions {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
     gap: 14px;
   }
   .final-btn {
@@ -1648,16 +1659,205 @@
   .final-mail a { color: inherit; font-weight: 600; text-decoration-color: #FC6A0A; text-underline-offset: 4px; }
   .final-btn:focus-visible,
   .final-mail a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  /* Telefono che sorge da dietro l'arco */
+  .phone {
+    position: relative;
+    z-index: -1;
+    display: block;
+    height: 590px;
+    color: #F5ECE4;
+    text-align: left;
+    text-decoration: none;
+    transform: translateY(calc((1 - var(--c)) * 90px));
+    transition: transform .6s cubic-bezier(.16,1,.3,1);
+  }
+  .phone-body {
+    display: block;
+    height: 100%;
+    padding: 9px;
+    border-radius: 52px;
+    background: #0c0c0d;
+    box-shadow:
+      inset 0 0 0 2px #6d6863,
+      inset 0 0 0 5px #1b1a1a,
+      0 0 calc(20px + var(--c) * 70px) rgba(252,106,10,calc(.15 + var(--c) * .4));
+    transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, -10deg)) rotate(3deg);
+    transition: transform .3s ease-out;
+  }
+  .phone:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 10px; border-radius: 52px; }
+  .phone-screen {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    border-radius: 43px;
+    background: #171615;
+    line-height: 1.35;
+  }
+  .phone-status {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px 8px 28px;
+    font-size: 14px;
+  }
+  .phone-island {
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 84px;
+    height: 25px;
+    border-radius: 20px;
+    background: #000;
+    transform: translateX(-50%);
+  }
+  .phone-head {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 18px 12px;
+    border-bottom: 1px solid #2e2c2a;
+    font-size: 16px;
+  }
+  .phone-head > span { display: grid; }
+  .phone-head img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; object-position: 50% 20%; }
+  .phone-head small { color: #5fd99a; font-size: 12.5px; }
+  .phone-chat {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 9px;
+    padding: 16px 14px;
+  }
+  .chat {
+    align-self: flex-start;
+    max-width: 82%;
+    padding: 9px 13px;
+    border-radius: 17px 17px 17px 5px;
+    background: #2e2c2a;
+    font-size: 14.5px;
+  }
+  .chat--me {
+    align-self: flex-end;
+    border-radius: 17px 17px 5px 17px;
+    background: #FC6A0A;
+    color: #050507;
+    font-weight: 500;
+  }
+  .chat[data-from] { display: none; }
+  .final-section[data-level="0"] .chat[data-from="0"],
+  .final-section[data-level="1"] .chat[data-from="1"],
+  .final-section[data-level="2"] .chat:is([data-from="1"], [data-from="2"]) { display: block; }
+  .phone-input {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 12px 20px;
+    padding: 6px 6px 6px 16px;
+    border-radius: 24px;
+    background: #2e2c2a;
+    color: #b5ada3;
+    font-size: 14px;
+  }
+  .phone-input i {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #FC6A0A;
+    color: #050507;
+  }
+  @media (max-width: 860px) {
+    .final-grid { grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 40px; }
+    .final-copy { width: 100%; max-width: 520px; padding-top: 0; text-align: center; }
+    .final-arrows { margin-inline: auto; }
+    .final-actions { justify-content: center; }
+    .phone { width: 290px; }
+  }
   @media (prefers-reduced-motion: no-preference) {
+    .chat[data-from] { animation: chat-in .45s cubic-bezier(.16,1,.3,1) both; }
+    .chat[data-from="1"]:not(.chat--me) { animation-delay: .35s; }
+    @keyframes chat-in { from { opacity: 0; transform: translateY(12px) scale(.94); } }
     .final-arrows { animation: final-nudge 1.5s ease-in-out infinite; }
   }
-  @media (prefers-reduced-motion: reduce) { .final-dawn { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .final-dawn, .phone, .phone-body { transition: none; } }
   @keyframes final-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
   @media (max-width: 575px) {
     .final-title { font-size: 14.5vw; }
     .final-title span { display: block; }
-    .final-meter { grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; }
+    .final-meter { gap: 12px; }
     .final-actions { flex-direction: column; }
+  }
+
+  /* ===== FAQ, sotto l'arco ===== */
+  .faq-section {
+    width: 100%;
+    padding: clamp(56px, 7vw, 100px) 0 clamp(80px, 11vw, 160px);
+    background: #050507;
+    color: #F5ECE4;
+  }
+  .faq-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: clamp(36px, 6vw, 88px);
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+  .faq-head { position: sticky; top: 64px; }
+  .faq-head .price-title { margin-bottom: 20px; }
+  .faq-head a { color: inherit; font-weight: 600; text-decoration-color: #FC6A0A; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .faq-item { border-bottom: 1px solid rgba(245, 236, 228, .18); }
+  .faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding: 24px 0;
+    font-size: var(--fs-h4);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    list-style: none;
+    cursor: pointer;
+    transition: color .2s ease;
+  }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { /* più che diventa una x */
+    content: "";
+    flex: 0 0 18px;
+    height: 18px;
+    background:
+      linear-gradient(#FC6A0A 0 0) center / 100% 3px no-repeat,
+      linear-gradient(#FC6A0A 0 0) center / 3px 100% no-repeat;
+    transition: transform .3s cubic-bezier(.16,1,.3,1);
+  }
+  .faq-item[open] summary::after { transform: rotate(45deg); }
+  .faq-item summary:hover,
+  .faq-item[open] summary { color: #FC6A0A; }
+  .faq-item summary:focus-visible,
+  .faq-head a:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  .faq-item p {
+    max-width: 600px;
+    padding: 0 42px 28px 0;
+    color: #d8d0c8;
+    text-wrap: pretty;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-item { interpolate-size: allow-keywords; }
+    .faq-item::details-content {
+      height: 0;
+      overflow: clip;
+      transition: height .35s cubic-bezier(.16,1,.3,1), content-visibility .35s allow-discrete;
+    }
+    .faq-item[open]::details-content { height: auto; }
+  }
+  @media (max-width: 900px) {
+    .faq-grid { grid-template-columns: minmax(0, 1fr); }
+    .faq-head { position: static; }
   }
 
   </style>
@@ -2126,22 +2326,82 @@
   </div>
 
   <!-- Chiusura: il cursore fa sorgere l'alba e cambia la risposta -->
-  <section class="final-section" id="s-convinto">
+  <section class="final-section" id="s-convinto" data-level="0">
     <div class="final-dawn" aria-hidden="true"></div>
     <div class="final-inner">
       <h2 class="final-title">Ti ho <span>convinto?</span></h2>
-      <div class="final-meter">
-        <span aria-hidden="true">Magari no</span>
-        <input type="range" id="finalRange" min="0" max="100" value="20" aria-label="Quanto ti ho convinto?" aria-valuetext="Magari no" />
-        <span aria-hidden="true">Sì</span>
+      <div class="final-grid">
+        <div class="final-copy">
+        <div class="final-meter">
+          <span aria-hidden="true">Magari no</span>
+          <input type="range" id="finalRange" min="0" max="100" value="20" aria-label="Quanto ti ho convinto?" aria-valuetext="Magari no" />
+          <span aria-hidden="true">Sì</span>
+        </div>
+        <p class="final-answer" id="finalAnswer" aria-live="polite"><strong>Magari no</strong>, per questo puoi sempre scrivermi o prenotare una call <strong class="accent-bold">GRATUITA</strong></p>
+        <svg class="final-arrows" viewBox="0 0 72 34" width="72" height="34" aria-hidden="true"><path d="M18 3v26M8 19l10 11 10-11"/><path d="M54 3v26M44 19l10 11 10-11"/></svg>
+        <div class="final-actions">
+          <a class="final-btn" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota una call gratuita</a>
+          <a class="final-btn final-btn--ghost" href="https://wa.me/393293360374?text=Ciao%20Lorenzo%2C%20ho%20visto%20la%20tua%20landing!" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+        </div>
+        <p class="final-mail">Preferisci l’email? <a href="mailto:perassi.lorenzo1804@gmail.com">Scrivimi qui</a></p>
+        </div>
+        <a class="phone" id="phone" href="https://wa.me/393293360374?text=Ciao%20Lorenzo%2C%20ho%20visto%20la%20tua%20landing!" target="_blank" rel="noopener" aria-label="Apri la chat WhatsApp con Lorenzo">
+          <span class="phone-body" aria-hidden="true">
+            <span class="phone-screen">
+              <span class="phone-status"><b>9:41</b><i class="phone-island"></i><svg viewBox="0 0 26 12" width="26" height="12"><rect x=".7" y=".7" width="21" height="10.6" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="2.6" y="2.6" width="14" height="6.8" rx="1.4" fill="currentColor"/><path d="M23.6 4v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+              <span class="phone-head"><img src="../assets/personal/ritratto-verticale.jpg" alt="" loading="lazy" width="38" height="38" /><span><b>Lorenzo</b><small>online</small></span></span>
+              <span class="phone-chat">
+                <span class="chat chat--me">Ciao Lorenzo, ho visto la tua landing!</span>
+                <span class="chat">Ciao! Ti ho convinto? 👀</span>
+                <span class="chat chat--me" data-from="0">Magari no…</span>
+                <span class="chat chat--me" data-from="1">Quasi. Ho ancora qualche dubbio</span>
+                <span class="chat" data-from="1">Ci sta. Ne parliamo in call? È gratis</span>
+                <span class="chat chat--me" data-from="2">Sì, prenoto! 🔥</span>
+              </span>
+              <span class="phone-input"><span>Scrivi un messaggio</span><i><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i></span>
+            </span>
+          </span>
+        </a>
       </div>
-      <p class="final-answer" id="finalAnswer" aria-live="polite"><strong>Magari no</strong>, per questo puoi sempre scrivermi o prenotare una call <strong class="accent-bold">GRATUITA</strong></p>
-      <svg class="final-arrows" viewBox="0 0 72 34" width="72" height="34" aria-hidden="true"><path d="M18 3v26M8 19l10 11 10-11"/><path d="M54 3v26M44 19l10 11 10-11"/></svg>
-      <div class="final-actions">
-        <a class="final-btn" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota una call gratuita</a>
-        <a class="final-btn final-btn--ghost" href="https://wa.me/393293360374" target="_blank" rel="noopener">Scrivimi su WhatsApp</a>
+    </div>
+  </section>
+
+  <section class="faq-section" id="s-faq">
+    <div class="faq-grid">
+      <div class="faq-head">
+        <h2 class="price-title">Ancora qualche <span class="accent-bold">dubbio</span>?</h2>
+        <p>Se la tua domanda non è qui, <a href="https://wa.me/393293360374" target="_blank" rel="noopener">scrivimela su WhatsApp</a>.</p>
       </div>
-      <p class="final-mail">Preferisci l’email? <a href="mailto:perassi.lorenzo1804@gmail.com">Scrivimi qui</a></p>
+      <div class="faq-list">
+        <details class="faq-item" name="faq" open>
+          <summary>Che differenza c’è tra un sito e una landing page?</summary>
+          <p>Un sito ha tante pagine e lascia libero chi arriva di girare. Una landing ne ha una sola, con un solo obiettivo: portare il visitatore a fare un’azione, come scriverti, prenotare o comprare.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Devo già avere un sito?</summary>
+          <p>No. Una landing funziona da sola, con il suo link. Se un sito ce l’hai già, si affianca senza toccarlo.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Chi scrive i testi?</summary>
+          <p>Io. Tu mi racconti cosa offri e a chi, io lo trasformo in una pagina che si capisce e si legge. Prima di pubblicare la rivedi tu.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Quanto tempo ci vuole?</summary>
+          <p>Dipende dalla complessità e dai materiali che hai già pronti, come foto, loghi e testi. I tempi te li dico insieme al preventivo, prima di iniziare.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Si vedrà bene anche dal telefono?</summary>
+          <p>Sì. Chi arriva dai social ha quasi sempre il telefono in mano, quindi è la prima versione a cui penso.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Cosa succede dopo la pubblicazione?</summary>
+          <p>Possiamo guardare i dati, capire dove si fermano le persone e migliorare quel punto.</p>
+        </details>
+        <details class="faq-item" name="faq">
+          <summary>Come funziona la call?</summary>
+          <p>Dura 15 minuti, è online ed è gratuita. Mi racconti il progetto e capiamo se una landing è la scelta giusta. Se non lo è, te lo dico.</p>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -2343,10 +2603,22 @@
         if (next === current) return;
         current = next;
         answer.innerHTML = next.html;
+        section.dataset.level = levels.indexOf(next);
         range.setAttribute('aria-valuetext', next.label);
       };
       range.addEventListener('input', update);
       update();
+
+      // Il telefono guarda verso il mouse
+      const phone = document.getElementById('phone');
+      if (!phone || !window.matchMedia('(hover: hover) and (prefers-reduced-motion: no-preference)').matches) return;
+      section.addEventListener('mousemove', (e) => {
+        const r = phone.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) / window.innerWidth;
+        const y = (e.clientY - r.top - r.height / 2) / window.innerHeight;
+        phone.style.setProperty('--ry', `${(x * 26).toFixed(2)}deg`);
+        phone.style.setProperty('--rx', `${(-y * 14).toFixed(2)}deg`);
+      }, { passive: true });
     })();
   </script>
   <script>
