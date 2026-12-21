@@ -1008,21 +1008,155 @@
     margin: 0 auto 20px;
     text-wrap: pretty;
   }
-  .price-btn {
-    display: inline-block;
-    margin-top: 24px;
-    padding: 18px 34px;
-    border-radius: 10px;
+  /* Ticket: due metà con gli incavi sulla linea di strappo */
+  .ticket-wrap {
+    max-width: 948px;
+    margin: clamp(44px, 5vw, 64px) auto 0;
+    padding: 0 24px;
+  }
+  .ticket {
+    --notch: 16px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    text-align: left;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, .5));
+  }
+  .ticket-main,
+  .ticket-stub {
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+  .ticket-main {
+    padding: clamp(28px, 4vw, 44px);
+    border-radius: 20px 0 0 20px;
+    background: #F5ECE4;
+    color: #050507;
+    -webkit-mask-image: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+    mask-image: radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+  }
+  .ticket-stub {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 28px;
+    border-radius: 0 20px 20px 0;
     background: #FC6A0A;
     color: #050507;
-    font-size: var(--fs-h5);
+    text-align: center;
+    -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000);
+    mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000);
+  }
+  .ticket-stub::before { /* linea di strappo */
+    content: "";
+    position: absolute;
+    top: 24px;
+    bottom: 24px;
+    left: -1px;
+    border-left: 2px dashed #050507;
+  }
+  .ticket-title {
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -.035em;
+  }
+  .ticket-with {
+    margin-top: 6px;
+    color: rgba(5, 5, 7, .68);
+    font-size: var(--fs-small);
+  }
+  .ticket-list {
+    display: grid;
+    gap: 10px;
+    margin-top: 26px;
+    font-size: var(--fs-small);
+    font-weight: 500;
+    line-height: 1.4;
+    list-style: none;
+  }
+  .ticket-list li {
+    position: relative;
+    padding-left: 30px;
+  }
+  .ticket-list li::before { /* spunta */
+    content: "";
+    position: absolute;
+    top: .22em;
+    left: 5px;
+    width: 7px;
+    height: 13px;
+    border: solid #E74504;
+    border-width: 0 3px 3px 0;
+    transform: rotate(45deg);
+  }
+  .ticket-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 36px;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid rgba(5, 5, 7, .18);
+    line-height: 1.35;
+  }
+  .ticket-info dt {
+    color: rgba(5, 5, 7, .68);
+    font-size: var(--fs-micro);
+  }
+  .ticket-info dd {
+    font-size: var(--fs-small);
+    font-weight: 700;
+  }
+  .ticket-label {
+    font-size: var(--fs-small);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .ticket-price {
+    margin: 4px 0 24px;
+    font-size: clamp(5.5rem, 10vw, 7rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.06em;
+  }
+  .ticket-btn {
+    display: block;
+    width: 100%;
+    padding: 17px 20px;
+    border-radius: 10px;
+    background: #050507;
+    color: #F5ECE4;
+    font-size: var(--fs-small);
     font-weight: 700;
     line-height: 1.2;
+    text-align: center;
     text-decoration: none;
     transition: background-color .2s ease;
   }
-  .price-btn:hover { background: #FF8A3D; }
-  .price-btn:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 4px; }
+  .ticket-btn:hover { background: #292929; }
+  .ticket-btn:focus-visible { outline: 3px solid #050507; outline-offset: 3px; }
+  @media (max-width: 767px) {
+    .ticket { grid-template-columns: minmax(0, 1fr); }
+    .ticket-main {
+      border-radius: 20px 20px 0 0;
+      -webkit-mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+      mask-image: radial-gradient(circle var(--notch) at 0 100%, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 100%, transparent 97%, #000);
+    }
+    .ticket-stub {
+      border-radius: 0 0 20px 20px;
+      -webkit-mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
+      mask-image: radial-gradient(circle var(--notch) at 0 0, transparent 97%, #000), radial-gradient(circle var(--notch) at 100% 0, transparent 97%, #000);
+    }
+    .ticket-stub::before {
+      top: -1px;
+      right: 24px;
+      bottom: auto;
+      left: 24px;
+      border-top: 2px dashed #050507;
+      border-left: 0;
+    }
+  }
   @media (max-width: 575px) {
     .price-title { font-size: clamp(2.25rem, 11vw, 3.125rem); }
   }
@@ -1335,7 +1469,31 @@
       <h2 class="price-title">“Ma <span class="accent-bold">quanto costa</span> un lavoro del genere?”</h2>
       <p>Ogni progetto ha <strong>esigenze differenti</strong>. Il prezzo dipende dalla complessità, dalle funzionalità richieste e dal lavoro necessario.</p>
       <p>Possiamo parlarne durante una <strong class="accent-bold">call gratuita</strong>: analizzeremo il tuo progetto e ti preparerò un <strong class="underline-clean">preventivo chiaro, senza alcun obbligo</strong>.</p>
-      <a class="price-btn" href="https://calendly.com/perassi-lorenzo1804/30min" target="_blank" rel="noopener">Prenota una call gratuita</a>
+    </div>
+
+    <div class="ticket-wrap">
+      <article class="ticket">
+        <div class="ticket-main">
+          <h3 class="ticket-title">Call conoscitiva</h3>
+          <p class="ticket-with">con Lorenzo Perassi</p>
+          <ul class="ticket-list">
+            <li>Analizziamo insieme il tuo progetto</li>
+            <li>Capiamo se una landing è la scelta giusta per te</li>
+            <li>Ricevi un preventivo chiaro</li>
+            <li>Decidi con calma, senza alcun obbligo</li>
+          </ul>
+          <dl class="ticket-info">
+            <div><dt>Durata</dt><dd>30 minuti</dd></div>
+            <div><dt>Dove</dt><dd>Online</dd></div>
+            <div><dt>Con chi</dt><dd>Solo io e te</dd></div>
+          </dl>
+        </div>
+        <div class="ticket-stub">
+          <p class="ticket-label">Prezzo</p>
+          <p class="ticket-price">0€</p>
+          <a class="ticket-btn" href="https://calendly.com/perassi-lorenzo1804/30min" target="_blank" rel="noopener">Prenota la call</a>
+        </div>
+      </article>
     </div>
   </section>
 
