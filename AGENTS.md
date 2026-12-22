@@ -36,6 +36,9 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:PORT/   # smoke test
   `body.v2`). Copertina `#cover`: lamina WebGL (`.foil-canvas`), lettere SVG `.ltr`, sagoma
   `assets/cover-figure.webp`; cade con lo scroll e atterra in `#landing` nel footer. Progetti = schede
   sticky impilate (colori per ordine con `:nth-child`). Per cambiare l'aspetto della home partire da qui.
+  Oggetti per sezione: confronto = portatile (`.laptop-lid`), perché io = SVG `.thing`, loghi = etichette cucite su denim, esperienze = cartellini col filo, certificati =
+  cartelle per ente (markup in `issuerFolderHTML`, script.js), contatti = biglietto call + cartolina (il timbro
+  `.postmark` compare con `.lp-form-status--ok`). La nav compare solo dopo copertina e intro (`body.nav-on`).
 - **Demo template**: 6 landing standalone in `templates/<nome>/index.html` (URL
   `/templates/<nome>`, funziona su Cloudflare Pages ed Express). NON usano Bootstrap,
   combined.css né script.js: condividono `css/templates.css` (+min via csso) e

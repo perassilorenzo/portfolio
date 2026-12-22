@@ -542,6 +542,10 @@ document.addEventListener("DOMContentLoaded", function () {
       navProjects: "Projects",
       navSocials: "Social",
       navContact: "Contact",
+      navCall: "Call di 15 min",
+      callTitle: "15 minuti in call",
+      callText: "Mi racconti l'idea e capiamo insieme da dove partire. È gratis.",
+      callBtn: "Prenota la call",
       heroBtn1: "Guarda i progetti",
       heroBtn2: "Collaboriamo",
       heroAvail: "Disponibile per nuovi progetti",
@@ -1054,6 +1058,10 @@ document.addEventListener("DOMContentLoaded", function () {
       navProjects: "Projects",
       navSocials: "Social",
       navContact: "Contact",
+      navCall: "15-min call",
+      callTitle: "A 15-minute call",
+      callText: "Tell me your idea and we'll work out where to start. It's free.",
+      callBtn: "Book the call",
       heroBtn1: "View Projects",
       heroBtn2: "Let's collaborate",
       heroAvail: "Available for new projects",
@@ -1846,56 +1854,36 @@ document.addEventListener("DOMContentLoaded", function () {
     const L = LANG[lang] || LANG.it;
     const title = certText(cert.title, lang);
     const label = String(title).replace(/"/g, "&quot;");
-    const ongoing = !cert.hasOfficialCertificate ? " is-ongoing" : "";
-    const thumb = cert.certificateImage
+    const sheet = cert.certificateImage
       ? '<img src="' + cert.certificateImage + '" alt="" loading="lazy" decoding="async" />'
       : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(certTypeLabel(cert.type, lang)) + "</span>";
     return (
-      '<button class="lp-issuer-cert' + ongoing + '" type="button" data-cert-id="' + cert.id + '"' +
+      '<button class="lp-issuer-cert" type="button" data-cert-id="' + cert.id + '"' +
       ' aria-haspopup="dialog" aria-label="' + (L.certOpenCard || "Open details") + ": " + label + '"' +
-      ' style="--i:' + index + '">' +
-        '<span class="lp-issuer-cert-thumb">' + thumb + "</span>" +
-        '<span class="lp-issuer-cert-info">' +
-          '<span class="lp-issuer-cert-title">' + title + "</span>" +
-          '<span class="lp-issuer-cert-type' + ongoing + '">' + certTypeLabel(cert.type, lang) + "</span>" +
-        "</span>" +
-        '<span class="lp-issuer-cert-arrow" aria-hidden="true"></span>' +
-      "</button>"
+      ' style="--i:' + index + '">' + sheet + "</button>"
     );
   }
 
+  /* Cartella: retro con linguetta, fogli (ognuno apre il dettaglio), fronte che si ribalta */
   function issuerFolderHTML(issuer, certs, lang, index) {
     const L = LANG[lang] || LANG.it;
     const name = L[issuer.labelKey] || issuer.id;
     const count = certs.length;
     const unit = count === 1 ? L.certCountOne || "elemento" : L.certCountItems || "elementi";
     const label = String(name).replace(/"/g, "&quot;");
-    const first = certs[0] || {};
-    const preview = first.certificateImage
-      ? '<img src="' + first.certificateImage + '" alt="" loading="lazy" decoding="async" />'
-      : '<span class="lp-folder-noimg" aria-hidden="true">' + certInitials(name) + "</span>";
     return (
-      '<article class="lp-issuer-card" data-issuer="' + issuer.id + '" style="--i:' + index + '">' +
-        '<button class="lp-issuer-toggle" type="button" aria-expanded="false"' +
+      '<article class="lp-issuer-card" data-issuer="' + issuer.id + '" data-count="' + count + '" style="--i:' + index + '">' +
+        '<span class="file-back"><span class="file-tab">' + count + " " + unit + "</span></span>" +
+        '<div class="file-sheets" id="lp-issuer-list-' + issuer.id + '">' +
+          certs.map(function (cert, i) { return issuerCertHTML(cert, lang, i); }).join("") +
+        "</div>" +
+        '<button class="lp-issuer-toggle file-front" type="button" aria-expanded="false"' +
         ' aria-controls="lp-issuer-list-' + issuer.id + '"' +
         ' aria-label="' + (L.certOpenFolder || "Open folder") + ": " + label + '">' +
           issuerLogoHTML(issuer) +
-          '<span class="lp-folder-shape" aria-hidden="true">' +
-            '<span class="lp-folder-tab"></span>' +
-            '<span class="lp-folder-window' + (count > 1 ? " has-stack" : "") + '">' + preview + "</span>" +
-            '<span class="lp-issuer-count">' + count + " " + unit + "</span>" +
-          "</span>" +
-          '<span class="lp-folder-meta">' +
-            '<span class="lp-folder-title">' + name + "</span>" +
-            '<span class="lp-issuer-hint">' + (L.certIssuerHint || "") + "</span>" +
-          "</span>" +
-          '<span class="lp-issuer-chevron" aria-hidden="true"></span>' +
+          '<span class="file-name">' + name + "</span>" +
+          '<span class="lp-issuer-hint">' + (L.certIssuerHint || "") + "</span>" +
         "</button>" +
-        '<div class="lp-issuer-drawer" id="lp-issuer-list-' + issuer.id + '">' +
-          '<div class="lp-issuer-drawer-inner">' +
-            certs.map(function (cert, i) { return issuerCertHTML(cert, lang, i); }).join("") +
-          "</div>" +
-        "</div>" +
       "</article>"
     );
   }

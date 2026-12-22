@@ -90,6 +90,15 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
     }
   }
 
+  /* ---------- Navigazione: compare finita l'intro ---------- */
+  const intro = document.getElementById('heroBand');
+  if (intro) {
+    const nav = () => document.body.classList.toggle('nav-on', intro.getBoundingClientRect().top < 110);
+    addEventListener('scroll', nav, { passive: true });
+    addEventListener('resize', nav, { passive: true });
+    nav();
+  }
+
   /* ---------- Copertina ---------- */
   const cover = document.getElementById('cover');
   if (cover) {
@@ -211,7 +220,8 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
   /* ---------- Elementi legati allo scroll ---------- */
   const band = document.querySelector('.hero2-track');
   const desk = document.querySelector('.lp-story-first');
-  const steps = $$('.lp-timeline-item');
+  const steps = $$('.lp-timeline-item, .lp-story-point');
+  const lid = document.querySelector('.laptop-lid');
   let queued = false, lastY = scrollY, shift = 0, speed = 0, bandRaf = 0;
   const onPage = () => {
     queued = false;
@@ -219,6 +229,12 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
     if (desk) {
       const r = desk.getBoundingClientRect();
       desk.style.setProperty('--open', clamp((vh * 0.95 - r.top) / (vh * 0.75), 0, 1).toFixed(3));
+    }
+    if (lid) {
+      // si misura il contenitore: il coperchio ruota e falserebbe la posizione
+      const top = lid.parentElement.getBoundingClientRect().top;
+      const open = clamp((vh * 0.92 - top) / (vh * 0.55), 0, 1);
+      lid.style.setProperty('--open', open.toFixed(3));
     }
     steps.forEach((el) => el.classList.toggle('is-on', el.getBoundingClientRect().top < vh * 0.62));
   };
