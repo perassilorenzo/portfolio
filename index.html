@@ -31,13 +31,14 @@
   <title>Lorenzo Perassi — Developer, Creator, Fashion &amp; Tech | Portfolio</title>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preload" href="assets/hero-cover.webp" as="image" />
+  <link rel="preload" href="assets/cover-figure.webp" as="image" />
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/combined.min.css?v=5" />
+  <link rel="stylesheet" href="css/home.min.css?v=1" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script type="application/ld+json">
       {
@@ -104,6 +105,7 @@
     </script>
   <link rel="stylesheet" href="assets/devicon/devicon.min.css" />
   <script src="script.js" defer></script>
+  <script src="js/home.js?v=1" defer></script>
   <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=X2yHw1RIbvBg"></script>
   <noscript>
     <style>
@@ -116,12 +118,12 @@
   </noscript>
 </head>
 
-<body>
+<body class="v2">
   <div id="bgGlow" class="lp-bg-glow" aria-hidden="true"></div>
   <div id="readingProgress" class="lp-progress-bar" role="progressbar" aria-label="Progresso lettura"></div>
   <!-- NAVBAR -->
   <nav class="navbar navbar-expand-lg fixed-top lp-navbar px-4">
-    <a class="navbar-brand lp-brand" href="#hero">lorenzo perassi</a>
+    <a class="navbar-brand lp-brand" href="#cover">lorenzo perassi</a>
     <button class="navbar-toggler lp-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navLinks"
       aria-controls="navLinks" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -147,41 +149,56 @@
   </nav>
 
   <!-- HERO COVER -->
-  <img src="assets/hero-cover.webp" alt="Lorenzo Perassi — copertina portfolio" class="img-portfolio" />
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><mask id="cutP" maskUnits="userSpaceOnUse" x="0" y="0" width="151" height="219"><path fill="#fff" d="M0 0h151v219H0z"/><path d="M87 12 74 160" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutO" maskUnits="userSpaceOnUse" x="0" y="0" width="151" height="219"><path fill="#fff" d="M0 0h151v219H0z"/><path d="M87 12 65 207" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutR" maskUnits="userSpaceOnUse" x="0" y="0" width="151" height="219"><path fill="#fff" d="M0 0h151v219H0z"/><path d="M87 12 63 224M90 112H156" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutT" maskUnits="userSpaceOnUse" x="0" y="0" width="185" height="219"><path fill="#fff" d="M0 0h185v219H0z"/><path d="M70 12 59 112" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutF" maskUnits="userSpaceOnUse" x="0" y="0" width="151" height="219"><path fill="#fff" d="M0 0h151v219H0z"/><path d="M87 12 74 162M88 114H156" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutL" maskUnits="userSpaceOnUse" x="0" y="0" width="151" height="219"><path fill="#fff" d="M0 0h151v219H0z"/><path d="M74 112 63 207" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask><mask id="cutI" maskUnits="userSpaceOnUse" x="0" y="0" width="72" height="219"><path fill="#fff" d="M0 0h72v219H0z"/><path d="" stroke="#000" stroke-width="7" stroke-linecap="round" fill="none"/></mask></defs></svg>
+  <section class="cover" id="cover" aria-label="Portfolio">
+    <div class="cover-pin foil">
+      <canvas class="foil-canvas" aria-hidden="true"></canvas>
+      <div class="word cover-word" aria-hidden="true">
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutP)" d="M4 0H121a30 30 0 0 1 30 30v97a30 30 0 0 1-30 30H75l-6 52q-1 10-11 10H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutR)" d="M4 0H121a30 30 0 0 1 30 30v52q0 27-24 29 24 0 24 8v96a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 185 219" style="--w:185"><path mask="url(#cutT)" d="M4 0H181a4 4 0 0 1 4 4v100a4 4 0 0 1-4 4h-44l-10 107a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4L60 108H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutF)" d="M4 0H147a4 4 0 0 1 4 4v100q0 8-8 8 4 0 4 6v38a4 4 0 0 1-4 4H75l-6 51q-1 8-9 8H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutL)" d="M4 0H79q4 0 3 5L73 115h74a4 4 0 0 1 4 4v96a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 72 219" style="--w:72"><path mask="url(#cutI)" d="M4 0h64a4 4 0 0 1 4 4v211a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+        <img class="figure" id="coverFigure" src="assets/cover-figure.webp" alt="" width="879" height="1164" draggable="false" />
+      </div>
+      <div class="cover-dark" aria-hidden="true"></div>
+    </div>
+  </section>
 
   <!-- HERO -->
 
-  <section class="lp-hero d-flex align-items-center" id="hero">
-    <div class="lp-hero-content pe-4">
+  <section class="lp-hero hero2" id="hero">
+    <div class="hero2-stage">
       <h1 class="lp-hero-title">
         <span class="lp-hero-line" data-speed="1.08">lorenzo</span>
         <span class="lp-hero-line" data-speed="0.85">perassi</span>
       </h1>
-      <div class="mt-2">
+      <div class="lp-hero-image" id="heroImage">
+        <div class="lp-hero-glow" aria-hidden="true"></div>
+        <img src="assets/hero-intro.webp" alt="Lorenzo Perassi" class="lp-hero-img" data-speed="0.95" width="680" height="680" />
+      </div>
+    </div>
+    <div class="hero2-info">
+      <div>
         <span class="lp-badge" data-lang-key="heroAvail">Disponibile per nuovi progetti</span>
+        <p class="hero2-line"><span class="lp-typewriter"></span></p>
       </div>
-      <div class="marquee">
-        <div class="marquee-track">
-          fashion • it • cs • coding • custom • content creation • tech •
-          fashion • it • cs • coding • custom • content creation • tech •
-        </div>
-      </div>
-      <p class="mt-3 lp-text-secondary">
-        <span class="lp-typewriter"></span>
-      </p>
-      <div class="d-flex flex-wrap gap-3 mt-3">
+      <div class="hero2-actions">
         <a href="#projects" class="lp-btn text-decoration-none nav-link" data-lang-key="heroBtn1">Guarda i progetti</a>
         <a href="#contact" class="lp-btn text-decoration-none nav-link" data-lang-key="heroBtn2">Collaboriamo</a>
       </div>
     </div>
-    <div class="lp-hero-image ms-auto" id="heroImage">
-      <div class="lp-hero-glow" aria-hidden="true"></div>
-      <img src="assets/hero-intro.webp" alt="Lorenzo Perassi" class="lp-hero-img" data-speed="0.95" />
+    <div class="hero2-band" id="heroBand">
+      <div class="hero2-track"><span>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span></div>
     </div>
   </section>
 
   <!-- STORY / WHY ME — un unico racconto editoriale -->
-  <section class="lp-section lp-story lp-reveal" id="story">
+  <section class="lp-section lp-story" id="story">
     <!-- ATTO 1 — chi sono -->
     <p class="lp-story-kicker" data-lang-key="storyKicker1">01 — Chi sono</p>
     <h2 class="lp-story-display" data-lang-key="maniTitle">«Ma chi cazzo pensi di essere?»</h2>
@@ -225,7 +242,7 @@
       <p class="lp-story-bridge" data-lang-key="storyBridge1">E in pratica, come lavoro?</p>
     </div>
     <!-- ATTO 2 — come lavoro -->
-    <div class="lp-band lp-band--accent lp-reveal">
+    <div class="lp-band lp-band--accent">
     <p class="lp-story-kicker lp-story-kicker--inband" data-lang-key="storyKicker2">02 — Come lavoro</p>
     <h2 class="lp-story-chapter" data-lang-key="comparisonTitle">Dalla creazione al risultato finale</h2>
     <p class="lp-story-lead lp-text-secondary" data-lang-key="comparisonSub">Ogni progetto parte da un'idea: la disegno, la costruisco e la porto fino al risultato finale — in qualunque ambito.</p>
@@ -262,7 +279,7 @@
     <p class="lp-story-kicker" data-lang-key="storyKicker3">03 — Perché io</p>
     <h2 class="lp-story-chapter" data-lang-key="whyTitle">Perché sono meglio di un'agenzia?</h2>
     <p class="lp-story-lead lp-text-secondary" data-lang-key="storyWhySub">Il titolo è provocatorio, la risposta è semplice.</p>
-    <div class="lp-story-col">
+    <div class="lp-story-points">
       <div class="lp-story-point lp-reveal">
         <span class="lp-story-num">01</span>
         <div>
@@ -369,7 +386,7 @@
       </button>
     </div>
 
-    <div class="lp-projects-track lp-reveal" id="projectsTrack">
+    <div class="lp-projects-track" id="projectsTrack">
       <div class="lp-project-card" data-category="personal-project"
         data-media="assets/project-customly.webp" data-link="https://customly.it">
         <div class="lp-project-media">
@@ -377,13 +394,12 @@
             class="lp-project-img" loading="lazy" />
         </div>
         <div class="lp-project-body">
-          <h4 class="fs-5 fw-bold mb-1">Customly</h4>
+          <h4><a href="https://customly.it" target="_blank" rel="noopener">Customly</a></h4>
           <p class="lp-text-secondary small mb-1">Founder · Product · Development</p>
           <p class="lp-text-secondary small mb-2" data-lang-key="projCustomlyDesc">
             Piattaforma di custom fashion: unisco moda e tecnologia con un
             configuratore digitale per personalizzare abbigliamento.
           </p>
-          <br>
           <div class="lp-project-info">
             <div class="lp-project-tags">
               <span class="lp-badge">html</span>
@@ -402,7 +418,7 @@
           <img src="assets/project-crybu-banner.webp" alt="CRYBU" class="lp-project-img" loading="lazy" />
         </div>
         <div class="lp-project-body">
-          <h4 class="fs-5 fw-bold mb-1">CRYBU</h4>
+          <h4><a href="https://crybu.io" target="_blank" rel="noopener">CRYBU</a></h4>
           <p class="lp-text-secondary small mb-1">Fashion · Design · Sewing</p>
           <p class="lp-text-secondary small mb-2" data-lang-key="projCrybuDesc">
             Collaborazione creativa di fashion design & sartoria: ideazione e
@@ -427,7 +443,7 @@
           </video>
         </div>
         <div class="lp-project-body">
-          <h4 class="fs-5 fw-bold mb-1">AstroLab</h4>
+          <h4><a href="https://github.com/perassilorenzo/astro-lab" target="_blank" rel="noopener">AstroLab</a></h4>
           <p class="lp-text-secondary small mb-1">NASA Space Apps Challenge 2026 · Team project</p>
           <p class="lp-text-secondary small mb-2" data-lang-key="projAstroLabDesc">
             Simulatore educativo ambientato su Marte, sviluppato per la NASA
@@ -455,7 +471,7 @@
 
   <div class="lp-divider"></div>
 
-  <section class="lp-section lp-reveal" id="experience">
+  <section class="lp-section" id="experience">
     <div class="lp-section-header">
       <h2 class="lp-big-title" data-lang-key="expTitle">Experience</h2>
       <h3 class="lp-text-secondary lp-subtitle-offset" data-lang-key="timelineSub">
@@ -565,7 +581,7 @@
   <div class="lp-divider"></div>
 
   <!-- CERTIFICATIONS -->
-  <section class="lp-section lp-reveal" id="certifications">
+  <section class="lp-section" id="certifications">
     <div class="lp-section-header">
       <h2 class="lp-big-title" data-lang-key="certificationsTitle">Learning &amp; Certifications</h2>
       <h3 class="lp-text-secondary lp-subtitle-offset" data-lang-key="certificationsSub">
@@ -596,7 +612,7 @@
   <div class="lp-divider"></div>
 
 <!-- CONTACT -->
-<section class="lp-contact-section lp-reveal" id="contact">
+<section class="lp-contact-section" id="contact">
     <div class="contact-form-wrapper">
       <h2 class="lp-big-title" data-lang-key="connectTitle">Let's connect</h2>
       <h3 class="lp-text-secondary lp-subtitle-offset" data-lang-key="contactSub">
@@ -795,7 +811,8 @@
     </div>
     <div class="lp-lightbox-dots" id="lbDots"></div>
   </div>
-  <footer class="lp-footer lp-reveal">
+  <footer class="lp-footer foil">
+    <canvas class="foil-canvas" aria-hidden="true"></canvas>
     <div class="lp-footer-container">
       <div class="lp-footer-col">
         <h2 class="lp-footer-title">LORENZO PERASSI</h2>
@@ -836,6 +853,20 @@
       <p data-lang-key="footerCopy">
         &copy; 2026 Lorenzo Perassi — Tutti i diritti riservati
       </p>
+    </div>
+    <div class="landing" id="landing" aria-hidden="true">
+      <img class="figure" src="assets/cover-figure.webp" alt="" width="879" height="1164" loading="lazy" draggable="false" />
+      <div class="word">
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutP)" d="M4 0H121a30 30 0 0 1 30 30v97a30 30 0 0 1-30 30H75l-6 52q-1 10-11 10H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutR)" d="M4 0H121a30 30 0 0 1 30 30v52q0 27-24 29 24 0 24 8v96a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 185 219" style="--w:185"><path mask="url(#cutT)" d="M4 0H181a4 4 0 0 1 4 4v100a4 4 0 0 1-4 4h-44l-10 107a4 4 0 0 1-4 4H54a4 4 0 0 1-4-4L60 108H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutF)" d="M4 0H147a4 4 0 0 1 4 4v100q0 8-8 8 4 0 4 6v38a4 4 0 0 1-4 4H75l-6 51q-1 8-9 8H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutL)" d="M4 0H79q4 0 3 5L73 115h74a4 4 0 0 1 4 4v96a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 72 219" style="--w:72"><path mask="url(#cutI)" d="M4 0h64a4 4 0 0 1 4 4v211a4 4 0 0 1-4 4H4a4 4 0 0 1-4-4V4a4 4 0 0 1 4-4z"/></svg>
+        <svg class="ltr" viewBox="0 0 151 219" style="--w:151"><path mask="url(#cutO)" d="M30 0h91a30 30 0 0 1 30 30v159a30 30 0 0 1-30 30H30a30 30 0 0 1-30-30V30A30 30 0 0 1 30 0z"/></svg>
+      </div>
     </div>
   </footer>
 </body>

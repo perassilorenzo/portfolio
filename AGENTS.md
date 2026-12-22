@@ -19,6 +19,9 @@ node_modules/.bin/csso css/combined.css --output css/combined.min.css
 # Rebuild CSS demo template (OBBLIGATORIO dopo ogni modifica a templates.css)
 node_modules/.bin/csso css/templates.css --output css/templates.min.css
 
+# Rebuild CSS home (OBBLIGATORIO dopo ogni modifica a home.css, poi alzare ?v= in index.html)
+node_modules/.bin/csso css/home.css --output css/home.min.css
+
 # Verifiche pre-commit
 node --check script.js          # sintassi JS
 curl -s -o /dev/null -w "%{http_code}" http://localhost:PORT/   # smoke test
@@ -29,6 +32,10 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:PORT/   # smoke test
 - **CSS**: `css/combined.css` è la fonte; `combined.min.css` va SEMPRE rigenerato con csso.
   Il file contiene regole duplicate: le ultime vincono. Le media query mobile sono
   raggruppate a FINE file (blocco "MOBILE CONTACT + CONFIGURATOR", perf block, footer).
+- **Design home**: `css/home.css` + `js/home.js` stanno SOPRA combined.css/script.js (tutto sotto
+  `body.v2`). Copertina `#cover`: lamina WebGL (`.foil-canvas`), lettere SVG `.ltr`, sagoma
+  `assets/cover-figure.webp`; cade con lo scroll e atterra in `#landing` nel footer. Progetti = schede
+  sticky impilate (colori per ordine con `:nth-child`). Per cambiare l'aspetto della home partire da qui.
 - **Demo template**: 6 landing standalone in `templates/<nome>/index.html` (URL
   `/templates/<nome>`, funziona su Cloudflare Pages ed Express). NON usano Bootstrap,
   combined.css né script.js: condividono `css/templates.css` (+min via csso) e
