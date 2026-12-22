@@ -219,17 +219,22 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
 
   /* ---------- Elementi legati allo scroll ---------- */
   const band = document.querySelector('.hero2-track');
-  const desk = document.querySelector('.lp-story-first');
+  const pile = document.querySelector('.pile');
+  const photos = pile ? [...pile.children] : [];
+  const story = document.querySelector('.tale-text');
+  const chapters = story ? [...story.children] : [];
+  if (pile && story) { pile.classList.add('is-live'); story.classList.add('is-live'); }
   const steps = $$('.lp-timeline-item, .lp-story-point');
   const lid = document.querySelector('.laptop-lid');
   let queued = false, lastY = scrollY, shift = 0, speed = 0, bandRaf = 0;
   const onPage = () => {
     queued = false;
     const vh = innerHeight;
-    if (desk) {
-      const r = desk.getBoundingClientRect();
-      desk.style.setProperty('--open', clamp((vh * 0.95 - r.top) / (vh * 0.75), 0, 1).toFixed(3));
-    }
+    // ogni paragrafo letto aggiunge la sua foto alla pila
+    let now = 0;
+    chapters.forEach((p, n) => { if (p.getBoundingClientRect().top < vh * 0.64) now = n; });
+    chapters.forEach((p, n) => p.classList.toggle('is-now', n === now));
+    photos.forEach((f, n) => f.classList.toggle('is-on', n <= now));
     if (lid) {
       // si misura il contenitore: il coperchio ruota e falserebbe la posizione
       const top = lid.parentElement.getBoundingClientRect().top;
@@ -258,9 +263,24 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
     }).observe(band.parentElement);
   }
 
-  /* ---------- Le tre foto si possono spostare ---------- */
+  /* ---------- Il documento si inclina col puntatore ---------- */
+  const stage = document.getElementById('idStage');
+  if (stage && canHover) {
+    const card = stage.firstElementChild;
+    stage.addEventListener('pointermove', (e) => {
+      const r = stage.getBoundingClientRect();
+      const x = clamp((e.clientX - r.left) / r.width, 0, 1), y = clamp((e.clientY - r.top) / r.height, 0, 1);
+      card.style.setProperty('--ry', `${((x - 0.5) * 26).toFixed(1)}deg`);
+      card.style.setProperty('--rx', `${((0.5 - y) * 20).toFixed(1)}deg`);
+      card.style.setProperty('--mx', `${(x * 100).toFixed(0)}%`);
+      card.style.setProperty('--my', `${(y * 100).toFixed(0)}%`);
+    }, { passive: true });
+    stage.addEventListener('pointerleave', () => ['--rx', '--ry', '--mx', '--my'].forEach((v) => card.style.removeProperty(v)));
+  }
+
+  /* ---------- Le foto della pila si possono spostare ---------- */
   let top = 5;
-  $$('.lp-story-trio .lp-story-figure').forEach((fig) => {
+  photos.forEach((fig) => {
     let start = null, x = 0, y = 0;
     fig.addEventListener('dragstart', (e) => e.preventDefault());
     fig.addEventListener('pointerdown', (e) => {

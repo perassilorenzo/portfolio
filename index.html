@@ -38,7 +38,7 @@
     href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Space+Grotesk:wght@300..700&family=JetBrains+Mono:wght@400..700&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="css/combined.min.css?v=5" />
-  <link rel="stylesheet" href="css/home.min.css?v=3" />
+  <link rel="stylesheet" href="css/home.min.css?v=4" />
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
   <script type="application/ld+json">
       {
@@ -104,8 +104,8 @@
       }
     </script>
   <link rel="stylesheet" href="assets/devicon/devicon.min.css" />
-  <script src="script.js?v=3" defer></script>
-  <script src="js/home.js?v=3" defer></script>
+  <script src="script.js?v=4" defer></script>
+  <script src="js/home.js?v=4" defer></script>
   <script id="chatway" async="true" src="https://cdn.chatway.app/widget.js?id=X2yHw1RIbvBg"></script>
   <noscript>
     <style>
@@ -196,43 +196,60 @@
       </div>
     </div>
     <div class="hero2-band" id="heroBand">
-      <div class="hero2-track"><span>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span><span aria-hidden=true>fashion • it • cs • coding • custom • content creation • tech • </span></div>
+      <div class="hero2-track"><span><b>fashion</b><b>it</b><b>cs</b><b>coding</b><b>custom</b><b>content creation</b><b>tech</b></span><span aria-hidden=true><b>fashion</b><b>it</b><b>cs</b><b>coding</b><b>custom</b><b>content creation</b><b>tech</b></span><span aria-hidden=true><b>fashion</b><b>it</b><b>cs</b><b>coding</b><b>custom</b><b>content creation</b><b>tech</b></span><span aria-hidden=true><b>fashion</b><b>it</b><b>cs</b><b>coding</b><b>custom</b><b>content creation</b><b>tech</b></span></div>
     </div>
   </section>
 
   <!-- STORY / WHY ME — un unico racconto editoriale -->
   <section class="lp-section lp-story" id="story">
     <!-- ATTO 1 — chi sono -->
-    <p class="lp-story-kicker" data-lang-key="storyKicker1">01 — Chi sono</p>
-    <h2 class="lp-story-display" data-lang-key="maniTitle">«Ma chi cazzo pensi di essere?»</h2>
-    <p class="lp-story-lead lp-text-secondary" data-lang-key="maniSub">Bella domanda. Ti rispondo con i fatti.</p>
-    <div class="lp-story-col">
-      <figure class="lp-story-figure lp-reveal lp-story-first">
-        <img src="assets/personal/setup-scrivania.jpg" alt="La postazione di Lorenzo Perassi" loading="lazy" />
-        <figcaption class="lp-text-secondary" data-lang-key="storyCapDesk">La mia postazione — dove nascono i progetti.</figcaption>
-      </figure>
+    <div class="who">
+      <div class="who-ask">
+        <p class="lp-story-kicker" data-lang-key="storyKicker1">01 — Chi sono</p>
+        <h2 class="lp-story-display" data-lang-key="maniTitle">«Ma chi cazzo pensi di essere?»</h2>
+        <p class="lp-story-lead lp-text-secondary" data-lang-key="maniSub">Bella domanda. Ti rispondo con i fatti.</p>
+      </div>
+      <div class="id-stage" id="idStage">
+        <div class="id-card">
+          <p class="id-head"><span data-lang-key="idHead">Documento d'identità</span><span aria-hidden="true">LP</span></p>
+          <img class="id-photo" src="assets/personal/ritratto-verticale.webp" alt="Lorenzo Perassi" loading="lazy" />
+          <dl class="id-data">
+            <div><dt data-lang-key="idName">Nome</dt><dd>Lorenzo Perassi</dd></div>
+            <div><dt data-lang-key="idPlace">Residenza</dt><dd>Saluzzo (CN)</dd></div>
+            <div><dt data-lang-key="idJob">Professione</dt><dd data-lang-key="idJobVal">Developer e creator</dd></div>
+            <div><dt data-lang-key="idMarks">Segni particolari</dt><dd data-lang-key="idMarksVal">Non ha aspettato il diploma</dd></div>
+          </dl>
+          <p class="id-mrz" aria-hidden="true">PERASSI&lt;&lt;LORENZO&lt;&lt;FASHION&lt;CODE&lt;CONTENT&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+        </div>
+      </div>
+    </div>
+    <div class="tale" id="tale">
+      <div class="tale-pile">
+        <div class="pile">
+          <figure class="pile-wide">
+            <img src="assets/personal/setup-scrivania.jpg" alt="La postazione di Lorenzo Perassi" loading="lazy" />
+            <figcaption data-lang-key="storyCapDesk">La mia postazione — dove nascono i progetti.</figcaption>
+          </figure>
+          <figure><img src="assets/personal/ritratto-verticale.webp" alt="Lorenzo Perassi" loading="lazy" /></figure>
+          <figure>
+            <video class="lp-story-video" playsinline muted loop preload="metadata" poster="assets/personal/story-verticale-poster.jpg">
+            <source src="assets/personal/story-verticale.webm" type="video/webm" />
+            <source src="assets/personal/story-verticale.mp4" type="video/mp4" />
+          </video>
+          </figure>
+          <figure>
+            <img src="assets/personal/foto-lavoro.webp" alt="Lorenzo Perassi" loading="lazy" />
+            <figcaption data-lang-key="storyCapTrio">Sempre io, da tre angolazioni.</figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="tale-text">
       <p class="lp-text-secondary" data-lang-key="maniP1" data-lang-html>
         Uno studente di Informatica che nel frattempo continua a costruire cose. Studio all’<a href="http://www.vallauri.edu/public/ita/pagina.asp" target="_blank" rel="noopener">IIS Vallauri</a>, ma non ho aspettato il diploma per iniziare: ho fondato <a href="https://customly.it" target="_blank" rel="noopener">Customly</a>, una piattaforma di custom fashion che unisce moda e tecnologia, e ci lavoro sopra ogni settimana.
       </p>
       <p class="lp-text-secondary" data-lang-key="maniP2" data-lang-html>
         Nel frattempo sto continuando a lavorare sul design e sulla prototipazione di capi con <a href="https://crybu.io" target="_blank" rel="noopener">CRYBU</a>, un progetto su cui continuerò a lavorare. Creo capi custom per chi vuole distinguersi, sviluppo siti web, continuo a creare contenuti video su varie piattaforme e ho collaborato con brand di abbigliamento come <a href="https://aleyesure.com" target="_blank" rel="noopener">Aleyesure</a> e <a href="https://stagestreeware.it" target="_blank" rel="noopener">StageStreetwear</a>.
       </p>
-      <div class="lp-story-trio">
-        <figure class="lp-story-figure lp-reveal">
-          <img src="assets/personal/ritratto-verticale.jpg" alt="Lorenzo Perassi" loading="lazy" />
-        </figure>
-        <figure class="lp-story-figure lp-reveal is-mid">
-          <video class="lp-story-video" playsinline muted loop preload="metadata" poster="assets/personal/story-verticale-poster.jpg">
-            <source src="assets/personal/story-verticale.webm" type="video/webm" />
-            <source src="assets/personal/story-verticale.mp4" type="video/mp4" />
-          </video>
-        </figure>
-        <figure class="lp-story-figure lp-reveal">
-          <img src="assets/personal/9E3ABCE7-6E43-432D-B3FF-1678AB35B905.JPG" alt="Lorenzo Perassi" loading="lazy" />
-        </figure>
-        <p class="lp-story-trio-side lp-text-secondary small" data-lang-key="storyCapTrioSide">Questo sono io, da due angolazioni.</p>
-      </div>
-      <p class="lp-text-secondary text-center lp-story-trio-cap" data-lang-key="storyCapTrio">Sempre io, da tre angolazioni.</p>
       <p class="lp-text-secondary" data-lang-key="maniP3" data-lang-html>
         Ho lavorato sui contenuti digitali con <a href="https://omnia4web.com" target="_blank" rel="noopener">Omnia4Web</a> e fatto uno stage IT da <a href="https://bertolotto.com" target="_blank" rel="noopener">Bertolotto Porte</a>, tra gestionali e archivi digitali. Ho conseguito il <a href="https://cs50.harvard.edu/x/" target="_blank" rel="noopener">CS50x</a> di <a href="https://www.harvard.edu" target="_blank" rel="noopener">Harvard</a>, una certificazione <a href="https://www.nasa.gov" target="_blank" rel="noopener">NASA</a> sul telerilevamento e una in cybersecurity con Cisco, ho partecipato alla <a href="https://www.spaceappschallenge.org/2026/" target="_blank" rel="noopener">NASA Space Apps Challenge</a> e alle Olimpiadi Italiane di Cybersicurezza, e continuo a formarmi sugli AI Agents.
       </p>
@@ -242,8 +259,9 @@
       <p class="lp-text-secondary" data-lang-key="maniP5" data-lang-html>
         Se cercavi qualcuno con un catalogo di servizi, non sono io. Se cercavi qualcuno con cui costruire qualcosa, sei nel posto giusto.
       </p>
-      <p class="lp-story-bridge" data-lang-key="storyBridge1">E in pratica, come lavoro?</p>
+      </div>
     </div>
+    <p class="lp-story-bridge" data-lang-key="storyBridge1">E in pratica, come lavoro?</p>
     <!-- ATTO 2 — come lavoro -->
     <div class="lp-band lp-band--accent">
     <p class="lp-story-kicker lp-story-kicker--inband" data-lang-key="storyKicker2">02 — Come lavoro</p>
