@@ -217,6 +217,7 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
   if (pile && story) { pile.classList.add('is-live'); story.classList.add('is-live'); }
   const steps = $$('.lp-timeline-item, .lp-story-point');
   const lid = document.querySelector('.laptop-lid');
+  let top = 5;
   let queued = false, lastY = scrollY, shift = 0, speed = 0, bandRaf = 0;
   const onPage = () => {
     queued = false;
@@ -225,7 +226,11 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
     let now = 0;
     chapters.forEach((p, n) => { if (p.getBoundingClientRect().top < vh * 0.64) now = n; });
     chapters.forEach((p, n) => p.classList.toggle('is-now', n === now));
-    photos.forEach((f, n) => f.classList.toggle('is-on', n <= now));
+    photos.forEach((f, n) => {
+      const on = n <= now;
+      if (on && !f.classList.contains('is-on')) f.style.zIndex = ++top; // l'ultima arrivata sta davanti
+      f.classList.toggle('is-on', on);
+    });
     if (lid) {
       // si misura il contenitore: il coperchio ruota e falserebbe la posizione
       const top = lid.parentElement.getBoundingClientRect().top;
@@ -270,12 +275,11 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
   }
 
   /* ---------- Le foto della pila si possono spostare ---------- */
-  let top = 5;
   photos.forEach((fig) => {
     let start = null, x = 0, y = 0;
     fig.addEventListener('dragstart', (e) => e.preventDefault());
     fig.addEventListener('pointerdown', (e) => {
-      if (e.button) return;
+      if (e.button || e.pointerType !== 'mouse') return; // col dito si scorre soltanto
       start = { x: e.clientX - x, y: e.clientY - y };
       fig.style.zIndex = ++top;
       fig.classList.add('is-held');
