@@ -38,7 +38,7 @@ curl -s -o /dev/null -w "%{http_code}" http://localhost:PORT/   # smoke test
   sticky impilate (colori per ordine con `:nth-child`). Per cambiare l'aspetto della home partire da qui.
   Oggetti per sezione: nastro intro = metro da sarto, chi sono = documento (`.id-card`) + pila di foto (`.pile`), confronto = portatile (`.laptop-lid`), perché io = SVG `.thing`, loghi = etichette cucite su denim, esperienze = cartellini col filo, certificati =
   cartelle per ente (markup in `issuerFolderHTML`, script.js), contatti = biglietto call + cartolina (il timbro
-  `.postmark` compare con `.lp-form-status--ok`). La nav compare solo dopo copertina e intro (`body.nav-on`).
+  `.postmark` compare con `.lp-form-status--ok`). La nav e comune a tutte le pagine: `css/nav.css` (classe `uno`, colori per pagina `uno-home|landing|guide|portfolio`).
 - **Demo template**: 6 landing standalone in `templates/<nome>/index.html` (URL
   `/templates/<nome>`, funziona su Cloudflare Pages ed Express). NON usano Bootstrap,
   combined.css né script.js: condividono `css/templates.css` (+min via csso) e

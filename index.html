@@ -20,23 +20,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/inizio.css?v=4">
-  <script src="js/uno.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/nav.css?v=1">
+  <link rel="stylesheet" href="css/inizio.css?v=5">
+  <script src="js/uno.js?v=4" defer></script>
   <script>
     // I vecchi link alle sezioni del portfolio (es. /#projects) continuano a funzionare
     if (/^#(cover|hero|story|comparison|collaborations|projects|experience|certifications|contact)$/.test(location.hash)) location.replace("portfolio/" + location.search + location.hash);
   </script>
 </head>
 <body>
-  <header class="nav">
-    <a class="brand" href="./" aria-label="uno09, pagina principale">uno<b>09</b></a>
+  <header class="uno uno-home">
+    <a class="uno-brand" href="./" aria-label="uno09, pagina principale">uno<b>09</b></a>
     <nav aria-label="Principale"><ul>
       <li><a href="landing/">Landing</a></li>
       <li><a href="guide/">Guide</a></li>
       <li><a href="portfolio/">Portfolio</a></li>
       <li><a href="https://customly.it">Customly</a></li>
     </ul></nav>
-    <a class="btn" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a>
+    <div class="uno-end"><a class="uno-cta" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a></div>
   </header>
   <main>
     <section class="hero">
@@ -44,6 +45,7 @@
         <h1>Sono Lorenzo, ho 17 anni e costruisco cose.</h1>
         <p class="lead">Faccio landing per chi fa pubblicità, e racconto come costruisco tutto il resto.</p>
         <div class="go"><a class="btn" href="#landing">Ho un progetto</a><a class="btn btn-line" href="#guide">Voglio imparare</a></div>
+        <a class="link about" href="portfolio/">Vuoi sapere altro su di me?</a>
       </div>
       <img class="me" src="assets/home/lorenzo.webp?v=2" alt="Lorenzo al microfono">
     </section>
@@ -100,15 +102,15 @@
 
     <section class="taste-guide" id="guide">
       <div class="reels">
-        <figure><img src="assets/home/miliardo.webp" alt="Copertina del video sul miliardo" loading="lazy" width="540" height="960"><figcaption><b>59.290</b>views</figcaption></figure>
-        <figure><img src="assets/home/centesimo.webp" alt="Copertina del video sul centesimo" loading="lazy" width="540" height="960"><figcaption><b>25.768</b>views</figcaption></figure>
-        <figure><img src="assets/home/bug.webp" alt="Copertina del video sul bug" loading="lazy" width="540" height="960"><figcaption><b>626</b>views</figcaption></figure>
+        <figure><img src="assets/home/miliardo.webp" alt="Copertina del video sul miliardo" loading="lazy" width="540" height="960"><figcaption><b data-n="miliardo.views">59.290</b>views</figcaption></figure>
+        <figure><img src="assets/home/centesimo.webp" alt="Copertina del video sul centesimo" loading="lazy" width="540" height="960"><figcaption><b data-n="centesimo.views">25.768</b>views</figcaption></figure>
+        <figure><img src="assets/home/passi.webp" alt="Copertina del video sui passi" loading="lazy" width="540" height="960"><figcaption><b>5</b>video al giorno</figcaption></figure>
       </div>
       <div>
         <h2>Un’AI gestisce un mio Instagram.</h2>
-        <p class="lead">Scrive, anima e pubblica cinque video al giorno. Uno ha fatto 59.290 views, un altro 626. Nella guida smonto il migliore, battuta per battuta.</p>
+        <p class="lead">Scrive, anima e pubblica da sola. Nella guida smonto il video che è andato meglio, battuta per battuta.</p>
         <div class="go"><a class="btn" href="guide/">Guarda com’è fatto</a></div>
-        <p class="fine">Dati di Instagram del 26 dicembre 2026, ore 18.</p>
+        <p class="fine">Dati di Instagram del <span data-n="quando">26 dicembre 2026, ore 18</span>.</p>
       </div>
     </section>
 
@@ -136,7 +138,7 @@
   </dialog>
   <footer class="foot">
     <div class="foot-in">
-      <div class="foot-me"><p>Lorenzo Perassi, Saluzzo (CN).<br>Studio informatica e costruisco cose.</p><div class="mail"><form action="https://formspree.io/f/mvznrbeq" method="post">
+      <div class="foot-me"><p>Lorenzo Perassi, Saluzzo (CN).<br>Studio informatica e costruisco cose.<br><a class="link" href="portfolio/">Vuoi sapere altro su di me?</a></p><div class="mail"><form action="https://formspree.io/f/mvznrbeq" method="post">
           <input type="hidden" name="_subject" value="uno09: avvisami delle novità">
           <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="email">Ti avviso quando esce qualcosa</label>

@@ -90,15 +90,6 @@ gl_FragColor=vec4(vec3(c)*vec3(1.,.998,.985),1.);}`;
     }
   }
 
-  /* ---------- Navigazione: compare finita l'intro ---------- */
-  const intro = document.getElementById('heroBand');
-  if (intro) {
-    const nav = () => document.body.classList.toggle('nav-on', intro.getBoundingClientRect().top < 110);
-    addEventListener('scroll', nav, { passive: true });
-    addEventListener('resize', nav, { passive: true });
-    nav();
-  }
-
   /* ---------- Copertina ---------- */
   const cover = document.getElementById('cover');
   if (cover) {

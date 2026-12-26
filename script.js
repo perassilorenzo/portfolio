@@ -543,6 +543,8 @@ document.addEventListener("DOMContentLoaded", function () {
       navSocials: "Social",
       navContact: "Contact",
       navCall: "Call di 15 min",
+      navGuide: "Guide",
+      navBook: "Prenota la call",
       callTitle: "15 minuti in call",
       callText: "Mi racconti l'idea e capiamo insieme da dove partire. È gratis.",
       callBtn: "Prenota la call",
@@ -1066,6 +1068,8 @@ document.addEventListener("DOMContentLoaded", function () {
       navSocials: "Social",
       navContact: "Contact",
       navCall: "15-min call",
+      navGuide: "Guides",
+      navBook: "Book a call",
       callTitle: "A 15-minute call",
       callText: "Tell me your idea and we'll work out where to start. It's free.",
       callBtn: "Book the call",
@@ -2118,7 +2122,7 @@ document.addEventListener("DOMContentLoaded", function () {
       setLang(e.dataset.langBtn);
     });
   });
-  var navbarEl = document.querySelector(".lp-navbar");
+  var navbarEl = document.querySelector(".uno-over");
   if (navbarEl) {
     function onScroll() {
       navbarEl.classList.toggle("is-scrolled", window.scrollY > 40);

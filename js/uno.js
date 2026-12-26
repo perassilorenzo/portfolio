@@ -73,3 +73,18 @@ if (ask) {
     open.focus();
   });
 }
+
+// Numeri veri: il ramo "dati" del repo si aggiorna da solo ogni ora. Se non risponde restano quelli scritti nella pagina.
+const spots = document.querySelectorAll("[data-n]");
+if (spots.length)
+  fetch("https://raw.githubusercontent.com/perassilorenzo/portfolio/dati/numeri.json")
+    .then((reply) => (reply.ok ? reply.json() : Promise.reject()))
+    .then((all) =>
+      spots.forEach((el) => {
+        const value = el.dataset.n.split(".").reduce((box, key) => box?.[key], all);
+        if (value == null) return;
+        const [whole, rest] = String(value).split(".");
+        el.textContent = typeof value === "number" ? whole.replace(/\B(?=(\d{3})+$)/g, ".") + (rest ? "," + rest : "") : value;
+      })
+    )
+    .catch(() => {});

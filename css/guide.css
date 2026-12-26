@@ -1,9 +1,7 @@
 /* /guide: si appoggia a inizio.css */
 .blue { --deep: #10183f; --yellow: #ffd23c; background: var(--deep); }
-.blue .nav { background: var(--deep); }
-.blue .nav li a:hover, .blue .nav [aria-current], .blue .brand b { color: var(--yellow); }
-.blue main .btn:not(.btn-dark), .blue .nav .btn { background: var(--yellow); }
-.blue main .btn:not(.btn-dark):hover, .blue .nav .btn:hover { background: #ffe079; }
+.blue main .btn:not(.btn-dark) { background: var(--yellow); }
+.blue main .btn:not(.btn-dark):hover { background: #ffe079; }
 .blue main section { scroll-margin-top: 60px; }
 [data-locked] { scroll-margin-top: 90px; }
 
@@ -19,6 +17,7 @@
 .screen { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 9 / 19.3; border-radius: 47px; background: #000; color: #fff; }
 .screen video { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 86%; object-fit: cover; }
 .screen::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(0, 0, 0, .35), transparent 13%, transparent 70%, #000 86%); pointer-events: none; }
+.screen i { font-style: normal; }
 .status { position: absolute; top: 13px; left: 30px; right: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 700; line-height: 30px; }
 .status svg { width: 58px; }
 .island { position: absolute; left: 50%; top: 0; width: 92px; height: 28px; margin-left: -46px; border-radius: 20px; background: radial-gradient(circle at 78px 14px, #26315c 0 2px, #0c0e18 2.5px 5.5px, transparent 6px), #000; }
