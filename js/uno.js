@@ -1,4 +1,17 @@
-// Invio a Formspree senza lasciare la pagina. Senza JavaScript i moduli partono nel modo classico.
+// Da dove arriva chi si iscrive: ?da=claude nel link, altrimenti il sito da cui è venuto. Vale per tutta la visita.
+const params = new URLSearchParams(location.search);
+let from = params.get("da") || "";
+try {
+  if (!from) from = sessionStorage.getItem("uno09-da") || "";
+  if (!from && document.referrer) {
+    const host = new URL(document.referrer).hostname;
+    if (host !== location.hostname) from = host;
+  }
+  if (from) sessionStorage.setItem("uno09-da", from);
+} catch {}
+document.querySelectorAll("input[name=da]").forEach((el) => (el.value = from.slice(0, 40)));
+
+// Invio al servizio delle mail (iscriviti.uno09.it) senza lasciare la pagina. Senza JavaScript i moduli partono nel modo classico.
 async function send(form) {
   const reply = await fetch(form.action, { method: "POST", body: new FormData(form), headers: { Accept: "application/json" } });
   if (!reply.ok) throw new Error(reply.status);
@@ -36,7 +49,7 @@ const gate = document.querySelector("#segui");
 if (gate) {
   const form = gate.querySelector("form"), done = gate.querySelector(".done");
   const open = () => { form.hidden = true; done.hidden = false; };
-  try { if (localStorage.getItem(KEY)) open(); } catch {}
+  try { if (params.has("iscritto") || localStorage.getItem(KEY)) open(); } catch {}
   onSend(form, () => {
     try { localStorage.setItem(KEY, "1"); } catch {}
     open();
