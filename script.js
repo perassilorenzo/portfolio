@@ -933,7 +933,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maniP4:
         "Non ho un’agenzia, non ho un listino, non ho pacchetti preconfezionati. Ho progetti iniziati, alcuni finiti, altri ancora aperti, e la voglia di continuare a costruirne.",
       maniP5:
-        "Hai un progetto, o anche solo un’idea? Parliamone. Può essere un sito, <a href=\"landing/\">una landing</a>, un capo, un video o qualcosa che non ho ancora fatto: vediamo insieme come costruirlo.",
+        "Hai un progetto, o anche solo un’idea? Parliamone. Può essere un sito, <a href=\"../landing/\">una landing</a>, un capo, un video o qualcosa che non ho ancora fatto: vediamo insieme come costruirlo.",
       maniCta: "Parliamone",
       storyKicker1: "01 — Chi sono",
       idHead: "Documento d'identità",
@@ -1451,7 +1451,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maniP4:
         "I don't have an agency, a price list or pre-made packages. I have projects — some finished, some still open — and the will to keep building.",
       maniP5:
-        "Got a project, or even just an idea? Let's talk. It can be a website, <a href=\"landing/\">a landing page</a>, a garment, a video or something I haven't done yet: we'll figure out how to build it together.",
+        "Got a project, or even just an idea? Let's talk. It can be a website, <a href=\"../landing/\">a landing page</a>, a garment, a video or something I haven't done yet: we'll figure out how to build it together.",
       maniCta: "Let's talk",
       storyKicker1: "01 — Who I am",
       idHead: "Identity document",
@@ -1637,9 +1637,9 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "Certificate",
       year: "2026",
       importance: 100,
-      logo: "assets/Colors-Harvard-Logo-500x396.webp",
-      certificateImage: "assets/certifications/cs50x.webp",
-      certificatePdf: "assets/certifications/cs50x.pdf",
+      logo: "../assets/Colors-Harvard-Logo-500x396.webp",
+      certificateImage: "../assets/certifications/cs50x.webp",
+      certificatePdf: "../assets/certifications/cs50x.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Corso introduttivo di informatica di Harvard, completato con dieci problem set e un progetto finale. Un percorso che parte dalle basi della programmazione e arriva ad algoritmi, gestione della memoria, web e basi di dati.",
@@ -1656,9 +1656,9 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "Certificate",
       year: "2026",
       importance: 95,
-      logo: "assets/nasa-logo.gif",
-      certificateImage: "assets/certifications/arset-remote-sensing.webp",
-      certificatePdf: "assets/certifications/arset-remote-sensing.pdf",
+      logo: "../assets/nasa-logo.gif",
+      certificateImage: "../assets/certifications/arset-remote-sensing.webp",
+      certificatePdf: "../assets/certifications/arset-remote-sensing.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Percorso online self-paced del programma NASA Applied Remote Sensing Training (ARSET) sui fondamenti del telerilevamento: come si acquisiscono e si interpretano i dati satellitari per studiare territorio e ambiente.",
@@ -1675,9 +1675,9 @@ document.addEventListener("DOMContentLoaded", function () {
       type: "Participation",
       year: "2026",
       importance: 90,
-      logo: "assets/nasa-logo.gif",
-      certificateImage: "assets/certifications/nasa-space-apps-2026.webp",
-      certificatePdf: "assets/certifications/nasa-space-apps-2026.pdf",
+      logo: "../assets/nasa-logo.gif",
+      certificateImage: "../assets/certifications/nasa-space-apps-2026.webp",
+      certificatePdf: "../assets/certifications/nasa-space-apps-2026.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Partecipazione alla NASA Space Apps Challenge 2026, hackathon globale in cui team multidisciplinari sviluppano soluzioni rapide a sfide legate alla Terra e allo spazio. Certificato “Galactic Problem Solver” per il lavoro svolto durante l'evento.",
@@ -1694,8 +1694,8 @@ document.addEventListener("DOMContentLoaded", function () {
       type: { it: "Contributo open source", en: "Open-source contribution" },
       year: "2026",
       importance: 85,
-      logo: "assets/xerj-mark.svg",
-      certificateImage: "assets/certifications/xerj-corpus-hub.webp",
+      logo: "../assets/xerj-mark.svg",
+      certificateImage: "../assets/certifications/xerj-corpus-hub.webp",
       certificatePdf: "",
       hasOfficialCertificate: true,
       docUrl: "https://github.com/perassilorenzo/study-archive",
@@ -1719,8 +1719,8 @@ document.addEventListener("DOMContentLoaded", function () {
       importance: 75,
       logo: "",
       logoInitials: "OC",
-      certificateImage: "assets/certifications/olicyber-territoriale-2026.webp",
-      certificatePdf: "assets/certifications/olicyber-territoriale-2026.pdf",
+      certificateImage: "../assets/certifications/olicyber-territoriale-2026.webp",
+      certificatePdf: "../assets/certifications/olicyber-territoriale-2026.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Attestato di partecipazione alla selezione territoriale delle Olimpiadi Italiane di Cybersicurezza, tenutasi il 17 marzo 2026 dopo il superamento della selezione scolastica del 13 dicembre 2025.",
@@ -1737,8 +1737,8 @@ document.addEventListener("DOMContentLoaded", function () {
       type: { it: "In corso", en: "In progress" },
       year: "",
       importance: 70,
-      logo: "assets/funops-logomark-scuro.svg",
-      certificateImage: "assets/certifications/funnel-operator-course.webp",
+      logo: "../assets/funops-logomark-scuro.svg",
+      certificateImage: "../assets/certifications/funnel-operator-course.webp",
       certificatePdf: "",
       hasOfficialCertificate: false,
       externalUrl: "https://www.funneloperator.it/",
@@ -1759,8 +1759,8 @@ document.addEventListener("DOMContentLoaded", function () {
       importance: 92,
       logo: "",
       logoInitials: "CN",
-      certificateImage: "assets/certifications/cisco-intro-cybersecurity.webp",
-      certificatePdf: "assets/certifications/cisco-intro-cybersecurity.pdf",
+      certificateImage: "../assets/certifications/cisco-intro-cybersecurity.webp",
+      certificatePdf: "../assets/certifications/cisco-intro-cybersecurity.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Certificazione Cisco Networking Academy conseguita il 6 dicembre 2026: fondamenti della sicurezza informatica, minacce digitali, protezione di dati e reti, privacy e comportamento online consapevole.",
@@ -1779,8 +1779,8 @@ document.addEventListener("DOMContentLoaded", function () {
       importance: 88,
       logo: "",
       logoInitials: "HG",
-      certificateImage: "assets/certifications/hackersgen-ai-agents-final.webp",
-      certificatePdf: "assets/certifications/hackersgen-ai-agents-final.pdf",
+      certificateImage: "../assets/certifications/hackersgen-ai-agents-final.webp",
+      certificatePdf: "../assets/certifications/hackersgen-ai-agents-final.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Test finale del corso «AI Agents — Come funzionano, come si sviluppano, come si controllano» (14 dicembre 2026): principi di funzionamento degli agenti AI, architetture agentiche, Tool Calling, RAG e MCP, tecniche di sviluppo, sicurezza e controllo.",
@@ -1799,8 +1799,8 @@ document.addEventListener("DOMContentLoaded", function () {
       importance: 86,
       logo: "",
       logoInitials: "HG",
-      certificateImage: "assets/certifications/hackersgen-ai-agents-participation.webp",
-      certificatePdf: "assets/certifications/hackersgen-ai-agents-participation.pdf",
+      certificateImage: "../assets/certifications/hackersgen-ai-agents-participation.webp",
+      certificatePdf: "../assets/certifications/hackersgen-ai-agents-participation.pdf",
       hasOfficialCertificate: true,
       description: {
         it: "Attestato di partecipazione alle lezioni in diretta del corso HackersGen sugli AI Agents (25, 27, 30 novembre, 2 e 4 dicembre 2026): intelligenza artificiale generativa, architetture agentiche, memoria e autonomia, sviluppo di sistemi agentici, permessi e controllo.",
@@ -1813,8 +1813,8 @@ document.addEventListener("DOMContentLoaded", function () {
   /* Folder per ente emittente: solo enti che rilasciano certificati.
      XERJ e Funnel Operator finiscono in "Contributi e formazione". */
   const CERT_ISSUERS = [
-    { id: "nasa", labelKey: "certIssuerNasa", logo: "assets/nasa-logo.gif" },
-    { id: "harvard", labelKey: "certIssuerHarvard", logo: "assets/Colors-Harvard-Logo-500x396.webp" },
+    { id: "nasa", labelKey: "certIssuerNasa", logo: "../assets/nasa-logo.gif" },
+    { id: "harvard", labelKey: "certIssuerHarvard", logo: "../assets/Colors-Harvard-Logo-500x396.webp" },
     { id: "cisco", labelKey: "certIssuerCisco", initials: "CN" },
     { id: "hackersgen", labelKey: "certIssuerHackersgen", initials: "HG" },
     { id: "cini", labelKey: "certIssuerCini", initials: "OC" },
