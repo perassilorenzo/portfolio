@@ -32,8 +32,12 @@ h2 { font-size: clamp(1.875rem, 3.7vw, 3.25rem); line-height: 1.05; }
 
 /* ===== Assaggio 1: lo schema di /landing ===== */
 .taste-landing { padding: clamp(64px, 9vw, 140px) var(--pad); }
-.tl-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px clamp(36px, 6vw, 110px); align-items: end; }
-.tl-head .lead { margin-top: 0; color: #ddd6ca; }
+/* ogni argomento si apre con una domanda al centro */
+.ask { grid-column: 1 / -1; max-width: 920px; margin: 0 auto; text-align: center; }
+.ask h2, .close h2 { font-size: clamp(2.375rem, 5.6vw, 4.75rem); letter-spacing: -.055em; line-height: .98; text-wrap: balance; }
+.ask .lead { max-width: 34em; margin: 22px auto 0; text-wrap: balance; }
+.taste-landing .ask .lead { color: #ddd6ca; }
+.go--mid { justify-content: center; margin-top: clamp(36px, 4vw, 56px); }
   .flows {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -91,9 +95,9 @@ h2 { font-size: clamp(1.875rem, 3.7vw, 3.25rem); line-height: 1.05; }
 .taste-guide .btn:hover { background: #ffe079; }
 
 /* ===== Chiusura e footer ===== */
-.close { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 24px clamp(36px, 6vw, 110px); align-items: end; padding: clamp(64px, 8vw, 120px) var(--pad); background: var(--orange); color: var(--ink); }
-.close h2 { font-size: clamp(2.125rem, 4.6vw, 4rem); letter-spacing: -.055em; line-height: .94; }
-.close .lead { margin-top: 0; }
+.close { display: grid; justify-items: center; gap: 22px; text-align: center; padding: clamp(64px, 8vw, 120px) var(--pad); background: var(--orange); color: var(--ink); }
+.close .lead { max-width: 34em; margin: 0 auto; }
+.close .go { justify-content: center; }
 .foot { overflow: hidden; background: var(--black); color: var(--paper); }
 .foot-in { display: grid; grid-template-columns: minmax(0, 2.3fr) repeat(3, minmax(0, 1fr)); gap: 40px clamp(20px, 3vw, 50px); padding: clamp(48px, 6vw, 88px) var(--pad) 0; }
 .foot-me { display: grid; gap: 26px; align-content: start; }
@@ -143,7 +147,7 @@ h2 { font-size: clamp(1.875rem, 3.7vw, 3.25rem); line-height: 1.05; }
   .about { margin-top: 2px; min-height: 44px; }
   .me { position: static; flex: 1 1 0; width: 100vw; height: 0; min-height: 0; max-width: none; margin: 8px calc(var(--pad) * -1) 0; object-fit: cover; object-position: 50% 0; }
   .reels { gap: 10px; }
-  .tl-head, .close { grid-template-columns: minmax(0, 1fr); }
+  .close { grid-template-columns: minmax(0, 1fr); }
   .flows { grid-template-columns: minmax(0, 1fr); gap: 56px; max-width: 400px; }
   .foot-in { grid-template-columns: 1fr 1fr; }
   .foot-me { grid-column: 1 / -1; }
