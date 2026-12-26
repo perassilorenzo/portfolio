@@ -4,22 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>uno09 | Lorenzo Perassi</title>
-  <meta name="description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Cosa vuoi fare?">
+  <meta name="description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Landing per aziende, guide, capi custom e i miei lavori.">
   <meta name="author" content="Lorenzo Perassi">
-  <meta name="theme-color" content="#f6f3ec">
+  <meta name="theme-color" content="#0a0a0a">
   <link rel="canonical" href="https://perassilorenzo.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="uno09 | Lorenzo Perassi">
-  <meta property="og:description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Cosa vuoi fare?">
+  <meta property="og:description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Landing per aziende, guide, capi custom e i miei lavori.">
   <meta property="og:url" content="https://perassilorenzo.github.io/portfolio/">
   <meta property="og:image" content="https://perassilorenzo.github.io/portfolio/assets/hero-cover.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff6b1a'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='700' font-size='54' fill='%2314100b'>09</text></svg>">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preload" href="assets/personal/ritratto-verticale.webp" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/uno.css?v=1">
+  <link rel="stylesheet" href="css/inizio.css?v=1">
   <script src="js/uno.js?v=1" defer></script>
   <script>
     // I vecchi link alle sezioni del portfolio (es. /#projects) continuano a funzionare
@@ -27,65 +28,35 @@
   </script>
 </head>
 <body>
-  <header class="top wrap">
-    <a class="brand" href="./" aria-label="uno09, pagina principale">uno<b>09</b></a>
-    <a class="top-link" href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">@diario_di_uno_09</a>
-  </header>
-  <main>
-    <div class="ask wrap">
-      <h1>Cosa vuoi fare?</h1>
-      <p>Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Scegli da dove entrare.</p>
-    </div>
-    <nav class="doors wrap" aria-label="Scegli da dove entrare">
-      <a class="door door-project" href="landing/"><i></i>
-        <h2>Ho un progetto</h2>
-        <p>Un’azienda o un’idea: vediamo come farla.</p>
-      </a>
-      <a class="door door-learn" href="guide/"><i></i>
-        <svg viewBox="0 0 200 120" fill="none" stroke="#1f3f9b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 104C40 96 52 84 72 86s22 10 40-8 20-46 66-60"/><path d="M152 12l28 5-12 26"/><path d="M12 24c22-6 40-4 62-2M12 44c14-3 26-3 40-1" stroke-width="4"/></svg>
-        <h2>Voglio imparare</h2>
-        <p>Guide su cose che ho fatto davvero.</p>
-      </a>
-      <a class="door door-custom" href="https://customly.it"><i></i>
-        <h2>Voglio un capo custom</h2>
-        <p>Customly apre presto: mettiti in lista.</p>
-      </a>
-      <a class="door door-me" href="portfolio/"><i></i>
-        <img src="assets/cover-figure.webp" alt="" width="879" height="1164">
-        <h2>Chi sei?</h2>
-        <p>Progetti, esperienze e certificati.</p>
-      </a>
-    </nav>
-    <div class="now wrap">
-      <p>Adesso sto facendo gestire un profilo Instagram a un’AI per 30 giorni, fino al 22 gennaio. <a href="https://www.instagram.com/claude_di_uno_09" target="_blank" rel="noopener">Guarda come va</a></p>
-    </div>
-  <section class="mail" id="mail">
-    <div class="mail-in wrap">
-      <div>
-        <h2>Una mail la domenica.</h2>
-        <p class="mail-lead">Cosa ho costruito in settimana, cosa ha funzionato e cosa no, con i numeri veri.</p>
+  <div class="photo"><img src="assets/personal/ritratto-verticale.webp" alt="Lorenzo al microfono, nella sua stanza"></div>
+  <div class="side">
+    <h1>Sono Lorenzo, ho 17 anni e costruisco cose.</h1>
+    <main class="rows">
+      <a class="row row-main" href="landing/"><strong>Ti faccio la landing</strong><span>Per chi fa pubblicità. Call di 15 minuti, gratis.</span></a>
+      <a class="row" href="guide/"><strong>Ti insegno quello che ho imparato</strong><span>Guide su cose che ho fatto davvero.</span></a>
+      <a class="row" href="https://customly.it"><strong>Trovi un capo custom</strong><span>Customly apre presto: mettiti in lista.</span></a>
+      <a class="row" href="portfolio/"><strong>Guarda i miei lavori</strong><span>Progetti, esperienze e certificati.</span></a>
+    </main>
+    <footer class="end">
+      <div class="mail">
+        <form action="https://formspree.io/f/mvznrbeq" method="post">
+          <input type="hidden" name="_subject" value="uno09: avvisami delle novità">
+          <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="email">Ti avviso quando esce qualcosa</label>
+          <div class="mail-row">
+            <input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="la tua email" required>
+            <button type="submit">Avvisami</button>
+          </div>
+          <p class="mail-note" role="status" aria-live="polite"></p>
+        </form>
       </div>
-      <form action="https://formspree.io/f/mvznrbeq" method="post">
-        <input type="hidden" name="_subject" value="uno09: iscrizione alla mail della domenica">
-        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <label for="email">La tua email</label>
-        <div class="mail-row">
-          <input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="nome@esempio.it" required>
-          <button type="submit">Ci sto</button>
-        </div>
-        <p class="mail-note" role="status" aria-live="polite">La uso solo per questo. Per cancellarti basta rispondermi.</p>
-      </form>
-    </div>
-  </section>
-  </main>
-  <footer class="foot wrap">
-    <span>Lorenzo Perassi, Saluzzo (CN)</span>
-    <nav aria-label="Social">
-      <a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a>
-      <a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a>
-      <a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a>
-    </nav>
-  </footer>
+      <nav class="social" aria-label="Social">
+        <a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/claude_di_uno_09" target="_blank" rel="noopener">Il profilo gestito da un’AI</a>
+      </nav>
+    </footer>
+  </div>
 </body>
 </html>
