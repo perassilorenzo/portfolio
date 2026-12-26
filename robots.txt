@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://lorenzoperassi.it/sitemap.xml
+Sitemap: https://perassilorenzo.github.io/portfolio/sitemap.xml

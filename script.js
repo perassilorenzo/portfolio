@@ -933,7 +933,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maniP4:
         "Non ho un’agenzia, non ho un listino, non ho pacchetti preconfezionati. Ho progetti iniziati, alcuni finiti, altri ancora aperti, e la voglia di continuare a costruirne.",
       maniP5:
-        "Se cercavi qualcuno con un catalogo di servizi, non sono io. Se cercavi qualcuno con cui costruire qualcosa, sei nel posto giusto.",
+        "Hai un progetto, o anche solo un’idea? Parliamone. Può essere un sito, <a href=\"landing/\">una landing</a>, un capo, un video o qualcosa che non ho ancora fatto: vediamo insieme come costruirlo.",
       maniCta: "Parliamone",
       storyKicker1: "01 — Chi sono",
       idHead: "Documento d'identità",
@@ -1451,7 +1451,7 @@ document.addEventListener("DOMContentLoaded", function () {
       maniP4:
         "I don't have an agency, a price list or pre-made packages. I have projects — some finished, some still open — and the will to keep building.",
       maniP5:
-        "If you were looking for someone with a service catalog, that's not me. If you were looking for someone to build something with, you're in the right place.",
+        "Got a project, or even just an idea? Let's talk. It can be a website, <a href=\"landing/\">a landing page</a>, a garment, a video or something I haven't done yet: we'll figure out how to build it together.",
       maniCta: "Let's talk",
       storyKicker1: "01 — Who I am",
       idHead: "Identity document",
