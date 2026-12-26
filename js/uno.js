@@ -30,55 +30,30 @@ document.querySelectorAll(".mail form").forEach((form) =>
   })
 );
 
-// Assaggi: nome ed email si chiedono una volta sola, poi il browser se lo ricorda.
-const KEY = "uno09-assaggi";
-const known = () => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } };
-const remember = () => { try { localStorage.setItem(KEY, "1"); } catch {} };
-
-const gate = document.querySelector(".gate");
+// Sfida: chi si iscrive riceve subito la richiesta da copiare; il browser se lo ricorda.
+const KEY = "uno09-sfida";
+const gate = document.querySelector("#segui");
 if (gate) {
-  const locked = document.querySelectorAll("[data-locked]"), jumps = document.querySelectorAll('a[href="#copia"]');
-  const show = (open) => {
-    gate.hidden = open;
-    locked.forEach((el) => (el.hidden = !open));
-    jumps.forEach((a) => a.setAttribute("href", open ? "#copia" : "#sblocca"));
-  };
-  show(known());
-  onSend(gate.querySelector("form"), () => {
-    remember();
-    show(true);
-    locked[0].focus({ preventScroll: true });
-    locked[0].scrollIntoView({ block: "start" });
-  });
-}
-
-const ask = document.querySelector(".ask");
-if (ask) {
-  document.querySelectorAll("[data-ask]").forEach((a) =>
-    a.addEventListener("click", (event) => {
-      if (known()) return;
-      event.preventDefault();
-      ask.showModal();
-    })
-  );
-  ask.querySelector(".ask-x").addEventListener("click", () => ask.close());
-  ask.addEventListener("click", (event) => event.target === ask && ask.close());
-  const form = ask.querySelector("form");
+  const form = gate.querySelector("form"), done = gate.querySelector(".done");
+  const open = () => { form.hidden = true; done.hidden = false; };
+  try { if (localStorage.getItem(KEY)) open(); } catch {}
   onSend(form, () => {
-    remember();
-    form.hidden = true;
-    ask.querySelector("h2 + p").textContent = "Fatto, è tuo.";
-    const open = ask.querySelector(".ask-open");
-    open.hidden = false;
-    open.focus();
+    try { localStorage.setItem(KEY, "1"); } catch {}
+    open();
+    done.focus();
   });
 }
 
-// Numeri veri: il ramo "dati" del repo si aggiorna da solo ogni ora. Se non risponde restano quelli scritti nella pagina.
+const START = new Date(2026, 11, 23);
+const day = Math.min(30, Math.max(1, Math.floor((Date.now() - START) / 864e5) + 1));
+
+// Numeri veri: il ramo "dati" del repo si aggiorna da solo ogni mezz’ora. Se non risponde restano quelli scritti nella pagina.
 const spots = document.querySelectorAll("[data-n]");
 if (spots.length)
   fetch("https://raw.githubusercontent.com/perassilorenzo/portfolio/dati/numeri.json")
     .then((reply) => (reply.ok ? reply.json() : Promise.reject()))
+    .then((all) =>
+      ({ ...all, giorno: day }))
     .then((all) =>
       spots.forEach((el) => {
         const value = el.dataset.n.split(".").reduce((box, key) => box?.[key], all);

@@ -126,12 +126,6 @@ h2 { font-size: clamp(2.375rem, 5.6vw, 5.25rem); }
 .gate-form .btn { width: 100%; justify-content: center; }
 .gate-form .btn:disabled { opacity: .6; }
 .gate-fine { margin-top: 12px; font-size: 1rem; line-height: 1.4; }
-.ask { width: min(540px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); margin: auto; padding: clamp(22px, 4vw, 38px); border: 0; border-radius: 18px; background: var(--paper); color: var(--ink); }
-.ask::backdrop { background: rgba(0, 0, 0, .78); }
-.ask h2 { padding-right: 48px; font-size: clamp(1.75rem, 5vw, 2.5rem); }
-.ask h2 + p { margin: 12px 0 22px; }
-.ask-x { position: absolute; top: 14px; right: 14px; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #e2dccf; color: var(--ink); font: 500 1.75rem/1 "Space Grotesk", sans-serif; cursor: pointer; }
-.ask .gate-fine { color: #62584d; }
 
 @media (max-width: 1100px) {
   .taste-guide { grid-template-columns: minmax(0, 1fr); }

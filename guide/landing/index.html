@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Prova la tua landing: 12 domande | uno09</title>
+  <meta name="description" content="Dodici domande, tre minuti: scopri qual è la prima cosa da sistemare nella tua landing.">
+  <meta name="author" content="Lorenzo Perassi">
+  <meta name="theme-color" content="#ff6b1a">
+  <link rel="canonical" href="https://perassilorenzo.github.io/portfolio/guide/landing/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:title" content="Prova la tua landing">
+  <meta property="og:description" content="Dodici domande, tre minuti: scopri qual è la prima cosa da sistemare nella tua landing.">
+  <meta property="og:url" content="https://perassilorenzo.github.io/portfolio/guide/landing/">
+  <meta property="og:image" content="https://perassilorenzo.github.io/portfolio/assets/hero-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff6b1a'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='700' font-size='54' fill='%2314100b'>09</text></svg>">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
+  <link rel="stylesheet" href="../../css/nav.css?v=2">
+  <link rel="stylesheet" href="../../css/inizio.css?v=6">
+  <link rel="stylesheet" href="../../css/prova.css?v=1">
+  <script src="../../js/uno.js?v=5" defer></script>
+  <script src="../../js/prova.js?v=1" defer></script>
+</head>
+<body class="test">
+  <header class="uno uno-landing">
+    <a class="uno-brand" href="../../" aria-label="uno09, pagina principale">uno<b>09</b></a>
+    <nav aria-label="Principale"><ul>
+      <li><a href="../../landing/">Landing</a></li>
+      <li><a href="../../guide/">Guide</a></li>
+      <li><a href="../../portfolio/">Portfolio</a></li>
+      <li><a href="https://customly.it">Customly</a></li>
+    </ul></nav>
+    <div class="uno-end"><a class="uno-cta" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a></div>
+  </header>
+  <main>
+    <section class="t t-start">
+      <h1>La tua landing regge un clic pagato?</h1>
+      <p class="lead">Dodici domande, tre minuti. Apri la tua pagina dal telefono e rispondi: alla fine sai da dove partire.</p>
+      <button class="btn btn-dark" type="button" id="go">Inizia la prova</button>
+      <noscript><p class="lead"><a href="../10-controlli-landing.pdf">Apri i controlli in PDF</a></p></noscript>
+    </section>
+    <section class="t t-ask" hidden>
+      <div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0"><i></i></div>
+      <h2 tabindex="-1" id="q"></h2>
+      <div class="ans"><button type="button" data-a="si">Sì</button><button type="button" data-a="no">No</button><button type="button" data-a="boh">Non lo so</button></div>
+      <button class="back" type="button" id="back">Torna indietro</button>
+    </section>
+    <section class="t t-end" hidden>
+      <div><p class="score"><b id="score"></b> su 12</p><h2 tabindex="-1" id="verdict"></h2><div class="first"></div></div>
+      <div class="lock"><h3 id="more"></h3><form class="gate-form" action="https://formspree.io/f/mvznrbeq" method="post">
+          <input type="hidden" name="_subject" value="uno09 prova landing">
+          <input type="hidden" name="punteggio"><input type="hidden" name="da_sistemare">
+          <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="f"><label for="t-nome">Nome</label><input id="t-nome" type="text" name="nome" autocomplete="given-name" required></div>
+          <div class="f"><label for="t-email">Email</label><input id="t-email" type="email" name="email" autocomplete="email" inputmode="email" required></div>
+          <div class="f f-wide"><label for="t-link">Link della pagina (facoltativo)</label><input id="t-link" type="text" name="pagina" inputmode="url" autocomplete="url" autocapitalize="none"></div>
+          <div class="f-wide"><button class="btn btn-dark" type="submit">Mostrami la lista</button><p class="mail-note" role="status" aria-live="polite"></p>
+          <p class="gate-fine">Uso i dati per risponderti sulla tua pagina. Per farli cancellare basta scrivermi.</p></div>
+        </form></div>
+      <div class="rest" hidden tabindex="-1"><ol></ol><p class="lead">Vuoi che la guardi io? Quindici minuti, gratis.</p><a class="btn btn-dark" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a></div>
+    </section>
+  </main>
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-me"><p>Lorenzo Perassi, Saluzzo (CN).<br>Studio informatica e costruisco cose.<br><a class="link" href="../../portfolio/">Vuoi sapere altro su di me?</a></p></div>
+      <nav aria-label="Pagine"><h2>Pagine</h2><a href="../../landing/">Landing</a><a href="../../guide/">Guide</a><a href="../../portfolio/">Portfolio</a><a href="https://customly.it">Customly</a></nav>
+      <nav aria-label="Social"><h2>Social</h2><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/claude_di_uno_09" target="_blank" rel="noopener">Il profilo dell’AI</a></nav>
+      <nav aria-label="Contatti"><h2>Scrivimi</h2><a href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Call di 15 minuti</a><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/perassilorenzo/" target="_blank" rel="noopener">LinkedIn</a></nav>
+    </div>
+    <p class="credits">Progetto non affiliato ad Anthropic né a Instagram. Musica del video: Investigations, Kevin MacLeod (incompetech.com), licenza CC BY 4.0, adattata.</p>
+    <div class="wordmark" aria-hidden="true">uno09</div>
+  </footer>
+</body>
+</html>

@@ -3,10 +3,8 @@
 .blue main .btn:not(.btn-dark) { background: var(--yellow); }
 .blue main .btn:not(.btn-dark):hover { background: #ffe079; }
 .blue main section { scroll-margin-top: 60px; }
-[data-locked] { scroll-margin-top: 90px; }
 
 .g-hero { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(28px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 110px); }
-.g-hero h1 { font-size: clamp(2.75rem, 7vw, 6.75rem); letter-spacing: -.055em; line-height: .94; }
 .g-hero .lead { max-width: 30em; color: #d5d9ef; }
 
 /* Telefono: bordo in metallo, vetro nero, tasti laterali */
@@ -28,42 +26,39 @@
 .sound:hover { background: var(--yellow); }
 
 /* Copione */
-.cut { padding: clamp(56px, 8vw, 120px) var(--pad); background: #f5f2eb; color: var(--ink); }
-.script { margin: clamp(28px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
-.script li { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 8px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(14px, 1.7vw, 24px) 0; }
-.script blockquote { justify-self: start; max-width: 100%; padding: 16px 24px 18px; border-radius: 26px 26px 26px 6px; background: var(--deep); color: #fff; font-size: clamp(1.375rem, 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
-.script .io blockquote { justify-self: end; border-radius: 26px 26px 6px 26px; background: var(--yellow); color: var(--ink); }
-.script b { display: block; font-size: 1.1875rem; letter-spacing: -.02em; }
-.script-more { margin-top: 0; }
-[data-locked]:focus { outline: 0; }
-.gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px clamp(28px, 5vw, 90px); align-items: center; margin-top: clamp(20px, 3vw, 40px); padding: clamp(24px, 4vw, 60px); border-radius: 26px; background: var(--deep); color: #fff; scroll-margin-top: 90px; }
-.gate h2 { font-size: clamp(2.125rem, 4.2vw, 3.75rem); }
+.live { padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--yellow); color: var(--ink); }
+.live .big { margin: clamp(18px, 3vw, 34px) 0 clamp(30px, 4vw, 56px); font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 600; }
+.live .big b { display: block; font-size: clamp(5rem, 21vw, 20rem); letter-spacing: -.075em; line-height: .84; }
+.live dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 4vw, 60px); margin-bottom: 30px; padding-top: 22px; border-top: 3px solid var(--ink); }
+.live dl div { display: flex; flex-direction: column-reverse; }
+.live dd { margin: 0; font-size: clamp(2.125rem, 5vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
+.live dt { font-size: 1.0625rem; line-height: 1.3; }
+
+.day { padding: clamp(56px, 8vw, 120px) var(--pad); background: var(--paper); color: var(--ink); }
+.hours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 20px); margin: clamp(26px, 4vw, 54px) 0 6px; padding: 0; list-style: none; }
+.hours li { padding: clamp(14px, 3vw, 44px) 0; border-radius: clamp(10px, 1.6vw, 24px); background: var(--deep); color: var(--yellow); font-size: clamp(1.75rem, 6.4vw, 6rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; text-align: center; }
+
+.gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(56px, 8vw, 120px) var(--pad); color: #fff; }
 .gate .lead, .gate .gate-fine { color: #d5d9ef; }
 .gate .tick input { accent-color: var(--yellow); }
 .gate .f input, .gate .f select { border-color: #fff; }
 
-.why { display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(28px, 5vw, 90px); margin-top: clamp(34px, 5vw, 70px); padding-top: clamp(26px, 3vw, 44px); border-top: 3px solid var(--ink); }
-.why p { max-width: 30em; }
-.why b { display: block; margin-bottom: 8px; font-size: clamp(2.125rem, 4.4vw, 4rem); letter-spacing: -.055em; line-height: 1; }
-.cut > .fine { margin-top: 26px; color: #62584d; }
+.get { display: grid; gap: 18px; margin-top: 28px; padding: 0; list-style: none; }
+.get b { display: block; color: var(--yellow); font-size: 1.25rem; letter-spacing: -.02em; }
+.done { padding: clamp(20px, 2.6vw, 34px); border-radius: 16px; background: #fff; color: var(--ink); }
+.done:focus { outline: 0; }
+.done h3 { font-size: 1.75rem; }
+.done p { margin: 8px 0 16px; }
+.done pre { margin-bottom: 20px; font: 500 1.0625rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
 
-.take { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 34px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(56px, 8vw, 120px) var(--pad); }
-.take .lead { color: #d5d9ef; }
-.take .note { padding: clamp(20px, 2.6vw, 38px); border-radius: 16px; background: #fff; color: var(--ink); }
-.take pre { margin-bottom: 24px; font: 500 1.0625rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
-
-.next { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 34px clamp(30px, 6vw, 110px); align-items: end; padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--yellow); color: var(--ink); }
+.next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(30px, 6vw, 110px); align-items: end; padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--orange); color: var(--ink); }
+.next .btn { justify-self: start; }
+.g-hero h1 { font-size: clamp(2.5rem, 6.2vw, 6rem); letter-spacing: -.055em; line-height: .94; }
 .next .lead { max-width: 32em; }
-.next .mail { width: 100%; }
-.next .mail input[type=email] { border: 2px solid var(--ink); border-right: 0; background: #fff; color: var(--ink); }
-.next .mail input::placeholder { color: #6b6256; }
-.next .mail button { background: var(--ink); color: #fff; }
 .next :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 860px) {
-  .g-hero, .take, .next, .why, .gate { grid-template-columns: minmax(0, 1fr); }
-  .gate { margin-inline: calc(var(--pad) * -.5); padding: 28px 20px; }
+  .g-hero, .next, .gate { grid-template-columns: minmax(0, 1fr); }
   .iphone { margin-top: 14px; }
-  .script li { grid-template-columns: minmax(0, 1fr); padding: 13px 0; }
-  .script .io p { justify-self: end; max-width: 22em; text-align: right; }
 }
+@media (max-width: 560px) { .live dl { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
