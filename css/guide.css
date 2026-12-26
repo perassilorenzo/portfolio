@@ -51,14 +51,10 @@
 .done p { margin: 8px 0 16px; }
 .done pre { margin-bottom: 20px; font: 500 1rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
 
-.next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(30px, 6vw, 110px); align-items: end; padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--orange); color: var(--ink); }
-.next .btn { justify-self: start; }
 .g-hero h1 { font-size: clamp(2.125rem, 4.5vw, 4.125rem); letter-spacing: -.05em; line-height: 1; }
-.next .lead { max-width: 32em; }
-.next :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 860px) {
-  .g-hero, .next, .gate { grid-template-columns: minmax(0, 1fr); }
+  .g-hero, .gate { grid-template-columns: minmax(0, 1fr); }
   .iphone { margin-top: 14px; }
 }
 @media (max-width: 560px) { .live dl { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
