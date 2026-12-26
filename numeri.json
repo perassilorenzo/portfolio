@@ -1,19 +1,24 @@
 {
  "miliardo": {
-  "views": 60213,
-  "like": 1049,
+  "views": 60520,
+  "like": 1051,
   "commenti": 3,
   "condivisioni": 57,
-  "secondi": 14.7,
+  "secondi": 14.8,
   "percento": 72
  },
  "centesimo": {
-  "views": 25818,
+  "views": 25836,
   "like": 190,
   "commenti": 1,
   "condivisioni": 5,
   "secondi": 15.2,
   "percento": 55
+ },
+ "sfida": {
+  "follower": 121,
+  "video": 16,
+  "views": 116960
  },
  "quando": "26 dicembre 2026, ore 18"
 }
