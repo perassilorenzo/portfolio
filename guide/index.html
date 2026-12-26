@@ -19,9 +19,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="../css/inizio.css?v=3">
-  <link rel="stylesheet" href="../css/guide.css?v=1">
-  <script src="../js/uno.js?v=2" defer></script>
+  <link rel="stylesheet" href="../css/inizio.css?v=4">
+  <link rel="stylesheet" href="../css/guide.css?v=2">
+  <script src="../js/uno.js?v=3" defer></script>
 </head>
 <body class="blue">
   <header class="nav">
@@ -59,21 +59,38 @@
     <section class="cut" id="smontato">
       <div class="cut-head"><h2>Sei battute, venti secondi.</h2><p class="lead">Questo è il copione vero. Accanto, cosa fa ogni battuta.</p></div>
       <ol class="script">
-          <li class="io"><blockquote>Se spendo mille euro al giorno, quanto mi dura un milione?</blockquote><p><b>Domanda con un numero.</b> In due secondi sai già di cosa si parla.</p></li>
-          <li class="ai"><blockquote>Meno di tre anni.</blockquote><p><b>Risposta facile.</b> Serve solo a preparare la prossima.</p></li>
-          <li class="io"><blockquote>E un miliardo?</blockquote><p><b>Qui la musica si ferma.</b> È la domanda vera del video.</p></li>
-          <li class="ai"><blockquote>Più di duemilasettecento anni.</blockquote><p><b>Il numero che non ti aspetti.</b> È anche la copertina: 2.738 anni.</p></li>
-          <li class="ai"><blockquote>Per finirlo oggi, dovevi iniziare intorno al settecento avanti Cristo.</blockquote><p><b>Il numero diventa un’immagine.</b> Entra un antico romano e chiede: “Ave! Hai da cambiare mille euro?”</p></li>
-          <li class="ai"><blockquote>Milione e miliardo sembrano vicini. Non lo sono.</blockquote><p><b>La frase da mandare a un amico.</b> Il video ha 47 condivisioni.</p></li>
-          </ol>
+        <li class="io"><blockquote>Se spendo mille euro al giorno, quanto mi dura un milione?</blockquote><p><b>Domanda con un numero.</b> In due secondi sai già di cosa si parla.</p></li>
+        <li class="ai"><blockquote>Meno di tre anni.</blockquote><p><b>Risposta facile.</b> Serve solo a preparare la prossima.</p></li>
+      </ol>
+      <div class="gate" id="sblocca" hidden>
+        <div><h2>Il resto te lo apro subito.</h2><p class="lead">Mancano le quattro battute che hanno fatto la differenza, i numeri e la richiesta pronta da copiare. È gratis: dimmi solo chi sei.</p></div>
+        <form class="gate-form" data-gate action="https://formspree.io/f/mvznrbeq" method="post">
+            <input type="hidden" name="_subject" value="uno09 assaggio: guida video">
+            <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="f"><label for="g-nome">Nome</label><input id="g-nome" type="text" name="nome" autocomplete="given-name" required></div>
+            <div class="f"><label for="g-email">Email</label><input id="g-email" type="email" name="email" autocomplete="email" inputmode="email" required></div>
+            <div class="f f-wide"><label for="g-chi">Tu sei</label><select id="g-chi" name="chi_sei" required><option value="" selected disabled>Scegli</option><option value="attivita">Ho un’attività o un’azienda</option><option value="contenuti">Faccio video o contenuti</option><option value="studio">Studio</option><option value="curiosita">Solo curiosità</option></select></div>
+            <label class="f-wide tick"><input type="checkbox" name="novita" value="si"><span>Scrivimi anche quando escono nuovi video e guide.</span></label>
+            <div class="f-wide"><button class="btn" type="submit">Aprimi il resto</button><p class="mail-note" role="status" aria-live="polite"></p>
+            <p class="gate-fine">I tuoi dati mi servono solo per questo. Per farli cancellare scrivimi, anche rispondendo a una mail.</p></div>
+          </form>
+      </div>
+      <div data-locked tabindex="-1">
+      <ol class="script script-more" start="3">
+        <li class="io"><blockquote>E un miliardo?</blockquote><p><b>Qui la musica si ferma.</b> È la domanda vera del video.</p></li>
+        <li class="ai"><blockquote>Più di duemilasettecento anni.</blockquote><p><b>Il numero che non ti aspetti.</b> È anche la copertina: 2.738 anni.</p></li>
+        <li class="ai"><blockquote>Per finirlo oggi, dovevi iniziare intorno al settecento avanti Cristo.</blockquote><p><b>Il numero diventa un’immagine.</b> Entra un antico romano e chiede: “Ave! Hai da cambiare mille euro?”</p></li>
+        <li class="ai"><blockquote>Milione e miliardo sembrano vicini. Non lo sono.</blockquote><p><b>La frase da mandare a un amico.</b> Il video ha 47 condivisioni.</p></li>
+      </ol>
       <div class="why">
         <p><b>14,7 secondi</b>È quanto guardano in media, su 20,4. Quasi tre quarti del video.</p>
         <p><b>626 views</b>Le ha fatte un altro video, con gli stessi personaggi: era una battuta per chi programma. Questo invece lo capisce chiunque.</p>
       </div>
       <p class="fine">Dati di Instagram del 26 dicembre 2026, ore 18.</p>
+      </div>
     </section>
 
-    <section class="take" id="copia">
+    <section class="take" id="copia" data-locked>
       <div><h2>Adesso scrivi il tuo.</h2><p class="lead">Copia questa richiesta, metti il tuo tema e incollala in Claude o nell’AI che usi. Sono le stesse regole del video qui sopra.</p></div>
       <div class="note"><pre id="richiesta">Dammi 5 idee per un Reel di 20 secondi su: [IL TUO TEMA].
 
@@ -88,7 +105,7 @@ Alla fine scegli la migliore e spiegami perché.</pre><button class="btn btn-dar
     </section>
 
     <section class="next">
-      <div><h2>Il resto lo sto costruendo.</h2>
+      <div><h2>Cosa arriva dopo.</h2>
         <p class="lead"><b>Presto, su YouTube:</b> come ho collegato un’AI a Instagram, passo per passo.</p>
         <p class="lead"><b>Dopo il 22 gennaio:</b> la guida completa, con il metodo, gli errori e i risultati di 30 giorni. Costerà poco.</p></div>
       <div class="mail"><form action="https://formspree.io/f/mvznrbeq" method="post">

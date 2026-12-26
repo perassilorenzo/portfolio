@@ -4,7 +4,8 @@
 .blue .nav li a:hover, .blue .nav [aria-current], .blue .brand b { color: var(--yellow); }
 .blue main .btn:not(.btn-dark), .blue .nav .btn { background: var(--yellow); }
 .blue main .btn:not(.btn-dark):hover, .blue .nav .btn:hover { background: #ffe079; }
-.blue main section { scroll-margin-top: 0; }
+.blue main section { scroll-margin-top: 60px; }
+[data-locked] { scroll-margin-top: 90px; }
 
 .g-hero { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(28px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 110px); }
 .g-hero h1 { font-size: clamp(2.75rem, 7vw, 6.75rem); letter-spacing: -.055em; line-height: .94; }
@@ -34,6 +35,14 @@
 .script blockquote { justify-self: start; max-width: 100%; padding: 16px 24px 18px; border-radius: 26px 26px 26px 6px; background: var(--deep); color: #fff; font-size: clamp(1.375rem, 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
 .script .io blockquote { justify-self: end; border-radius: 26px 26px 6px 26px; background: var(--yellow); color: var(--ink); }
 .script b { display: block; font-size: 1.1875rem; letter-spacing: -.02em; }
+.script-more { margin-top: 0; }
+[data-locked]:focus { outline: 0; }
+.gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 28px clamp(28px, 5vw, 90px); align-items: center; margin-top: clamp(20px, 3vw, 40px); padding: clamp(24px, 4vw, 60px); border-radius: 26px; background: var(--deep); color: #fff; scroll-margin-top: 90px; }
+.gate h2 { font-size: clamp(2.125rem, 4.2vw, 3.75rem); }
+.gate .lead, .gate .gate-fine { color: #d5d9ef; }
+.gate .tick input { accent-color: var(--yellow); }
+.gate .f input, .gate .f select { border-color: #fff; }
+
 .why { display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(28px, 5vw, 90px); margin-top: clamp(34px, 5vw, 70px); padding-top: clamp(26px, 3vw, 44px); border-top: 3px solid var(--ink); }
 .why p { max-width: 30em; }
 .why b { display: block; margin-bottom: 8px; font-size: clamp(2.125rem, 4.4vw, 4rem); letter-spacing: -.055em; line-height: 1; }
@@ -53,7 +62,8 @@
 .next :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 860px) {
-  .g-hero, .take, .next, .why { grid-template-columns: minmax(0, 1fr); }
+  .g-hero, .take, .next, .why, .gate { grid-template-columns: minmax(0, 1fr); }
+  .gate { margin-inline: calc(var(--pad) * -.5); padding: 28px 20px; }
   .iphone { margin-top: 14px; }
   .script li { grid-template-columns: minmax(0, 1fr); padding: 13px 0; }
   .script .io p { justify-self: end; max-width: 22em; text-align: right; }

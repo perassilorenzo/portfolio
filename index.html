@@ -20,8 +20,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/inizio.css?v=3">
-  <script src="js/uno.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/inizio.css?v=4">
+  <script src="js/uno.js?v=3" defer></script>
   <script>
     // I vecchi link alle sezioni del portfolio (es. /#projects) continuano a funzionare
     if (/^#(cover|hero|story|comparison|collaborations|projects|experience|certifications|contact)$/.test(location.hash)) location.replace("portfolio/" + location.search + location.hash);
@@ -52,7 +52,7 @@
       <div class="tl-head">
         <h2>Stessa pubblicità, due finali.</h2>
         <div><p class="lead">Paghi per ogni persona che clicca. Se arriva su un sito pieno di strade, si perde. Su una landing ne trova una sola.</p>
-        <div class="go"><a class="btn" href="landing/">Scopri come le faccio</a><a class="link" href="guide/10-controlli-landing.pdf">Controlla la tua in 10 minuti (PDF)</a></div></div>
+        <div class="go"><a class="btn" href="landing/">Scopri come le faccio</a><a class="link" href="guide/10-controlli-landing.pdf" data-ask>Controlla la tua in 10 minuti (PDF)</a></div></div>
       </div>
       <div class="flows"><svg class="flow flow--bad" viewBox="0 0 462 590" role="img" aria-label="Schema: dalla pubblicità alla pagina">
             <text class="flow-label" x="231" y="26">La tua pubblicità</text>
@@ -118,6 +118,22 @@
       <div class="go"><a class="btn btn-dark" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a><a class="link" href="https://wa.me/393293360374" target="_blank" rel="noopener">Oppure scrivimi su WhatsApp</a></div></div>
     </section>
   </main>
+  <dialog class="ask" aria-labelledby="ask-t">
+    <button class="ask-x" type="button" aria-label="Chiudi">×</button>
+    <h2 id="ask-t">10 controlli per la tua landing</h2>
+    <p>Dieci minuti, il telefono e scopri cosa non va. È gratis: dimmi solo chi sei.</p>
+    <form class="gate-form" data-gate action="https://formspree.io/f/mvznrbeq" method="post">
+            <input type="hidden" name="_subject" value="uno09 assaggio: 10 controlli landing">
+            <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <div class="f"><label for="p-nome">Nome</label><input id="p-nome" type="text" name="nome" autocomplete="given-name" required></div>
+            <div class="f"><label for="p-email">Email</label><input id="p-email" type="email" name="email" autocomplete="email" inputmode="email" required></div>
+            <div class="f f-wide"><label for="p-chi">Tu sei</label><select id="p-chi" name="chi_sei" required><option value="" selected disabled>Scegli</option><option value="attivita">Ho un’attività o un’azienda</option><option value="contenuti">Faccio video o contenuti</option><option value="studio">Studio</option><option value="curiosita">Solo curiosità</option></select></div>
+            <label class="f-wide tick"><input type="checkbox" name="novita" value="si"><span>Scrivimi anche quando escono nuovi video e guide.</span></label>
+            <div class="f-wide"><button class="btn" type="submit">Apri il PDF</button><p class="mail-note" role="status" aria-live="polite"></p>
+            <p class="gate-fine">I tuoi dati mi servono solo per questo. Per farli cancellare scrivimi, anche rispondendo a una mail.</p></div>
+          </form>
+    <a class="btn ask-open" href="guide/10-controlli-landing.pdf" hidden>Apri il PDF</a>
+  </dialog>
   <footer class="foot">
     <div class="foot-in">
       <div class="foot-me"><p>Lorenzo Perassi, Saluzzo (CN).<br>Studio informatica e costruisco cose.</p><div class="mail"><form action="https://formspree.io/f/mvznrbeq" method="post">
