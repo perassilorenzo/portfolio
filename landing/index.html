@@ -1935,6 +1935,37 @@
   @media (max-width: 575px) { .top-nav-inner { height: 62px; padding: 0 20px; } }
   @media (prefers-reduced-motion: reduce) { .top-nav { transition: none; } }
 
+  /* ===== Pulsante fisso in basso ===== */
+  .call-dock {
+    position: fixed;
+    z-index: 45;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 54px;
+    padding: 0 24px;
+    border-radius: 99px;
+    background: #FC6A0A;
+    box-shadow: 0 10px 34px rgba(0,0,0,.5);
+    color: #050507;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    line-height: 1.2;
+    text-decoration: none;
+    white-space: nowrap;
+    transform: translateX(-50%);
+    transition: transform .45s cubic-bezier(.16,1,.3,1), opacity .3s ease, visibility 0s, background-color .2s ease;
+  }
+  .call-dock small { padding-left: 12px; border-left: 1px solid rgba(5,5,7,.35); font-size: .9375rem; font-weight: 600; }
+  .call-dock.is-hidden { opacity: 0; visibility: hidden; transform: translate(-50%, 90px); transition: transform .35s ease, opacity .25s ease, visibility 0s .35s; }
+  .call-dock:focus-visible { outline: 2px solid #F5ECE4; outline-offset: 3px; }
+  @media (hover: hover) { .call-dock:hover { background: #FF8A3D; } }
+  @media (prefers-reduced-motion: reduce) { .call-dock { transition: none; } }
+  .top-nav .top-nav-cta { display: none; } /* la call sta nel pulsante in basso */
+
   /* ===== Footer ===== */
   #s-chi-sono, #s-faq { scroll-margin-top: 44px; } /* spazio per la barra in alto */
   .site-footer { overflow: hidden; background: #292929; color: #F5ECE4; }
@@ -2660,6 +2691,22 @@
       <div class="site-footer-wide" aria-hidden="true"><span class="site-footer-word">Lorenzo Perassi</span></div>
     </div>
   </footer>
+  <a class="call-dock is-hidden" id="callDock" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call <small>15 min, gratis</small></a>
+  <script>
+    // Pulsante fisso: arriva dopo il titolo, si nasconde dove c'è già un pulsante per la call
+    (() => {
+      const dock = document.getElementById('callDock');
+      const inVista = new Set();
+      let pronto = false;
+      const update = () => dock.classList.toggle('is-hidden', !pronto || inVista.size > 0);
+      const io = new IntersectionObserver((v) => {
+        v.forEach((e) => (e.isIntersecting ? inVista.add(e.target) : inVista.delete(e.target)));
+        update();
+      });
+      document.querySelectorAll('.ticket-btn, #passStage, .site-footer').forEach((el) => io.observe(el));
+      setTimeout(() => { pronto = true; update(); }, 1800);
+    })();
+  </script>
   <script>
     // Barra in alto: compare quando la hero è passata
     (() => {
