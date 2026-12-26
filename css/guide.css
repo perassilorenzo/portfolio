@@ -1,0 +1,60 @@
+/* /guide: si appoggia a inizio.css */
+.blue { --deep: #10183f; --yellow: #ffd23c; background: var(--deep); }
+.blue .nav { background: var(--deep); }
+.blue .nav li a:hover, .blue .nav [aria-current], .blue .brand b { color: var(--yellow); }
+.blue main .btn:not(.btn-dark), .blue .nav .btn { background: var(--yellow); }
+.blue main .btn:not(.btn-dark):hover, .blue .nav .btn:hover { background: #ffe079; }
+.blue main section { scroll-margin-top: 0; }
+
+.g-hero { overflow: hidden; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(28px, 4vw, 56px) var(--pad) clamp(56px, 7vw, 110px); }
+.g-hero h1 { font-size: clamp(2.75rem, 7vw, 6.75rem); letter-spacing: -.055em; line-height: .94; }
+.g-hero .lead { max-width: 30em; color: #d5d9ef; }
+
+/* Telefono: bordo in metallo, vetro nero, tasti laterali */
+.iphone { position: relative; justify-self: center; width: min(330px, 78vw); padding: 11px; border-radius: 58px; background: #050506; box-shadow: 0 0 0 2px #1b1c20, 0 0 0 5px #8e8f95, 0 0 0 6px #d9dade, 0 0 0 7px #55565b, 0 50px 70px -20px rgba(0, 0, 0, .65), 0 20px 30px -10px rgba(0, 0, 0, .4); }
+.iphone::before, .iphone::after { content: ""; position: absolute; z-index: -1; width: 5px; border-radius: 2px; background: linear-gradient(#6b6c71, #c5c6cb 12%, #8d8e94 88%, #4e4f54); }
+.iphone::before { left: -11px; top: 118px; height: 32px; box-shadow: 0 62px 0 #97989d, 0 90px 0 #97989d, 0 140px 0 #97989d, 0 166px 0 #97989d; }
+.iphone::after { right: -11px; top: 196px; height: 92px; }
+.screen { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 9 / 19.3; border-radius: 47px; background: #000; color: #fff; }
+.screen video { position: absolute; z-index: -1; top: 0; left: 0; width: 100%; height: 86%; object-fit: cover; }
+.screen::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(rgba(0, 0, 0, .35), transparent 13%, transparent 70%, #000 86%); pointer-events: none; }
+.status { position: absolute; top: 13px; left: 30px; right: 26px; display: flex; align-items: center; justify-content: space-between; font-size: 1rem; font-weight: 700; line-height: 30px; }
+.status svg { width: 58px; }
+.island { position: absolute; left: 50%; top: 0; width: 92px; height: 28px; margin-left: -46px; border-radius: 20px; background: radial-gradient(circle at 78px 14px, #26315c 0 2px, #0c0e18 2.5px 5.5px, transparent 6px), #000; }
+.acts { position: absolute; right: 10px; bottom: 236px; display: grid; gap: 15px; font-size: 1rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.acts svg { display: block; width: 29px; margin: 0 auto 2px; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linejoin: round; }
+.who { position: absolute; left: 20px; bottom: 68px; padding: 6px 0; font-size: 1.0625rem; font-weight: 700; text-decoration: none; }
+.sound { position: absolute; left: 16px; right: 16px; bottom: 20px; height: 46px; border: 0; border-radius: 23px; background: #fff; color: var(--ink); font: 700 1rem "Space Grotesk", sans-serif; cursor: pointer; }
+.sound:hover { background: var(--yellow); }
+
+/* Copione */
+.cut { padding: clamp(56px, 8vw, 120px) var(--pad); background: #f5f2eb; color: var(--ink); }
+.script { margin: clamp(28px, 4vw, 56px) 0 0; padding: 0; list-style: none; }
+.script li { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 8px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(14px, 1.7vw, 24px) 0; }
+.script blockquote { justify-self: start; max-width: 100%; padding: 16px 24px 18px; border-radius: 26px 26px 26px 6px; background: var(--deep); color: #fff; font-size: clamp(1.375rem, 2.5vw, 2.25rem); font-weight: 600; letter-spacing: -.035em; line-height: 1.12; }
+.script .io blockquote { justify-self: end; border-radius: 26px 26px 6px 26px; background: var(--yellow); color: var(--ink); }
+.script b { display: block; font-size: 1.1875rem; letter-spacing: -.02em; }
+.why { display: grid; grid-template-columns: 1fr 1fr; gap: 26px clamp(28px, 5vw, 90px); margin-top: clamp(34px, 5vw, 70px); padding-top: clamp(26px, 3vw, 44px); border-top: 3px solid var(--ink); }
+.why p { max-width: 30em; }
+.why b { display: block; margin-bottom: 8px; font-size: clamp(2.125rem, 4.4vw, 4rem); letter-spacing: -.055em; line-height: 1; }
+.cut > .fine { margin-top: 26px; color: #62584d; }
+
+.take { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 34px clamp(30px, 6vw, 110px); align-items: center; padding: clamp(56px, 8vw, 120px) var(--pad); }
+.take .lead { color: #d5d9ef; }
+.take .note { padding: clamp(20px, 2.6vw, 38px); border-radius: 16px; background: #fff; color: var(--ink); }
+.take pre { margin-bottom: 24px; font: 500 1.0625rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
+
+.next { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 34px clamp(30px, 6vw, 110px); align-items: end; padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--yellow); color: var(--ink); }
+.next .lead { max-width: 32em; }
+.next .mail { width: 100%; }
+.next .mail input[type=email] { border: 2px solid var(--ink); border-right: 0; background: #fff; color: var(--ink); }
+.next .mail input::placeholder { color: #6b6256; }
+.next .mail button { background: var(--ink); color: #fff; }
+.next :focus-visible { outline-color: var(--ink); }
+
+@media (max-width: 860px) {
+  .g-hero, .take, .next, .why { grid-template-columns: minmax(0, 1fr); }
+  .iphone { margin-top: 14px; }
+  .script li { grid-template-columns: minmax(0, 1fr); padding: 13px 0; }
+  .script .io p { justify-self: end; max-width: 22em; text-align: right; }
+}

@@ -4,24 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>uno09 | Lorenzo Perassi</title>
-  <meta name="description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Landing per aziende, guide, capi custom e i miei lavori.">
+  <meta name="description" content="Sono Lorenzo, ho 17 anni. Faccio landing per chi fa pubblicità e racconto come costruisco le mie cose.">
   <meta name="author" content="Lorenzo Perassi">
   <meta name="theme-color" content="#060607">
   <link rel="canonical" href="https://perassilorenzo.github.io/portfolio/">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="it_IT">
   <meta property="og:title" content="uno09 | Lorenzo Perassi">
-  <meta property="og:description" content="Sono Lorenzo, ho 17 anni e costruisco siti, vestiti, video e prodotti. Landing per aziende, guide, capi custom e i miei lavori.">
+  <meta property="og:description" content="Sono Lorenzo, ho 17 anni. Faccio landing per chi fa pubblicità e racconto come costruisco le mie cose.">
   <meta property="og:url" content="https://perassilorenzo.github.io/portfolio/">
   <meta property="og:image" content="https://perassilorenzo.github.io/portfolio/assets/hero-cover.jpg">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23ff6b1a'/><text x='50' y='69' text-anchor='middle' font-family='Arial' font-weight='700' font-size='54' fill='%2314100b'>09</text></svg>">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <link rel="preload" href="assets/home/lorenzo.webp" as="image">
+  <link rel="preload" href="assets/home/lorenzo.webp?v=2" as="image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&display=swap">
-  <link rel="stylesheet" href="css/inizio.css?v=2">
-  <script src="js/uno.js?v=1" defer></script>
+  <link rel="stylesheet" href="css/inizio.css?v=3">
+  <script src="js/uno.js?v=2" defer></script>
   <script>
     // I vecchi link alle sezioni del portfolio (es. /#projects) continuano a funzionare
     if (/^#(cover|hero|story|comparison|collaborations|projects|experience|certifications|contact)$/.test(location.hash)) location.replace("portfolio/" + location.search + location.hash);
@@ -32,8 +32,8 @@
     <a class="brand" href="./" aria-label="uno09, pagina principale">uno<b>09</b></a>
     <nav aria-label="Principale"><ul>
       <li><a href="landing/">Landing</a></li>
-      <li><a href="portfolio/">Lavori</a></li>
       <li><a href="guide/">Guide</a></li>
+      <li><a href="portfolio/">Portfolio</a></li>
       <li><a href="https://customly.it">Customly</a></li>
     </ul></nav>
     <a class="btn" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a>
@@ -42,91 +42,101 @@
     <section class="hero">
       <div class="hero-text">
         <h1>Sono Lorenzo, ho 17 anni e costruisco cose.</h1>
-        <p class="lead">Landing per chi fa pubblicità, vestiti custom, video. E ti racconto come le faccio.</p>
-        <div class="go"><a class="btn" href="#scegli">Cosa vuoi fare?</a><a class="link" href="#landing">Prima fammi vedere</a></div>
+        <p class="lead">Faccio landing per chi fa pubblicità, e racconto come costruisco tutto il resto.</p>
+        <div class="go"><a class="btn" href="#landing">Ho un progetto</a><a class="btn btn-line" href="#guide">Voglio imparare</a></div>
       </div>
-      <img class="me" src="assets/home/lorenzo.webp" alt="Lorenzo al microfono">
+      <img class="me" src="assets/home/lorenzo.webp?v=2" alt="Lorenzo al microfono">
     </section>
 
     <section class="taste-landing" id="landing">
-      <div>
-        <h2>Una landing ha un compito solo.</h2>
-        <p class="lead">Chi clicca la tua pubblicità deve capire in pochi secondi cosa fai e cosa deve fare. Il resto della pagina serve a convincerlo.</p>
-        <div class="go"><a class="btn btn-dark" href="landing/">Guarda una landing intera</a><a class="link" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Call di 15 minuti, gratis</a></div>
+      <div class="tl-head">
+        <h2>Stessa pubblicità, due finali.</h2>
+        <div><p class="lead">Paghi per ogni persona che clicca. Se arriva su un sito pieno di strade, si perde. Su una landing ne trova una sola.</p>
+        <div class="go"><a class="btn" href="landing/">Scopri come le faccio</a><a class="link" href="guide/10-controlli-landing.pdf">Controlla la tua in 10 minuti (PDF)</a></div></div>
       </div>
-      <div class="demo">
-        <div class="phone" aria-hidden="true"><div class="mini">
-          <div class="mini-top">Idraulica Esempio</div>
-          <h3>Perdita in bagno? Arriviamo oggi.</h3>
-          <p>A Cuneo e provincia. Prezzo scritto prima di iniziare.</p>
-          <div class="mini-btn">Chiama adesso</div>
-          <div class="mini-proof"><b>“Alle 9 perdeva, alle 11 era a posto.”</b>Una recensione vera andrebbe qui.</div>
-        </div></div>
-        <ul class="notes">
-          <li><b>Il problema, subito</b>Con le parole di chi ce l’ha.</li>
-          <li><b>Un solo pulsante</b>Niente menu, niente vie d’uscita.</li>
-          <li><b>Una prova</b>Qualcuno che ci è già passato.</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="taste-work" id="lavori">
-      <div class="work-head"><h2>Cose che ho già costruito.</h2><a class="btn btn-dark" href="portfolio/">Tutti i lavori</a></div>
-      <div class="works">
-        <figure class="big"><div class="shot"><img src="assets/project-customly.webp" alt="La pagina iniziale di Customly" loading="lazy" width="1600" height="960"></div><figcaption><b>Customly</b>La piattaforma per chi personalizza vestiti e per chi li cerca. In arrivo.</figcaption></figure>
-        <figure><div class="shot"><img src="assets/project-crybu-banner.webp" alt="Camicia CRYBU con dettagli rossi, fronte e retro" loading="lazy" width="1200" height="849"></div><figcaption><b>CRYBU</b>Capi custom, dal disegno alla sartoria.</figcaption></figure>
-        <figure><div class="shot"><video poster="assets/project-astrolab-poster.webp" muted loop playsinline preload="none"><source src="assets/project-astrolab.webm" type="video/webm"><source src="assets/project-astrolab.mp4" type="video/mp4"></video></div><figcaption><b>AstroLab</b>Un gioco su Marte, per la NASA Space Apps Challenge 2026.</figcaption></figure>
-      </div>
+      <div class="flows"><svg class="flow flow--bad" viewBox="0 0 462 590" role="img" aria-label="Schema: dalla pubblicità alla pagina">
+            <text class="flow-label" x="231" y="26">La tua pubblicità</text>
+            <path class="flow-line" d="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M223 259L231 268L239 259"/>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M110 330Q40 320 14 268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M350 400Q424 410 448 470"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M110 420Q50 440 20 510"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.9;1" path="M350 330Q420 310 446 250"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.84;0.9;1"/></circle>
+            <g class="flow-ad" transform="translate(16 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(131 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(247 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(362 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-card"><rect x="72" y="272" width="318" height="196" rx="14"/><g class="flow-icon" transform="translate(194 303)"><rect width="74" height="68" rx="6"/><path d="M0 14h74M8 7h1M15 7h1M22 7h1"/><path d="M10 22h18v14H10zM36 24h28M36 30h28M36 36h20M10 44h28M10 51h28M10 58h22M46 46h18v14H46z"/></g><text class="flow-title" x="231" y="410">Sito normale</text><text class="flow-sub" x="231" y="440">Menu, pagine, dieci strade</text></g>
+            <g transform="translate(231 530)"><g class="flow-mark"><circle r="20"/><path d="M-7 -7L7 7M7 -7L-7 7"/></g></g><text class="flow-result" x="231" y="577">Si perdono per strada</text></svg>
+          <svg class="flow flow--good" viewBox="0 0 462 590" role="img" aria-label="Schema: dalla pubblicità alla pagina">
+            <text class="flow-label" x="231" y="26">La tua pubblicità</text>
+            <path class="flow-line" d="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/>
+            <path class="flow-line" d="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/>
+            <path class="flow-line" d="M223 259L231 268L239 259"/>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M58 138V184Q58 200 74 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M173 138V184Q173 200 189 200H215Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M289 138V184Q289 200 273 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.01;0.46;1" path="M404 138V184Q404 200 388 200H247Q231 200 231 216V268"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.01;0.05;0.40;0.46;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="0.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="0.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="2.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="2.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="1.0s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="1.0s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <circle class="flow-dot" r="5" opacity="0"><animateMotion dur="4s" begin="3.5s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.74;1" path="M231 440V512"/><animate attributeName="opacity" dur="4s" begin="3.5s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.56;0.60;0.68;0.74;1"/></circle>
+            <g class="flow-ad" transform="translate(16 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(131 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(247 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-ad" transform="translate(362 54)"><rect width="84" height="84" rx="16"/><g class="flow-icon" transform="translate(-4 -7) rotate(-16 40 43)"><path d="M28 36H20a7 7 0 0 0 0 14h8zM28 36C37 35 44 30 50 22V64C44 56 37 51 28 50M50 37a6 6 0 0 1 0 12M20 50l3 13a3 3 0 0 0 3 2h3a2.5 2.5 0 0 0 2.4-3L29 50M61 31l6-4M63 43h7M61 55l6 4"/></g><text x="63" y="73">AD</text></g>
+            <g class="flow-card"><rect x="72" y="272" width="318" height="196" rx="14"/><g class="flow-icon" transform="translate(194 303)"><rect width="74" height="68" rx="6"/><path d="M0 14h74M8 7h1M15 7h1M22 7h1"/><path d="M10 22h54v16H10zM10 46h28M10 53h22M10 60h28M46 46h18v14H46z"/></g><text class="flow-title" x="231" y="410">Landing</text><text class="flow-sub" x="231" y="440">Una pagina, una strada sola</text></g>
+            <g transform="translate(231 530)"><g class="flow-mark"><circle r="20"/><path d="M-8 0L-2 6L8 -6"/></g></g><text class="flow-result" x="231" y="577">Arrivano fino in fondo</text></svg></div>
     </section>
 
     <section class="taste-guide" id="guide">
       <div class="reels">
-        <figure><img src="assets/home/miliardo.webp" alt="Copertina del video sul miliardo" loading="lazy" width="540" height="960"><figcaption><b>56.092</b>views</figcaption></figure>
-        <figure><img src="assets/home/centesimo.webp" alt="Copertina del video sul centesimo" loading="lazy" width="540" height="960"><figcaption><b>25.631</b>views</figcaption></figure>
+        <figure><img src="assets/home/miliardo.webp" alt="Copertina del video sul miliardo" loading="lazy" width="540" height="960"><figcaption><b>59.290</b>views</figcaption></figure>
+        <figure><img src="assets/home/centesimo.webp" alt="Copertina del video sul centesimo" loading="lazy" width="540" height="960"><figcaption><b>25.768</b>views</figcaption></figure>
         <figure><img src="assets/home/bug.webp" alt="Copertina del video sul bug" loading="lazy" width="540" height="960"><figcaption><b>626</b>views</figcaption></figure>
       </div>
       <div>
-        <h2>Ho dato un Instagram a un’AI.</h2>
-        <p class="lead">Stesso profilo, stessi personaggi. I due video più visti partono da <strong>una domanda sui soldi</strong>, il meno visto da una battuta per programmatori. Nella guida trovi come lavora, passo per passo.</p>
-        <div class="go"><a class="btn" href="guide/">Leggi l’assaggio gratis</a></div>
-        <p class="fine">Dati di Instagram del 26 dicembre 2026, dopo quattro giorni.</p>
+        <h2>Un’AI gestisce un mio Instagram.</h2>
+        <p class="lead">Scrive, anima e pubblica cinque video al giorno. Uno ha fatto 59.290 views, un altro 626. Nella guida smonto il migliore, battuta per battuta.</p>
+        <div class="go"><a class="btn" href="guide/">Guarda com’è fatto</a></div>
+        <p class="fine">Dati di Instagram del 26 dicembre 2026, ore 18.</p>
       </div>
     </section>
 
-    <section class="choose" id="scegli">
-      <h2>Allora, cosa vuoi fare?</h2>
-      <nav class="ways" aria-label="Scegli">
-        <a href="landing/"><strong>Voglio una landing</strong><span>Vedi come lavoro e prenoti una call di 15 minuti, gratis.</span></a>
-        <a href="portfolio/"><strong>Voglio vedere i lavori</strong><span>Progetti, esperienze e certificati.</span></a>
-        <a href="guide/"><strong>Voglio imparare</strong><span>L’assaggio gratis, poi il video e la guida completa.</span></a>
-        <a href="https://customly.it"><strong>Voglio un capo custom</strong><span>Customly apre presto: mettiti in lista.</span></a>
-      </nav>
+    <section class="close">
+      <h2>Hai un’idea? Raccontamela.</h2>
+      <div><p class="lead">Quindici minuti in call, gratis. Mi dici cosa vuoi fare e capiamo se posso darti una mano.</p>
+      <div class="go"><a class="btn btn-dark" href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Prenota la call</a><a class="link" href="https://wa.me/393293360374" target="_blank" rel="noopener">Oppure scrivimi su WhatsApp</a></div></div>
     </section>
   </main>
-  <footer class="end">
-      <div class="mail">
-        <form action="https://formspree.io/f/mvznrbeq" method="post">
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-me"><p>Lorenzo Perassi, Saluzzo (CN).<br>Studio informatica e costruisco cose.</p><div class="mail"><form action="https://formspree.io/f/mvznrbeq" method="post">
           <input type="hidden" name="_subject" value="uno09: avvisami delle novità">
           <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
           <label for="email">Ti avviso quando esce qualcosa</label>
-          <div class="mail-row">
-            <input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="la tua email" required>
-            <button type="submit">Avvisami</button>
-          </div>
+          <div class="mail-row"><input id="email" type="email" name="email" autocomplete="email" inputmode="email" placeholder="la tua email" required><button type="submit">Avvisami</button></div>
           <p class="mail-note" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-      <nav class="social" aria-label="Social">
-        <a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a>
-        <a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a>
-        <a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a>
-        <a href="https://www.instagram.com/claude_di_uno_09" target="_blank" rel="noopener">Il profilo gestito da un’AI</a>
-      </nav>
+        </form></div></div>
+      <nav aria-label="Pagine"><h2>Pagine</h2><a href="landing/">Landing</a><a href="guide/">Guide</a><a href="portfolio/">Portfolio</a><a href="https://customly.it">Customly</a></nav>
+      <nav aria-label="Social"><h2>Social</h2><a href="https://www.instagram.com/diario_di_uno_09" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@diario_di_uno_09" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@diario_di_uno_09" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/claude_di_uno_09" target="_blank" rel="noopener">Il profilo dell’AI</a></nav>
+      <nav aria-label="Contatti"><h2>Scrivimi</h2><a href="https://calendly.com/perassi-lorenzo1804/personal-meeting" target="_blank" rel="noopener">Call di 15 minuti</a><a href="https://wa.me/393293360374" target="_blank" rel="noopener">WhatsApp</a><a href="https://www.linkedin.com/in/perassilorenzo/" target="_blank" rel="noopener">LinkedIn</a></nav>
+    </div>
+    <div class="wordmark" aria-hidden="true">uno09</div>
   </footer>
   <script>
-    // Il video di AstroLab parte solo quando si vede
-    const clip = document.querySelector("video");
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) new IntersectionObserver(([e]) => (e.isIntersecting ? clip.play().catch(() => {}) : clip.pause()), { threshold: .4 }).observe(clip);
+    // I puntini dello schema si muovono solo quando si vede
+    const flows = document.querySelector(".flows"), dots = flows.querySelectorAll("svg");
+    new IntersectionObserver(([e]) => dots.forEach((s) => (e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations()))).observe(flows);
   </script>
 </body>
 </html>
