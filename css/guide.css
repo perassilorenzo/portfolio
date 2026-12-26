@@ -27,16 +27,16 @@
 
 /* Copione */
 .live { padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--yellow); color: var(--ink); }
-.live .big { margin: clamp(18px, 3vw, 34px) 0 clamp(30px, 4vw, 56px); font-size: clamp(1.25rem, 2.4vw, 2rem); font-weight: 600; }
-.live .big b { display: block; font-size: clamp(5rem, 21vw, 20rem); letter-spacing: -.075em; line-height: .84; }
+.live .big { margin: clamp(16px, 2.4vw, 28px) 0 clamp(28px, 3.4vw, 46px); font-size: clamp(1.125rem, 1.5vw, 1.375rem); font-weight: 600; }
+.live .big b { display: block; font-size: clamp(4rem, 12vw, 10.5rem); letter-spacing: -.075em; line-height: .84; }
 .live dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px clamp(20px, 4vw, 60px); margin-bottom: 30px; padding-top: 22px; border-top: 3px solid var(--ink); }
 .live dl div { display: flex; flex-direction: column-reverse; }
-.live dd { margin: 0; font-size: clamp(2.125rem, 5vw, 4.5rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
-.live dt { font-size: 1.0625rem; line-height: 1.3; }
+.live dd { margin: 0; font-size: clamp(1.75rem, 3.2vw, 2.75rem); font-weight: 700; letter-spacing: -.055em; line-height: 1.05; }
+.live dt { font-size: 1rem; line-height: 1.35; }
 
 .day { padding: clamp(56px, 8vw, 120px) var(--pad); background: var(--paper); color: var(--ink); }
 .hours { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(6px, 1.4vw, 20px); margin: clamp(26px, 4vw, 54px) 0 6px; padding: 0; list-style: none; }
-.hours li { padding: clamp(14px, 3vw, 44px) 0; border-radius: clamp(10px, 1.6vw, 24px); background: var(--deep); color: var(--yellow); font-size: clamp(1.75rem, 6.4vw, 6rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; text-align: center; }
+.hours li { padding: clamp(14px, 2vw, 28px) 0; border-radius: clamp(10px, 1.6vw, 24px); background: var(--deep); color: var(--yellow); font-size: clamp(1.5rem, 3.6vw, 3.25rem); font-weight: 700; letter-spacing: -.06em; line-height: 1; text-align: center; }
 
 .gate { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 34px clamp(28px, 5vw, 90px); align-items: center; padding: clamp(56px, 8vw, 120px) var(--pad); color: #fff; }
 .gate .lead, .gate .gate-fine { color: #d5d9ef; }
@@ -47,13 +47,13 @@
 .get b { display: block; color: var(--yellow); font-size: 1.25rem; letter-spacing: -.02em; }
 .done { padding: clamp(20px, 2.6vw, 34px); border-radius: 16px; background: #fff; color: var(--ink); }
 .done:focus { outline: 0; }
-.done h3 { font-size: 1.75rem; }
+.done h3 { font-size: 1.5rem; }
 .done p { margin: 8px 0 16px; }
-.done pre { margin-bottom: 20px; font: 500 1.0625rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
+.done pre { margin-bottom: 20px; font: 500 1rem/1.5 "Space Grotesk", sans-serif; white-space: pre-wrap; }
 
 .next { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px clamp(30px, 6vw, 110px); align-items: end; padding: clamp(56px, 7vw, 104px) var(--pad); background: var(--orange); color: var(--ink); }
 .next .btn { justify-self: start; }
-.g-hero h1 { font-size: clamp(2.5rem, 6.2vw, 6rem); letter-spacing: -.055em; line-height: .94; }
+.g-hero h1 { font-size: clamp(2.125rem, 4.5vw, 4.125rem); letter-spacing: -.05em; line-height: 1; }
 .next .lead { max-width: 32em; }
 .next :focus-visible { outline-color: var(--ink); }
 
